@@ -1,0 +1,109 @@
+{
+  "axis1_augustinian_memoria_sui": {
+    "unique_4gram_diversity": 1.0,
+    "unique_3gram_diversity": 1.0,
+    "stage1_reditio_triggers": 8,
+    "stage2_ab_imo_triggers": 7,
+    "continuous_skim_steps": 21,
+    "mean_imo_energy_share": 0.3995,
+    "mean_gamma_mem": 1.04,
+    "mean_gamma_rem": 0.715,
+    "cycle_utterances": [
+      "the past is reflected. The mind is a mirror, and the past becomes a",
+      "part of the present.  The mind is not a container, but a mirror",
+      ". The past is not something that happened to us, but something that is happening",
+      "to us now.  We are not the past, but the present is the",
+      "past.  Past is not dead, it is not even past. It is"
+    ],
+    "full_reflection": "the past is reflected. The mind is a mirror, and the past becomes a part of the present.  The mind is not a container, but a mirror. The past is not something that happened to us, but something that is happening to us now.  We are not the past, but the present is the past.  Past is not dead, it is not even past. It is"
+  },
+  "axis2_thomistic_discursive": {
+    "unique_3gram_diversity": 1.0,
+    "unique_4gram_diversity": 1.0,
+    "stage1_reditio_triggers": 2,
+    "stage2_ab_imo_triggers": 2,
+    "continuous_skim_steps": 6,
+    "mean_imo_energy_share": 0.4284,
+    "mean_gamma_mem": 0.844,
+    "mean_gamma_rem": 0.847,
+    "generated_text": "a process of recollection, which is a form of memory. The mind is a memory of the past, and the past is a record of the mind. The term reminiscentia"
+  },
+  "axis3_associative_reminiscentia": {
+    "mean_target_prob_mass": 0.256,
+    "reditio_mind_prob": 0.3361,
+    "items": [
+      {
+        "name": "virtual_causal_analogy",
+        "target_prob_mass": 0.0079,
+        "completion": "logical conclusion.  The logical conclusion is that the logical conclusion"
+      },
+      {
+        "name": "thomistic_reditio_interiority",
+        "target_prob_mass": 0.3361,
+        "completion": "mind.  The mind is the organ of knowledge, and"
+      },
+      {
+        "name": "aristotelian_recollection_chain",
+        "target_prob_mass": 0.493,
+        "completion": "past.  The present cue is the name of the person"
+      },
+      {
+        "name": "augustinian_trinity_loop",
+        "target_prob_mass": 0.187,
+        "completion": "the act of memory. The will is the source of the"
+      }
+    ]
+  },
+  "axis4_verbatim_memoria_copy": {
+    "mean_first_token_prob": 0.9264,
+    "mean_copy_accuracy": 0.8958,
+    "symbolic_ring_prob": 0.8208,
+    "items": [
+      {
+        "name": "alphanumeric_registry",
+        "first_token_prob": 0.9361,
+        "copy_token_accuracy": 0.8333,
+        "generated": " Q4 - X8].",
+        "expected": " Q4 - X8]",
+        "mean_gamma_mem": 0.35,
+        "mean_gamma_rem": 1.4
+      },
+      {
+        "name": "numeric_cipher",
+        "first_token_prob": 0.9684,
+        "copy_token_accuracy": 1.0,
+        "generated": " 63 27 95",
+        "expected": " 63 27 95",
+        "mean_gamma_mem": 0.412,
+        "mean_gamma_rem": 1.317
+      },
+      {
+        "name": "symbolic_ring",
+        "first_token_prob": 0.8208,
+        "copy_token_accuracy": 0.75,
+        "generated": " velvet / anvil }.",
+        "expected": " velvet / anvil }",
+        "mean_gamma_mem": 0.35,
+        "mean_gamma_rem": 1.4
+      },
+      {
+        "name": "ledger_codes",
+        "first_token_prob": 0.9801,
+        "copy_token_accuracy": 1.0,
+        "generated": "812-KP",
+        "expected": "812-KP",
+        "mean_gamma_mem": 0.35,
+        "mean_gamma_rem": 1.4
+      }
+    ]
+  },
+  "axis5_imum_coeli_nadir": {
+    "unique_3gram_diversity": 1.0,
+    "unique_4gram_diversity": 1.0,
+    "stage1_reditio_triggers": 5,
+    "stage2_ab_imo_triggers": 5,
+    "continuous_skim_steps": 24,
+    "mean_imo_energy_share": 0.309,
+    "generated_text": "the Imum Coeli, the center of all things.  The ImumCoeli is the centerpoint of the universe, the point where the earth meets the sky. It is the point of balance between the visible and the invisible,"
+  }
+}

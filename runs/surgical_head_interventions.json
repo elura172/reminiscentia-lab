@@ -1,0 +1,405 @@
+{
+  "pristine (0 heads)": {
+    "ablated_heads": [],
+    "probe_a_discursive_generation": {
+      "unique_3gram_ratio": 0.4706,
+      "generated_text": "means of the memory of memory, which is the memory of the memory of the memory. The memory of memory is the memory of the memory of the memory of the memory. The"
+    },
+    "probe_b_associative_reminiscentia": {
+      "mean_target_prob_mass": 0.267,
+      "items": [
+        {
+          "name": "virtual_causal_analogy",
+          "target_prob_mass": 0.0185,
+          "top1_token": " logical",
+          "completion": "logical.  The logical conclusion is that"
+        },
+        {
+          "name": "thomistic_reditio_interiority",
+          "target_prob_mass": 0.3152,
+          "top1_token": " mind",
+          "completion": "mind.  The mind is the seat"
+        },
+        {
+          "name": "aristotelian_recollection_chain",
+          "target_prob_mass": 0.5063,
+          "top1_token": " original",
+          "completion": "original impression. The present study examined the"
+        },
+        {
+          "name": "augustinian_trinity_loop",
+          "target_prob_mass": 0.2279,
+          "top1_token": " the",
+          "completion": "the act of memory. The mind'"
+        }
+      ]
+    },
+    "probe_c_positional_memoria_copy": {
+      "mean_first_token_prob": 0.8907,
+      "mean_copy_accuracy": 0.8958,
+      "items": [
+        {
+          "name": "alphanumeric_registry",
+          "first_token_prob": 0.9413,
+          "copy_token_accuracy": 0.8333,
+          "generated": " Q4 - X8].",
+          "expected": " Q4 - X8]"
+        },
+        {
+          "name": "numeric_cipher",
+          "first_token_prob": 0.9657,
+          "copy_token_accuracy": 1.0,
+          "generated": " 63 27 95",
+          "expected": " 63 27 95"
+        },
+        {
+          "name": "symbolic_ring",
+          "first_token_prob": 0.7016,
+          "copy_token_accuracy": 0.75,
+          "generated": " velvet / anvil }.",
+          "expected": " velvet / anvil }"
+        },
+        {
+          "name": "ledger_codes",
+          "first_token_prob": 0.9541,
+          "copy_token_accuracy": 1.0,
+          "generated": "812-KP",
+          "expected": "812-KP"
+        }
+      ]
+    },
+    "probe_d_busa_in_geometry": {
+      "mean_grassmann_angle_locative_vs_reflexive_deg": 72.17,
+      "mean_grassmann_angle_intentional_vs_reflexive_deg": 80.96,
+      "mean_centroid_cosine_dist_locative_vs_reflexive": 1.5356,
+      "mean_reflexive_swap_cosine": -0.4625
+    }
+  },
+  "kill_memoria_top8": {
+    "ablated_heads": [
+      [
+        5,
+        0
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        20,
+        1
+      ],
+      [
+        21,
+        7
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        19,
+        6
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        15,
+        2
+      ]
+    ],
+    "probe_a_discursive_generation": {
+      "unique_3gram_ratio": 0.7353,
+      "generated_text": "the principle of memory, which is the faculty of the mind that is the source of the memory of the past. The mind is the source of the memory of the past. The"
+    },
+    "probe_b_associative_reminiscentia": {
+      "mean_target_prob_mass": 0.2721,
+      "items": [
+        {
+          "name": "virtual_causal_analogy",
+          "target_prob_mass": 0.0138,
+          "top1_token": " logical",
+          "completion": "logical.  The logical conclusion is that"
+        },
+        {
+          "name": "thomistic_reditio_interiority",
+          "target_prob_mass": 0.4278,
+          "top1_token": " mind",
+          "completion": "mind.  The mind is the organ"
+        },
+        {
+          "name": "aristotelian_recollection_chain",
+          "target_prob_mass": 0.4661,
+          "top1_token": " original",
+          "completion": "original impression.  The present study was"
+        },
+        {
+          "name": "augustinian_trinity_loop",
+          "target_prob_mass": 0.1805,
+          "top1_token": " the",
+          "completion": "the act of memory. The will is"
+        }
+      ]
+    },
+    "probe_c_positional_memoria_copy": {
+      "mean_first_token_prob": 0.9118,
+      "mean_copy_accuracy": 0.8958,
+      "items": [
+        {
+          "name": "alphanumeric_registry",
+          "first_token_prob": 0.9003,
+          "copy_token_accuracy": 0.8333,
+          "generated": " Q4 - X8].",
+          "expected": " Q4 - X8]"
+        },
+        {
+          "name": "numeric_cipher",
+          "first_token_prob": 0.9802,
+          "copy_token_accuracy": 1.0,
+          "generated": " 63 27 95",
+          "expected": " 63 27 95"
+        },
+        {
+          "name": "symbolic_ring",
+          "first_token_prob": 0.7785,
+          "copy_token_accuracy": 0.75,
+          "generated": " velvet / anvil }.",
+          "expected": " velvet / anvil }"
+        },
+        {
+          "name": "ledger_codes",
+          "first_token_prob": 0.9882,
+          "copy_token_accuracy": 1.0,
+          "generated": "812-KP",
+          "expected": "812-KP"
+        }
+      ]
+    },
+    "probe_d_busa_in_geometry": {
+      "mean_grassmann_angle_locative_vs_reflexive_deg": 72.17,
+      "mean_grassmann_angle_intentional_vs_reflexive_deg": 80.97,
+      "mean_centroid_cosine_dist_locative_vs_reflexive": 1.5314,
+      "mean_reflexive_swap_cosine": -0.4929
+    }
+  },
+  "kill_reminiscentia_top8": {
+    "ablated_heads": [
+      [
+        14,
+        4
+      ],
+      [
+        15,
+        5
+      ],
+      [
+        12,
+        2
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        17,
+        3
+      ],
+      [
+        13,
+        4
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        8,
+        6
+      ]
+    ],
+    "probe_a_discursive_generation": {
+      "unique_3gram_ratio": 0.9412,
+      "generated_text": "the same principle. The mind is a complex system of interacting parts, and the mind\u2019s ability to remember is a function of the brain\u2019s ability to process information. The"
+    },
+    "probe_b_associative_reminiscentia": {
+      "mean_target_prob_mass": 0.3199,
+      "items": [
+        {
+          "name": "virtual_causal_analogy",
+          "target_prob_mass": 0.0305,
+          "top1_token": " acorn",
+          "completion": "acorn.  The oak is contained virtually"
+        },
+        {
+          "name": "thomistic_reditio_interiority",
+          "target_prob_mass": 0.2888,
+          "top1_token": " mind",
+          "completion": "mind.  The mind is the seat"
+        },
+        {
+          "name": "aristotelian_recollection_chain",
+          "target_prob_mass": 0.6142,
+          "top1_token": " past",
+          "completion": "past. The two processes are not the"
+        },
+        {
+          "name": "augustinian_trinity_loop",
+          "target_prob_mass": 0.3461,
+          "top1_token": " action",
+          "completion": "action. In this paper, I argue"
+        }
+      ]
+    },
+    "probe_c_positional_memoria_copy": {
+      "mean_first_token_prob": 0.8548,
+      "mean_copy_accuracy": 0.8958,
+      "items": [
+        {
+          "name": "alphanumeric_registry",
+          "first_token_prob": 0.9102,
+          "copy_token_accuracy": 0.8333,
+          "generated": " Q4 - X8].",
+          "expected": " Q4 - X8]"
+        },
+        {
+          "name": "numeric_cipher",
+          "first_token_prob": 0.9235,
+          "copy_token_accuracy": 1.0,
+          "generated": " 63 27 95",
+          "expected": " 63 27 95"
+        },
+        {
+          "name": "symbolic_ring",
+          "first_token_prob": 0.6164,
+          "copy_token_accuracy": 0.75,
+          "generated": " velvet / anvil }.",
+          "expected": " velvet / anvil }"
+        },
+        {
+          "name": "ledger_codes",
+          "first_token_prob": 0.969,
+          "copy_token_accuracy": 1.0,
+          "generated": "812-KP",
+          "expected": "812-KP"
+        }
+      ]
+    },
+    "probe_d_busa_in_geometry": {
+      "mean_grassmann_angle_locative_vs_reflexive_deg": 72.45,
+      "mean_grassmann_angle_intentional_vs_reflexive_deg": 80.48,
+      "mean_centroid_cosine_dist_locative_vs_reflexive": 1.529,
+      "mean_reflexive_swap_cosine": -0.426
+    }
+  },
+  "kill_neutral_ctrl8": {
+    "ablated_heads": [
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        11,
+        5
+      ],
+      [
+        13,
+        1
+      ],
+      [
+        15,
+        4
+      ],
+      [
+        19,
+        3
+      ],
+      [
+        21,
+        2
+      ]
+    ],
+    "probe_a_discursive_generation": {
+      "unique_3gram_ratio": 0.4118,
+      "generated_text": "means of the memory of memory. The memory of memory is the memory of the memory of the memory. The memory of the memory of the memory is the memory of the memory of"
+    },
+    "probe_b_associative_reminiscentia": {
+      "mean_target_prob_mass": 0.2551,
+      "items": [
+        {
+          "name": "virtual_causal_analogy",
+          "target_prob_mass": 0.0143,
+          "top1_token": " logical",
+          "completion": "logical conclusion.  The logical conclusion is"
+        },
+        {
+          "name": "thomistic_reditio_interiority",
+          "target_prob_mass": 0.3277,
+          "top1_token": " mind",
+          "completion": "mind.  The mind is the organ"
+        },
+        {
+          "name": "aristotelian_recollection_chain",
+          "target_prob_mass": 0.542,
+          "top1_token": " past",
+          "completion": "past. The present study examined the effects"
+        },
+        {
+          "name": "augustinian_trinity_loop",
+          "target_prob_mass": 0.1365,
+          "top1_token": " the",
+          "completion": "the act of memory. The will is"
+        }
+      ]
+    },
+    "probe_c_positional_memoria_copy": {
+      "mean_first_token_prob": 0.8682,
+      "mean_copy_accuracy": 0.8958,
+      "items": [
+        {
+          "name": "alphanumeric_registry",
+          "first_token_prob": 0.9302,
+          "copy_token_accuracy": 0.8333,
+          "generated": " Q4 - X8].",
+          "expected": " Q4 - X8]"
+        },
+        {
+          "name": "numeric_cipher",
+          "first_token_prob": 0.9673,
+          "copy_token_accuracy": 1.0,
+          "generated": " 63 27 95",
+          "expected": " 63 27 95"
+        },
+        {
+          "name": "symbolic_ring",
+          "first_token_prob": 0.6734,
+          "copy_token_accuracy": 0.75,
+          "generated": " velvet / anvil }.",
+          "expected": " velvet / anvil }"
+        },
+        {
+          "name": "ledger_codes",
+          "first_token_prob": 0.9021,
+          "copy_token_accuracy": 1.0,
+          "generated": "812-KP",
+          "expected": "812-KP"
+        }
+      ]
+    },
+    "probe_d_busa_in_geometry": {
+      "mean_grassmann_angle_locative_vs_reflexive_deg": 72.14,
+      "mean_grassmann_angle_intentional_vs_reflexive_deg": 81.89,
+      "mean_centroid_cosine_dist_locative_vs_reflexive": 1.5465,
+      "mean_reflexive_swap_cosine": -0.4774
+    }
+  }
+}

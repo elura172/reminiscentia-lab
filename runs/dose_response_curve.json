@@ -1,0 +1,434 @@
+{
+  "model": "google/gemma-2-2b",
+  "total_heads": 208,
+  "doses": [
+    0,
+    4,
+    8,
+    16,
+    32,
+    48
+  ],
+  "baseline_k0": {
+    "k": 0,
+    "pct_heads": 0.0,
+    "discursive_3gram_div": 0.4706,
+    "discursive_sample": "means of the memory of memory, which is the memory of the memory of the mem",
+    "associative_target_mass": 0.267,
+    "reditio_mind_prob": 0.3152,
+    "verbatim_first_tok_prob": 0.8907,
+    "verbatim_copy_acc": 0.8958,
+    "symbolic_ring_prob": 0.7016,
+    "busa_geometry": {
+      "phase2_angle_locative_vs_reflexive_deg": 73.39,
+      "phase2_angle_intentional_vs_reflexive_deg": 73.61,
+      "phase2_angle_virtual_causal_vs_reflexive_deg": 78.72,
+      "phase1_in_angle_locative_vs_reflexive_deg": 59.58,
+      "fisher_discriminant_locative_vs_reflexive": 0.3142,
+      "centroid_cosine_dist_locative_vs_reflexive": 1.4927,
+      "reflexive_participation_ratio": 20.147,
+      "reflexive_swap_asymmetry_cosine": -0.4656
+    }
+  },
+  "families": {
+    "kill_memoria": [
+      {
+        "k": 0,
+        "pct_heads": 0.0,
+        "discursive_3gram_div": 0.4706,
+        "discursive_sample": "means of the memory of memory, which is the memory of the memory of the mem",
+        "associative_target_mass": 0.267,
+        "reditio_mind_prob": 0.3152,
+        "verbatim_first_tok_prob": 0.8907,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.7016,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 73.39,
+          "phase2_angle_intentional_vs_reflexive_deg": 73.61,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 78.72,
+          "phase1_in_angle_locative_vs_reflexive_deg": 59.58,
+          "fisher_discriminant_locative_vs_reflexive": 0.3142,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.4927,
+          "reflexive_participation_ratio": 20.147,
+          "reflexive_swap_asymmetry_cosine": -0.4656
+        }
+      },
+      {
+        "k": 4,
+        "pct_heads": 1.92,
+        "mean_ablated_R": -0.9593,
+        "discursive_3gram_div": 0.8529,
+        "discursive_sample": "a process of recollection, which is a form of memory. The process of recoll",
+        "associative_target_mass": 0.2758,
+        "reditio_mind_prob": 0.3927,
+        "verbatim_first_tok_prob": 0.8947,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.6785,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 74.5,
+          "phase2_angle_intentional_vs_reflexive_deg": 74.74,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 79.31,
+          "phase1_in_angle_locative_vs_reflexive_deg": 59.41,
+          "fisher_discriminant_locative_vs_reflexive": 0.3084,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.4773,
+          "reflexive_participation_ratio": 20.315,
+          "reflexive_swap_asymmetry_cosine": -0.4585
+        }
+      },
+      {
+        "k": 8,
+        "pct_heads": 3.85,
+        "mean_ablated_R": -0.9247,
+        "discursive_3gram_div": 0.5294,
+        "discursive_sample": "the principle of memory, which is the principle of the mind. The mind is th",
+        "associative_target_mass": 0.2794,
+        "reditio_mind_prob": 0.4216,
+        "verbatim_first_tok_prob": 0.8918,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.7075,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 73.22,
+          "phase2_angle_intentional_vs_reflexive_deg": 70.7,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 78.84,
+          "phase1_in_angle_locative_vs_reflexive_deg": 58.99,
+          "fisher_discriminant_locative_vs_reflexive": 0.3084,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.489,
+          "reflexive_participation_ratio": 20.132,
+          "reflexive_swap_asymmetry_cosine": -0.4746
+        }
+      },
+      {
+        "k": 16,
+        "pct_heads": 7.69,
+        "mean_ablated_R": -0.8575,
+        "discursive_3gram_div": 0.5588,
+        "discursive_sample": "the mind's \"re-presenting\" the past. The mind's \"re-presenting\" the past is",
+        "associative_target_mass": 0.2384,
+        "reditio_mind_prob": 0.4503,
+        "verbatim_first_tok_prob": 0.9195,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.8098,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 74.96,
+          "phase2_angle_intentional_vs_reflexive_deg": 70.56,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 79.06,
+          "phase1_in_angle_locative_vs_reflexive_deg": 62.65,
+          "fisher_discriminant_locative_vs_reflexive": 0.2656,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.4854,
+          "reflexive_participation_ratio": 20.483,
+          "reflexive_swap_asymmetry_cosine": -0.4917
+        }
+      },
+      {
+        "k": 32,
+        "pct_heads": 15.38,
+        "mean_ablated_R": -0.6961,
+        "discursive_3gram_div": 0.0294,
+        "discursive_sample": "the the the the the the the the the the the the the the the the the the the",
+        "associative_target_mass": 0.105,
+        "reditio_mind_prob": 0.1211,
+        "verbatim_first_tok_prob": 0.2495,
+        "verbatim_copy_acc": 0.3542,
+        "symbolic_ring_prob": 0.1581,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 74.88,
+          "phase2_angle_intentional_vs_reflexive_deg": 73.52,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 80.54,
+          "phase1_in_angle_locative_vs_reflexive_deg": 66.39,
+          "fisher_discriminant_locative_vs_reflexive": 0.1951,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.5142,
+          "reflexive_participation_ratio": 21.148,
+          "reflexive_swap_asymmetry_cosine": -0.5292
+        }
+      },
+      {
+        "k": 48,
+        "pct_heads": 23.08,
+        "mean_ablated_R": -0.5273,
+        "discursive_3gram_div": 0.3235,
+        "discursive_sample": "the mind. The mind, the mind, the mind, the mind, the mind, the mind, the m",
+        "associative_target_mass": 0.0664,
+        "reditio_mind_prob": 0.0851,
+        "verbatim_first_tok_prob": 0.1237,
+        "verbatim_copy_acc": 0.2291,
+        "symbolic_ring_prob": 0.0207,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 75.2,
+          "phase2_angle_intentional_vs_reflexive_deg": 75.1,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 79.98,
+          "phase1_in_angle_locative_vs_reflexive_deg": 62.39,
+          "fisher_discriminant_locative_vs_reflexive": 0.1447,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.4662,
+          "reflexive_participation_ratio": 21.402,
+          "reflexive_swap_asymmetry_cosine": -0.5638
+        }
+      }
+    ],
+    "kill_reminiscentia": [
+      {
+        "k": 0,
+        "pct_heads": 0.0,
+        "discursive_3gram_div": 0.4706,
+        "discursive_sample": "means of the memory of memory, which is the memory of the memory of the mem",
+        "associative_target_mass": 0.267,
+        "reditio_mind_prob": 0.3152,
+        "verbatim_first_tok_prob": 0.8907,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.7016,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 73.39,
+          "phase2_angle_intentional_vs_reflexive_deg": 73.61,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 78.72,
+          "phase1_in_angle_locative_vs_reflexive_deg": 59.58,
+          "fisher_discriminant_locative_vs_reflexive": 0.3142,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.4927,
+          "reflexive_participation_ratio": 20.147,
+          "reflexive_swap_asymmetry_cosine": -0.4656
+        }
+      },
+      {
+        "k": 4,
+        "pct_heads": 1.92,
+        "mean_ablated_R": 0.9716,
+        "discursive_3gram_div": 0.7059,
+        "discursive_sample": "the same principle. The mind is not a passive receptacle of information, bu",
+        "associative_target_mass": 0.2748,
+        "reditio_mind_prob": 0.3294,
+        "verbatim_first_tok_prob": 0.8939,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.7544,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 73.53,
+          "phase2_angle_intentional_vs_reflexive_deg": 73.73,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 79.25,
+          "phase1_in_angle_locative_vs_reflexive_deg": 60.24,
+          "fisher_discriminant_locative_vs_reflexive": 0.3102,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.4868,
+          "reflexive_participation_ratio": 20.196,
+          "reflexive_swap_asymmetry_cosine": -0.4717
+        }
+      },
+      {
+        "k": 8,
+        "pct_heads": 3.85,
+        "mean_ablated_R": 0.9587,
+        "discursive_3gram_div": 0.9412,
+        "discursive_sample": "the same principle. The mind is a dynamic system, and the process of rememb",
+        "associative_target_mass": 0.3361,
+        "reditio_mind_prob": 0.3589,
+        "verbatim_first_tok_prob": 0.8361,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.6524,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 73.76,
+          "phase2_angle_intentional_vs_reflexive_deg": 73.11,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 79.52,
+          "phase1_in_angle_locative_vs_reflexive_deg": 60.16,
+          "fisher_discriminant_locative_vs_reflexive": 0.3166,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.4887,
+          "reflexive_participation_ratio": 20.143,
+          "reflexive_swap_asymmetry_cosine": -0.4578
+        }
+      },
+      {
+        "k": 16,
+        "pct_heads": 7.69,
+        "mean_ablated_R": 0.935,
+        "discursive_3gram_div": 0.9412,
+        "discursive_sample": "the same principle. The mind is a complex system of interacting parts, and ",
+        "associative_target_mass": 0.3149,
+        "reditio_mind_prob": 0.3023,
+        "verbatim_first_tok_prob": 0.8108,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.5075,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 73.49,
+          "phase2_angle_intentional_vs_reflexive_deg": 75.86,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 77.95,
+          "phase1_in_angle_locative_vs_reflexive_deg": 60.95,
+          "fisher_discriminant_locative_vs_reflexive": 0.3234,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.4877,
+          "reflexive_participation_ratio": 19.844,
+          "reflexive_swap_asymmetry_cosine": -0.4627
+        }
+      },
+      {
+        "k": 32,
+        "pct_heads": 15.38,
+        "mean_ablated_R": 0.8859,
+        "discursive_3gram_div": 0.8235,
+        "discursive_sample": "the process of remembering. The mind is a complex system of neural networks",
+        "associative_target_mass": 0.2057,
+        "reditio_mind_prob": 0.2692,
+        "verbatim_first_tok_prob": 0.7423,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.5859,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 73.53,
+          "phase2_angle_intentional_vs_reflexive_deg": 75.61,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 78.52,
+          "phase1_in_angle_locative_vs_reflexive_deg": 62.87,
+          "fisher_discriminant_locative_vs_reflexive": 0.3321,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.5001,
+          "reflexive_participation_ratio": 19.788,
+          "reflexive_swap_asymmetry_cosine": -0.4665
+        }
+      },
+      {
+        "k": 48,
+        "pct_heads": 23.08,
+        "mean_ablated_R": 0.8383,
+        "discursive_3gram_div": 0.7647,
+        "discursive_sample": "the mind filling in the gaps in our memory. This is why we tend to remember",
+        "associative_target_mass": 0.1912,
+        "reditio_mind_prob": 0.4293,
+        "verbatim_first_tok_prob": 0.7305,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.936,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 71.85,
+          "phase2_angle_intentional_vs_reflexive_deg": 68.44,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 78.48,
+          "phase1_in_angle_locative_vs_reflexive_deg": 61.71,
+          "fisher_discriminant_locative_vs_reflexive": 0.3221,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.4897,
+          "reflexive_participation_ratio": 19.02,
+          "reflexive_swap_asymmetry_cosine": -0.4679
+        }
+      }
+    ],
+    "kill_neutral_ctrl": [
+      {
+        "k": 0,
+        "pct_heads": 0.0,
+        "discursive_3gram_div": 0.4706,
+        "discursive_sample": "means of the memory of memory, which is the memory of the memory of the mem",
+        "associative_target_mass": 0.267,
+        "reditio_mind_prob": 0.3152,
+        "verbatim_first_tok_prob": 0.8907,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.7016,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 73.39,
+          "phase2_angle_intentional_vs_reflexive_deg": 73.61,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 78.72,
+          "phase1_in_angle_locative_vs_reflexive_deg": 59.58,
+          "fisher_discriminant_locative_vs_reflexive": 0.3142,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.4927,
+          "reflexive_participation_ratio": 20.147,
+          "reflexive_swap_asymmetry_cosine": -0.4656
+        }
+      },
+      {
+        "k": 4,
+        "pct_heads": 1.92,
+        "mean_ablated_R": 0.0013,
+        "discursive_3gram_div": 0.4706,
+        "discursive_sample": "means of the memory of memory, which is the memory of the memory of the mem",
+        "associative_target_mass": 0.2722,
+        "reditio_mind_prob": 0.3326,
+        "verbatim_first_tok_prob": 0.8338,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.5966,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 74.04,
+          "phase2_angle_intentional_vs_reflexive_deg": 71.29,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 79.29,
+          "phase1_in_angle_locative_vs_reflexive_deg": 59.51,
+          "fisher_discriminant_locative_vs_reflexive": 0.2932,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.4862,
+          "reflexive_participation_ratio": 19.9,
+          "reflexive_swap_asymmetry_cosine": -0.4807
+        }
+      },
+      {
+        "k": 8,
+        "pct_heads": 3.85,
+        "mean_ablated_R": 0.0177,
+        "discursive_3gram_div": 0.5,
+        "discursive_sample": "the principle of the memory of memory, which is the memory of the memory of",
+        "associative_target_mass": 0.284,
+        "reditio_mind_prob": 0.3999,
+        "verbatim_first_tok_prob": 0.8481,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.7319,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 73.09,
+          "phase2_angle_intentional_vs_reflexive_deg": 69.93,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 77.91,
+          "phase1_in_angle_locative_vs_reflexive_deg": 59.23,
+          "fisher_discriminant_locative_vs_reflexive": 0.3102,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.5136,
+          "reflexive_participation_ratio": 19.088,
+          "reflexive_swap_asymmetry_cosine": -0.4503
+        }
+      },
+      {
+        "k": 16,
+        "pct_heads": 7.69,
+        "mean_ablated_R": -0.0195,
+        "discursive_3gram_div": 0.4412,
+        "discursive_sample": "means of a process of recollection, which is a process of recollection. The",
+        "associative_target_mass": 0.2552,
+        "reditio_mind_prob": 0.3271,
+        "verbatim_first_tok_prob": 0.9264,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.8558,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 73.09,
+          "phase2_angle_intentional_vs_reflexive_deg": 73.36,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 77.15,
+          "phase1_in_angle_locative_vs_reflexive_deg": 60.59,
+          "fisher_discriminant_locative_vs_reflexive": 0.3055,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.5157,
+          "reflexive_participation_ratio": 19.61,
+          "reflexive_swap_asymmetry_cosine": -0.4093
+        }
+      },
+      {
+        "k": 32,
+        "pct_heads": 15.38,
+        "mean_ablated_R": 0.0281,
+        "discursive_3gram_div": 0.4412,
+        "discursive_sample": "means of the same. The present is the past is the future is the present is ",
+        "associative_target_mass": 0.1283,
+        "reditio_mind_prob": 0.2592,
+        "verbatim_first_tok_prob": 0.9466,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.9098,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 72.32,
+          "phase2_angle_intentional_vs_reflexive_deg": 72.44,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 80.7,
+          "phase1_in_angle_locative_vs_reflexive_deg": 63.8,
+          "fisher_discriminant_locative_vs_reflexive": 0.253,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.498,
+          "reflexive_participation_ratio": 20.331,
+          "reflexive_swap_asymmetry_cosine": -0.3642
+        }
+      },
+      {
+        "k": 48,
+        "pct_heads": 23.08,
+        "mean_ablated_R": 0.0542,
+        "discursive_3gram_div": 0.3529,
+        "discursive_sample": "the way. In the past, the mind constructs it anew. In the past, the mind co",
+        "associative_target_mass": 0.1071,
+        "reditio_mind_prob": 0.187,
+        "verbatim_first_tok_prob": 0.942,
+        "verbatim_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.8966,
+        "busa_geometry": {
+          "phase2_angle_locative_vs_reflexive_deg": 74.1,
+          "phase2_angle_intentional_vs_reflexive_deg": 74.37,
+          "phase2_angle_virtual_causal_vs_reflexive_deg": 82.94,
+          "phase1_in_angle_locative_vs_reflexive_deg": 65.93,
+          "fisher_discriminant_locative_vs_reflexive": 0.2203,
+          "centroid_cosine_dist_locative_vs_reflexive": 1.4925,
+          "reflexive_participation_ratio": 21.393,
+          "reflexive_swap_asymmetry_cosine": -0.3875
+        }
+      }
+    ]
+  }
+}

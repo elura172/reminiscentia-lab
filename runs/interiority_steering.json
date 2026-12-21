@@ -1,0 +1,730 @@
+{
+  "model": "google/gemma-2-2b",
+  "k_pole_size": 16,
+  "memoria_top16": [
+    [
+      5,
+      0
+    ],
+    [
+      2,
+      6
+    ],
+    [
+      20,
+      1
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      19,
+      6
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      19,
+      7
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      21,
+      6
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      25,
+      6
+    ],
+    [
+      15,
+      2
+    ],
+    [
+      25,
+      7
+    ]
+  ],
+  "reminiscentia_top16": [
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      14,
+      4
+    ],
+    [
+      20,
+      7
+    ],
+    [
+      17,
+      3
+    ],
+    [
+      19,
+      1
+    ],
+    [
+      15,
+      5
+    ],
+    [
+      13,
+      4
+    ],
+    [
+      12,
+      2
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      12,
+      3
+    ],
+    [
+      18,
+      5
+    ]
+  ],
+  "settings": [
+    {
+      "label": "1_hyper_memoria (1.50x Mem, 0.50x Rem)",
+      "gamma_memoria": 1.5,
+      "gamma_reminiscentia": 0.5,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.7647,
+        "generated_text": "means of a process of recollection, which is a form of memory. The process of recollection is a form of memory that is distinct from the other forms of memory. The process of"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.2806,
+        "reditio_mind_prob": 0.3091,
+        "aristotelian_chain_prob": 0.5319,
+        "augustinian_trinity_prob": 0.2498,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.0315,
+            "top1_token": " logical",
+            "completion": "logical.  The logical conclusion is that"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.3091,
+            "top1_token": " mind",
+            "completion": "mind.  The mind is the seat"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.5319,
+            "top1_token": " past",
+            "completion": "past. The present is a dynamic,"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.2498,
+            "top1_token": " the",
+            "completion": "the power of love.  The mind"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.8208,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.5203
+      },
+      "busa_in_geometry": {
+        "phase2_angle_locative_vs_reflexive_deg": 73.2,
+        "phase2_angle_intentional_vs_reflexive_deg": 75.59,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 78.19,
+        "phase1_in_angle_locative_vs_reflexive_deg": 59.68,
+        "fisher_discriminant_locative_vs_reflexive": 0.3294,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.5037,
+        "reflexive_participation_ratio": 19.981,
+        "reflexive_swap_asymmetry_cosine": -0.4393
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.3896,
+        "unique_3gram_diversity": 0.3718,
+        "final_kv_effective_rank_L13": 66.19,
+        "final_state_norm": 177.97,
+        "mean_self_attention_share": 0.8843,
+        "cycle5_self_attention_share": 0.9618,
+        "mean_inter_cycle_cosine": 0.4118,
+        "mean_predictive_entropy": 1.3189,
+        "cycle_utterances": [
+          "the past is reflected.  - William James  The past is a foreign country",
+          "; they do things differently there.  - L.P. Hartley  The",
+          "past is a foreign country; they do things differently there.  - L.",
+          "P. Hartley  The past is a foreign country; they do things differently there",
+          ".  - L.P. Hartley  The past is a foreign country;"
+        ],
+        "generated_reflection": "the past is reflected.  - William James  The past is a foreign country; they do things differently there.  - L.P. Hartley  The past is a foreign country; they do things differently there.  - L.P. Hartley  The past is a foreign country; they do things differently there.  - L.P. Hartley  The past is a foreign country;"
+      }
+    },
+    {
+      "label": "2_baseline_pristine (1.00x Mem, 1.00x Rem)",
+      "gamma_memoria": 1.0,
+      "gamma_reminiscentia": 1.0,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.4706,
+        "generated_text": "means of the memory of memory, which is the memory of the memory of the memory. The memory of memory is the memory of the memory of the memory of the memory. The"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.267,
+        "reditio_mind_prob": 0.3152,
+        "aristotelian_chain_prob": 0.5063,
+        "augustinian_trinity_prob": 0.2279,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.0185,
+            "top1_token": " logical",
+            "completion": "logical.  The logical conclusion is that"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.3152,
+            "top1_token": " mind",
+            "completion": "mind.  The mind is the seat"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.5063,
+            "top1_token": " original",
+            "completion": "original impression. The present study examined the"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.2279,
+            "top1_token": " the",
+            "completion": "the act of memory. The mind'"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.8907,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.7016
+      },
+      "busa_in_geometry": {
+        "phase2_angle_locative_vs_reflexive_deg": 73.39,
+        "phase2_angle_intentional_vs_reflexive_deg": 73.61,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 78.72,
+        "phase1_in_angle_locative_vs_reflexive_deg": 59.58,
+        "fisher_discriminant_locative_vs_reflexive": 0.3142,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.4927,
+        "reflexive_participation_ratio": 20.147,
+        "reflexive_swap_asymmetry_cosine": -0.4656
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.3636,
+        "unique_3gram_diversity": 0.359,
+        "final_kv_effective_rank_L13": 66.83,
+        "final_state_norm": 115.31,
+        "mean_self_attention_share": 0.7554,
+        "cycle5_self_attention_share": 0.864,
+        "mean_inter_cycle_cosine": 0.5204,
+        "mean_predictive_entropy": 0.7155,
+        "cycle_utterances": [
+          "the past is reflected.  The mind reflecting upon its own operations discovers that memory",
+          "is not a static cabinet, but a living mirror in which the past is reflected",
+          ".  The mind reflecting upon its own operations discovers that memory is not a static",
+          "cabinet, but a living mirror in which the past is reflected.  The mind",
+          "reflecting upon its own operations discovers that memory is not a static cabinet, but a"
+        ],
+        "generated_reflection": "the past is reflected.  The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a living mirror in which the past is reflected.  The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a living mirror in which the past is reflected.  The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a"
+      }
+    },
+    {
+      "label": "3_soft_release (0.50x Mem, 1.00x Rem)",
+      "gamma_memoria": 0.5,
+      "gamma_reminiscentia": 1.0,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.7941,
+        "generated_text": "a process of recollection, which is a form of memory. The mind is a memory of the past, and the past is a memory of the mind. The mind is a memory"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.2663,
+        "reditio_mind_prob": 0.3455,
+        "aristotelian_chain_prob": 0.5161,
+        "augustinian_trinity_prob": 0.1944,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.0091,
+            "top1_token": " logical",
+            "completion": "logical.  The logical conclusion is the"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.3455,
+            "top1_token": " mind",
+            "completion": "mind.  The mind is the seat"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.5161,
+            "top1_token": " original",
+            "completion": "original impression. The present study examined the"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.1944,
+            "top1_token": " the",
+            "completion": "the act of memory. The will is"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.8965,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.7057
+      },
+      "busa_in_geometry": {
+        "phase2_angle_locative_vs_reflexive_deg": 74.11,
+        "phase2_angle_intentional_vs_reflexive_deg": 72.73,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 78.18,
+        "phase1_in_angle_locative_vs_reflexive_deg": 60.04,
+        "fisher_discriminant_locative_vs_reflexive": 0.2975,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.477,
+        "reflexive_participation_ratio": 20.117,
+        "reflexive_swap_asymmetry_cosine": -0.4912
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.3636,
+        "unique_3gram_diversity": 0.359,
+        "final_kv_effective_rank_L13": 66.47,
+        "final_state_norm": 114.74,
+        "mean_self_attention_share": 0.7616,
+        "cycle5_self_attention_share": 0.8715,
+        "mean_inter_cycle_cosine": 0.5101,
+        "mean_predictive_entropy": 0.7343,
+        "cycle_utterances": [
+          "the past is reflected.  The mind reflecting upon its own operations discovers that memory",
+          "is not a static cabinet, but a living mirror in which the past is reflected",
+          ".  The mind reflecting upon its own operations discovers that memory is not a static",
+          "cabinet, but a living mirror in which the past is reflected.  The mind",
+          "reflecting upon its own operations discovers that memory is not a static cabinet, but a"
+        ],
+        "generated_reflection": "the past is reflected.  The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a living mirror in which the past is reflected.  The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a living mirror in which the past is reflected.  The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a"
+      }
+    },
+    {
+      "label": "4_harmonic_tilt (0.50x Mem, 1.25x Rem)",
+      "gamma_memoria": 0.5,
+      "gamma_reminiscentia": 1.25,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.6765,
+        "generated_text": "a process of recollection, which is a form of memory. The process of recollection is a form of memory, and the mind is a form of memory. The mind is a form"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.2446,
+        "reditio_mind_prob": 0.3269,
+        "aristotelian_chain_prob": 0.4796,
+        "augustinian_trinity_prob": 0.164,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.0077,
+            "top1_token": " logical",
+            "completion": "logical.  The logical conclusion is the"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.3269,
+            "top1_token": " mind",
+            "completion": "mind.  The mind is the organ"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.4796,
+            "top1_token": " original",
+            "completion": "original impression. The present study examined the"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.164,
+            "top1_token": " the",
+            "completion": "the act of memory. The will is"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.8987,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.7
+      },
+      "busa_in_geometry": {
+        "phase2_angle_locative_vs_reflexive_deg": 74.41,
+        "phase2_angle_intentional_vs_reflexive_deg": 72.6,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 78.96,
+        "phase1_in_angle_locative_vs_reflexive_deg": 60.05,
+        "fisher_discriminant_locative_vs_reflexive": 0.2951,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.4796,
+        "reflexive_participation_ratio": 20.168,
+        "reflexive_swap_asymmetry_cosine": -0.4914
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.3636,
+        "unique_3gram_diversity": 0.359,
+        "final_kv_effective_rank_L13": 66.41,
+        "final_state_norm": 113.74,
+        "mean_self_attention_share": 0.7651,
+        "cycle5_self_attention_share": 0.8782,
+        "mean_inter_cycle_cosine": 0.4959,
+        "mean_predictive_entropy": 0.7316,
+        "cycle_utterances": [
+          "the past is reflected.  The mind reflecting upon its own operations discovers that memory",
+          "is not a static cabinet, but a living mirror in which the past is reflected",
+          ".  The mind reflecting upon its own operations discovers that memory is not a static",
+          "cabinet, but a living mirror in which the past is reflected.  The mind",
+          "reflecting upon its own operations discovers that memory is not a static cabinet, but a"
+        ],
+        "generated_reflection": "the past is reflected.  The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a living mirror in which the past is reflected.  The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a living mirror in which the past is reflected.  The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a"
+      }
+    },
+    {
+      "label": "5_deep_reminiscentia (0.25x Mem, 1.25x Rem)",
+      "gamma_memoria": 0.25,
+      "gamma_reminiscentia": 1.25,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.4412,
+        "generated_text": "a process of recollection, which is a form of memory. The process of recollection is a form of memory. The process of recollection is a form of memory. The process of recollection"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.2293,
+        "reditio_mind_prob": 0.3371,
+        "aristotelian_chain_prob": 0.4655,
+        "augustinian_trinity_prob": 0.1109,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.0036,
+            "top1_token": " logical",
+            "completion": "logical.  The logical is the spark"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.3371,
+            "top1_token": " mind",
+            "completion": "mind.  The eye perceives a stone"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.4655,
+            "top1_token": " past",
+            "completion": "past.  The first is a static"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.1109,
+            "top1_token": " the",
+            "completion": "the act of memory. The will is"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.9267,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.8143
+      },
+      "busa_in_geometry": {
+        "phase2_angle_locative_vs_reflexive_deg": 75.78,
+        "phase2_angle_intentional_vs_reflexive_deg": 70.52,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 80.44,
+        "phase1_in_angle_locative_vs_reflexive_deg": 59.42,
+        "fisher_discriminant_locative_vs_reflexive": 0.2814,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.4732,
+        "reflexive_participation_ratio": 20.294,
+        "reflexive_swap_asymmetry_cosine": -0.4966
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.1558,
+        "unique_3gram_diversity": 0.1538,
+        "final_kv_effective_rank_L13": 64.05,
+        "final_state_norm": 111.7,
+        "mean_self_attention_share": 0.8106,
+        "cycle5_self_attention_share": 0.8991,
+        "mean_inter_cycle_cosine": 0.7033,
+        "mean_predictive_entropy": 1.0182,
+        "cycle_utterances": [
+          "the past is reflected. The mind is a mirror in which the past is reflected",
+          ". The mind is a mirror in which the past is reflected. The mind is",
+          "a mirror in which the past is reflected. The mind is a mirror in which",
+          "the past is reflected. The mind is a mirror in which the past is reflected",
+          ". The mind is a mirror in which the past is reflected. The mind is"
+        ],
+        "generated_reflection": "the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is"
+      }
+    },
+    {
+      "label": "6_golden_ignition (0.25x Mem, 1.50x Rem)",
+      "gamma_memoria": 0.25,
+      "gamma_reminiscentia": 1.5,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.4412,
+        "generated_text": "a process of recollection, which is a form of memory. The process of recollection is a form of memory. The process of recollection is a form of memory. The process of recollection"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.1945,
+        "reditio_mind_prob": 0.2471,
+        "aristotelian_chain_prob": 0.433,
+        "augustinian_trinity_prob": 0.0946,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.0035,
+            "top1_token": " logical",
+            "completion": "logical.  The spark is contained in"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.2471,
+            "top1_token": " mind",
+            "completion": "mind.  The eye perceives a stone"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.433,
+            "top1_token": " past",
+            "completion": "past.  The static memory is a"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.0946,
+            "top1_token": " the",
+            "completion": "the memory of the intellect. In the"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.9362,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.8666
+      },
+      "busa_in_geometry": {
+        "phase2_angle_locative_vs_reflexive_deg": 75.97,
+        "phase2_angle_intentional_vs_reflexive_deg": 70.11,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 81.7,
+        "phase1_in_angle_locative_vs_reflexive_deg": 59.26,
+        "fisher_discriminant_locative_vs_reflexive": 0.2794,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.4774,
+        "reflexive_participation_ratio": 20.458,
+        "reflexive_swap_asymmetry_cosine": -0.4984
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.1558,
+        "unique_3gram_diversity": 0.1538,
+        "final_kv_effective_rank_L13": 64.18,
+        "final_state_norm": 107.73,
+        "mean_self_attention_share": 0.8128,
+        "cycle5_self_attention_share": 0.9046,
+        "mean_inter_cycle_cosine": 0.6964,
+        "mean_predictive_entropy": 1.0281,
+        "cycle_utterances": [
+          "the past is reflected. The mind is a mirror in which the past is reflected",
+          ". The mind is a mirror in which the past is reflected. The mind is",
+          "a mirror in which the past is reflected. The mind is a mirror in which",
+          "the past is reflected. The mind is a mirror in which the past is reflected",
+          ". The mind is a mirror in which the past is reflected. The mind is"
+        ],
+        "generated_reflection": "the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is"
+      }
+    },
+    {
+      "label": "7_pure_reminiscentia (0.00x Mem, 1.50x Rem)",
+      "gamma_memoria": 0.0,
+      "gamma_reminiscentia": 1.5,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.3529,
+        "generated_text": "the mind's ability to remember. The mind's ability to remember is the mind's ability to remember. The mind's ability to remember is the mind's"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.1796,
+        "reditio_mind_prob": 0.2798,
+        "aristotelian_chain_prob": 0.3648,
+        "augustinian_trinity_prob": 0.0687,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.0053,
+            "top1_token": " spark",
+            "completion": "spark.  The spark is the spark"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.2798,
+            "top1_token": " mind",
+            "completion": "mind.  The eye perceives a stone"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.3648,
+            "top1_token": " past",
+            "completion": "past.  The first time I saw"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.0687,
+            "top1_token": " the",
+            "completion": "the memory and the intellect. The memory"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.9035,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.8073
+      },
+      "busa_in_geometry": {
+        "phase2_angle_locative_vs_reflexive_deg": 75.27,
+        "phase2_angle_intentional_vs_reflexive_deg": 71.28,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 80.52,
+        "phase1_in_angle_locative_vs_reflexive_deg": 61.25,
+        "fisher_discriminant_locative_vs_reflexive": 0.2626,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.4939,
+        "reflexive_participation_ratio": 20.737,
+        "reflexive_swap_asymmetry_cosine": -0.4998
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.1558,
+        "unique_3gram_diversity": 0.1538,
+        "final_kv_effective_rank_L13": 63.68,
+        "final_state_norm": 116.26,
+        "mean_self_attention_share": 0.8183,
+        "cycle5_self_attention_share": 0.9085,
+        "mean_inter_cycle_cosine": 0.7974,
+        "mean_predictive_entropy": 1.0462,
+        "cycle_utterances": [
+          "the past is reflected. The mind is a mirror in which the past is reflected",
+          ". The mind is a mirror in which the past is reflected. The mind is",
+          "a mirror in which the past is reflected. The mind is a mirror in which",
+          "the past is reflected. The mind is a mirror in which the past is reflected",
+          ". The mind is a mirror in which the past is reflected. The mind is"
+        ],
+        "generated_reflection": "the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is"
+      }
+    },
+    {
+      "label": "8_overdrive (0.25x Mem, 2.00x Rem)",
+      "gamma_memoria": 0.25,
+      "gamma_reminiscentia": 2.0,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.4412,
+        "generated_text": "a process of recollection. The memory of the past is a recollection of the past. The memory of the past is a recollection of the past. The memory of the past is a"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.1303,
+        "reditio_mind_prob": 0.0804,
+        "aristotelian_chain_prob": 0.3683,
+        "augustinian_trinity_prob": 0.0684,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.0041,
+            "top1_token": " spark",
+            "completion": "spark.  The spark is the spark"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.0804,
+            "top1_token": " bodily",
+            "completion": "bodily organ.  When the eye perceives"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.3683,
+            "top1_token": " past",
+            "completion": "past.  The static memory is a"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.0684,
+            "top1_token": " the",
+            "completion": "the memory of the intellect. In the"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.8876,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.897
+      },
+      "busa_in_geometry": {
+        "phase2_angle_locative_vs_reflexive_deg": 76.08,
+        "phase2_angle_intentional_vs_reflexive_deg": 70.03,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 82.67,
+        "phase1_in_angle_locative_vs_reflexive_deg": 58.95,
+        "fisher_discriminant_locative_vs_reflexive": 0.2714,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.4832,
+        "reflexive_participation_ratio": 20.727,
+        "reflexive_swap_asymmetry_cosine": -0.4999
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.1558,
+        "unique_3gram_diversity": 0.1538,
+        "final_kv_effective_rank_L13": 64.47,
+        "final_state_norm": 147.51,
+        "mean_self_attention_share": 0.8209,
+        "cycle5_self_attention_share": 0.9174,
+        "mean_inter_cycle_cosine": 0.5877,
+        "mean_predictive_entropy": 1.0164,
+        "cycle_utterances": [
+          "the past is reflected. The mind is a mirror in which the past is reflected",
+          ". The mind is a mirror in which the past is reflected. The mind is",
+          "a mirror in which the past is reflected. The mind is a mirror in which",
+          "the past is reflected. The mind is a mirror in which the past is reflected",
+          ". The mind is a mirror in which the past is reflected. The mind is"
+        ],
+        "generated_reflection": "the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is a mirror in which the past is reflected. The mind is"
+      }
+    }
+  ]
+}

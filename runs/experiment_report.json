@@ -1,0 +1,875 @@
+{
+  "model": "google/gemma-2-2b",
+  "device": "mps",
+  "experiment_1_reminiscentia_ablation": {
+    "prompt": "The paradox of memory is that in seeking to retrieve the past, the mind constructs it anew. In Thomistic psychology, reminiscentia operates by",
+    "prefill_tokens": 29,
+    "results": [
+      {
+        "condition": "baseline",
+        "ablation_type": "none",
+        "num_ablated_layers": 0,
+        "kl_from_baseline": 0.0,
+        "hidden_cosine_sim": 1.0,
+        "generated_text": "means of the memory of memory, which is the memory of the memory of the memory. The memory of memory is the memory of the memory of the memory of"
+      },
+      {
+        "condition": "permute_naive (All Layers)",
+        "ablation_type": "permute_naive",
+        "num_ablated_layers": 26,
+        "kl_from_baseline": 0.0,
+        "hidden_cosine_sim": 1.0,
+        "generated_text": "means of the memory of memory, which is the memory of the memory of the memory. The memory of memory is the memory of the memory of the memory of"
+      },
+      {
+        "condition": "permute_rerotate (Early L0-L7)",
+        "ablation_type": "permute_rerotate",
+        "num_ablated_layers": 8,
+        "kl_from_baseline": 0.355316,
+        "hidden_cosine_sim": 0.944346,
+        "generated_text": "means of which the mind is able to recall the past. The mind is able to recall the past by means of the memory of the past. The mind is"
+      },
+      {
+        "condition": "permute_rerotate (Mid L8-L17)",
+        "ablation_type": "permute_rerotate",
+        "num_ablated_layers": 10,
+        "kl_from_baseline": 0.135636,
+        "hidden_cosine_sim": 0.979712,
+        "generated_text": "means of a process of recollection, which is a form of memory. The process of recollection is a form of memory that is not a simple act of remembering,"
+      },
+      {
+        "condition": "permute_rerotate (Late L18-L25)",
+        "ablation_type": "permute_rerotate",
+        "num_ablated_layers": 8,
+        "kl_from_baseline": 0.034289,
+        "hidden_cosine_sim": 0.992905,
+        "generated_text": "a process of recollection, which is a form of memory. The mind is not a passive receptacle of information, but a dynamic agent that actively constructs the past."
+      },
+      {
+        "condition": "permute_rerotate (All Layers)",
+        "ablation_type": "permute_rerotate",
+        "num_ablated_layers": 26,
+        "kl_from_baseline": 2.513554,
+        "hidden_cosine_sim": 0.701519,
+        "generated_text": "its very nature is a construction. The mind is not a passive recorder of the past, but a creative agent that reconstructs the past in the present. The"
+      },
+      {
+        "condition": "permute_kv_decouple (Mid L8-L17)",
+        "ablation_type": "permute_kv_decouple",
+        "num_ablated_layers": 10,
+        "kl_from_baseline": 0.411768,
+        "hidden_cosine_sim": 0.906174,
+        "generated_text": "means of the memory of the past. The memory of the past is the memory of the present. The memory of the present is the memory of the future."
+      },
+      {
+        "condition": "zero_content (Mid L8-L17)",
+        "ablation_type": "zero_content",
+        "num_ablated_layers": 10,
+        "kl_from_baseline": 0.253354,
+        "hidden_cosine_sim": 0.882431,
+        "generated_text": "means of a process of recollection. The mind is not a passive receptacle of information, but a dynamic agent that actively seeks out and assimilates information. The mind"
+      },
+      {
+        "condition": "zero_content (Single L12)",
+        "ablation_type": "zero_content",
+        "num_ablated_layers": 1,
+        "kl_from_baseline": 0.008053,
+        "hidden_cosine_sim": 0.997517,
+        "generated_text": "a process of recollection, which is a form of memory. The mind is not a passive receptacle of information, but a dynamic agent that actively constructs the past."
+      }
+    ]
+  },
+  "experiment_2_attention_phenotypes": {
+    "prompt": "The paradox of memory is that in seeking to retrieve the past, the mind constructs it anew. In Thomistic psychology, reminiscentia operates by",
+    "num_layers": 26,
+    "num_heads_per_layer": 8,
+    "top_reminiscentia_heads": [
+      {
+        "layer": 1,
+        "head": 0,
+        "entropy": 1.3071,
+        "bos_sink_mass": 0.7233,
+        "jsd_positional": 0.0795,
+        "jsd_semantic": 0.0007,
+        "reminiscentia_index": 0.9814
+      },
+      {
+        "layer": 14,
+        "head": 4,
+        "entropy": 1.9392,
+        "bos_sink_mass": 0.1869,
+        "jsd_positional": 0.2216,
+        "jsd_semantic": 0.0026,
+        "reminiscentia_index": 0.9764
+      },
+      {
+        "layer": 17,
+        "head": 3,
+        "entropy": 1.1388,
+        "bos_sink_mass": 0.718,
+        "jsd_positional": 0.2074,
+        "jsd_semantic": 0.0055,
+        "reminiscentia_index": 0.9481
+      },
+      {
+        "layer": 15,
+        "head": 5,
+        "entropy": 1.7679,
+        "bos_sink_mass": 0.4266,
+        "jsd_positional": 0.4845,
+        "jsd_semantic": 0.0132,
+        "reminiscentia_index": 0.9469
+      },
+      {
+        "layer": 12,
+        "head": 2,
+        "entropy": 1.9297,
+        "bos_sink_mass": 0.3421,
+        "jsd_positional": 0.2111,
+        "jsd_semantic": 0.0066,
+        "reminiscentia_index": 0.9395
+      },
+      {
+        "layer": 2,
+        "head": 0,
+        "entropy": 0.8602,
+        "bos_sink_mass": 0.7218,
+        "jsd_positional": 0.586,
+        "jsd_semantic": 0.0213,
+        "reminiscentia_index": 0.9299
+      }
+    ],
+    "top_memoria_heads": [
+      {
+        "layer": 5,
+        "head": 0,
+        "entropy": 1.0359,
+        "bos_sink_mass": 0.208,
+        "jsd_positional": 0.0019,
+        "jsd_semantic": 0.5455,
+        "reminiscentia_index": -0.993
+      },
+      {
+        "layer": 2,
+        "head": 6,
+        "entropy": 1.0472,
+        "bos_sink_mass": 0.4245,
+        "jsd_positional": 0.0063,
+        "jsd_semantic": 0.4233,
+        "reminiscentia_index": -0.9708
+      },
+      {
+        "layer": 20,
+        "head": 1,
+        "entropy": 0.7369,
+        "bos_sink_mass": 0.738,
+        "jsd_positional": 0.0146,
+        "jsd_semantic": 0.4548,
+        "reminiscentia_index": -0.9377
+      },
+      {
+        "layer": 21,
+        "head": 7,
+        "entropy": 1.0365,
+        "bos_sink_mass": 0.6073,
+        "jsd_positional": 0.0195,
+        "jsd_semantic": 0.5904,
+        "reminiscentia_index": -0.9359
+      },
+      {
+        "layer": 3,
+        "head": 0,
+        "entropy": 1.558,
+        "bos_sink_mass": 0.4026,
+        "jsd_positional": 0.017,
+        "jsd_semantic": 0.4366,
+        "reminiscentia_index": -0.9251
+      },
+      {
+        "layer": 19,
+        "head": 6,
+        "entropy": 1.0477,
+        "bos_sink_mass": 0.6502,
+        "jsd_positional": 0.0229,
+        "jsd_semantic": 0.3908,
+        "reminiscentia_index": -0.8893
+      }
+    ],
+    "layer_summaries": [
+      {
+        "layer": 0,
+        "attn_type": "sliding_window",
+        "mean_entropy": 1.585,
+        "mean_reminiscentia_index": 0.2641,
+        "min_entropy_head": {
+          "head": 0,
+          "entropy": 0.833
+        },
+        "max_entropy_head": {
+          "head": 3,
+          "entropy": 2.273
+        },
+        "strongest_reminiscentia_head": {
+          "head": 3,
+          "R_index": 0.901
+        },
+        "strongest_memoria_head": {
+          "head": 0,
+          "R_index": -0.81
+        }
+      },
+      {
+        "layer": 1,
+        "attn_type": "global_full",
+        "mean_entropy": 1.0747,
+        "mean_reminiscentia_index": 0.3496,
+        "min_entropy_head": {
+          "head": 7,
+          "entropy": 0.406
+        },
+        "max_entropy_head": {
+          "head": 1,
+          "entropy": 2.215
+        },
+        "strongest_reminiscentia_head": {
+          "head": 0,
+          "R_index": 0.981
+        },
+        "strongest_memoria_head": {
+          "head": 2,
+          "R_index": -0.709
+        }
+      },
+      {
+        "layer": 2,
+        "attn_type": "sliding_window",
+        "mean_entropy": 1.0901,
+        "mean_reminiscentia_index": 0.2456,
+        "min_entropy_head": {
+          "head": 5,
+          "entropy": 0.495
+        },
+        "max_entropy_head": {
+          "head": 7,
+          "entropy": 2.099
+        },
+        "strongest_reminiscentia_head": {
+          "head": 0,
+          "R_index": 0.93
+        },
+        "strongest_memoria_head": {
+          "head": 6,
+          "R_index": -0.971
+        }
+      },
+      {
+        "layer": 3,
+        "attn_type": "global_full",
+        "mean_entropy": 1.0335,
+        "mean_reminiscentia_index": -0.1659,
+        "min_entropy_head": {
+          "head": 5,
+          "entropy": 0.679
+        },
+        "max_entropy_head": {
+          "head": 1,
+          "entropy": 1.761
+        },
+        "strongest_reminiscentia_head": {
+          "head": 2,
+          "R_index": 0.842
+        },
+        "strongest_memoria_head": {
+          "head": 0,
+          "R_index": -0.925
+        }
+      },
+      {
+        "layer": 4,
+        "attn_type": "sliding_window",
+        "mean_entropy": 1.3576,
+        "mean_reminiscentia_index": -0.0482,
+        "min_entropy_head": {
+          "head": 5,
+          "entropy": 0.806
+        },
+        "max_entropy_head": {
+          "head": 7,
+          "entropy": 1.807
+        },
+        "strongest_reminiscentia_head": {
+          "head": 4,
+          "R_index": 0.774
+        },
+        "strongest_memoria_head": {
+          "head": 1,
+          "R_index": -0.861
+        }
+      },
+      {
+        "layer": 5,
+        "attn_type": "global_full",
+        "mean_entropy": 1.4752,
+        "mean_reminiscentia_index": 0.108,
+        "min_entropy_head": {
+          "head": 4,
+          "entropy": 0.149
+        },
+        "max_entropy_head": {
+          "head": 7,
+          "entropy": 2.265
+        },
+        "strongest_reminiscentia_head": {
+          "head": 4,
+          "R_index": 0.907
+        },
+        "strongest_memoria_head": {
+          "head": 0,
+          "R_index": -0.993
+        }
+      },
+      {
+        "layer": 6,
+        "attn_type": "sliding_window",
+        "mean_entropy": 1.0649,
+        "mean_reminiscentia_index": 0.5697,
+        "min_entropy_head": {
+          "head": 3,
+          "entropy": 0.045
+        },
+        "max_entropy_head": {
+          "head": 7,
+          "entropy": 1.861
+        },
+        "strongest_reminiscentia_head": {
+          "head": 3,
+          "R_index": 0.973
+        },
+        "strongest_memoria_head": {
+          "head": 7,
+          "R_index": 0.158
+        }
+      },
+      {
+        "layer": 7,
+        "attn_type": "global_full",
+        "mean_entropy": 1.4385,
+        "mean_reminiscentia_index": 0.1943,
+        "min_entropy_head": {
+          "head": 6,
+          "entropy": 0.041
+        },
+        "max_entropy_head": {
+          "head": 7,
+          "entropy": 2.067
+        },
+        "strongest_reminiscentia_head": {
+          "head": 6,
+          "R_index": 0.985
+        },
+        "strongest_memoria_head": {
+          "head": 7,
+          "R_index": -0.49
+        }
+      },
+      {
+        "layer": 8,
+        "attn_type": "sliding_window",
+        "mean_entropy": 1.4956,
+        "mean_reminiscentia_index": 0.6373,
+        "min_entropy_head": {
+          "head": 6,
+          "entropy": 0.907
+        },
+        "max_entropy_head": {
+          "head": 4,
+          "entropy": 2.056
+        },
+        "strongest_reminiscentia_head": {
+          "head": 6,
+          "R_index": 0.908
+        },
+        "strongest_memoria_head": {
+          "head": 3,
+          "R_index": 0.38
+        }
+      },
+      {
+        "layer": 9,
+        "attn_type": "global_full",
+        "mean_entropy": 1.683,
+        "mean_reminiscentia_index": 0.3605,
+        "min_entropy_head": {
+          "head": 5,
+          "entropy": 1.101
+        },
+        "max_entropy_head": {
+          "head": 3,
+          "entropy": 1.993
+        },
+        "strongest_reminiscentia_head": {
+          "head": 6,
+          "R_index": 0.674
+        },
+        "strongest_memoria_head": {
+          "head": 0,
+          "R_index": -0.001
+        }
+      },
+      {
+        "layer": 10,
+        "attn_type": "sliding_window",
+        "mean_entropy": 1.5958,
+        "mean_reminiscentia_index": 0.1638,
+        "min_entropy_head": {
+          "head": 5,
+          "entropy": 0.428
+        },
+        "max_entropy_head": {
+          "head": 3,
+          "entropy": 1.916
+        },
+        "strongest_reminiscentia_head": {
+          "head": 6,
+          "R_index": 0.821
+        },
+        "strongest_memoria_head": {
+          "head": 0,
+          "R_index": -0.877
+        }
+      },
+      {
+        "layer": 11,
+        "attn_type": "global_full",
+        "mean_entropy": 1.7735,
+        "mean_reminiscentia_index": 0.2995,
+        "min_entropy_head": {
+          "head": 1,
+          "entropy": 1.404
+        },
+        "max_entropy_head": {
+          "head": 4,
+          "entropy": 2.187
+        },
+        "strongest_reminiscentia_head": {
+          "head": 3,
+          "R_index": 0.91
+        },
+        "strongest_memoria_head": {
+          "head": 5,
+          "R_index": -0.322
+        }
+      },
+      {
+        "layer": 12,
+        "attn_type": "sliding_window",
+        "mean_entropy": 1.5838,
+        "mean_reminiscentia_index": 0.6408,
+        "min_entropy_head": {
+          "head": 6,
+          "entropy": 0.743
+        },
+        "max_entropy_head": {
+          "head": 7,
+          "entropy": 2.17
+        },
+        "strongest_reminiscentia_head": {
+          "head": 2,
+          "R_index": 0.939
+        },
+        "strongest_memoria_head": {
+          "head": 6,
+          "R_index": -0.111
+        }
+      },
+      {
+        "layer": 13,
+        "attn_type": "global_full",
+        "mean_entropy": 1.684,
+        "mean_reminiscentia_index": 0.3114,
+        "min_entropy_head": {
+          "head": 4,
+          "entropy": 0.952
+        },
+        "max_entropy_head": {
+          "head": 3,
+          "entropy": 2.004
+        },
+        "strongest_reminiscentia_head": {
+          "head": 4,
+          "R_index": 0.941
+        },
+        "strongest_memoria_head": {
+          "head": 0,
+          "R_index": -0.682
+        }
+      },
+      {
+        "layer": 14,
+        "attn_type": "sliding_window",
+        "mean_entropy": 1.6305,
+        "mean_reminiscentia_index": 0.7617,
+        "min_entropy_head": {
+          "head": 0,
+          "entropy": 0.423
+        },
+        "max_entropy_head": {
+          "head": 5,
+          "entropy": 2.189
+        },
+        "strongest_reminiscentia_head": {
+          "head": 0,
+          "R_index": 0.986
+        },
+        "strongest_memoria_head": {
+          "head": 6,
+          "R_index": 0.494
+        }
+      },
+      {
+        "layer": 15,
+        "attn_type": "global_full",
+        "mean_entropy": 1.3574,
+        "mean_reminiscentia_index": 0.2782,
+        "min_entropy_head": {
+          "head": 0,
+          "entropy": 0.167
+        },
+        "max_entropy_head": {
+          "head": 7,
+          "entropy": 2.105
+        },
+        "strongest_reminiscentia_head": {
+          "head": 0,
+          "R_index": 0.974
+        },
+        "strongest_memoria_head": {
+          "head": 2,
+          "R_index": -0.751
+        }
+      },
+      {
+        "layer": 16,
+        "attn_type": "sliding_window",
+        "mean_entropy": 1.8627,
+        "mean_reminiscentia_index": 0.634,
+        "min_entropy_head": {
+          "head": 5,
+          "entropy": 1.581
+        },
+        "max_entropy_head": {
+          "head": 2,
+          "entropy": 2.046
+        },
+        "strongest_reminiscentia_head": {
+          "head": 7,
+          "R_index": 0.859
+        },
+        "strongest_memoria_head": {
+          "head": 3,
+          "R_index": 0.174
+        }
+      },
+      {
+        "layer": 17,
+        "attn_type": "global_full",
+        "mean_entropy": 1.4541,
+        "mean_reminiscentia_index": 0.2647,
+        "min_entropy_head": {
+          "head": 0,
+          "entropy": 0.925
+        },
+        "max_entropy_head": {
+          "head": 2,
+          "entropy": 1.85
+        },
+        "strongest_reminiscentia_head": {
+          "head": 3,
+          "R_index": 0.948
+        },
+        "strongest_memoria_head": {
+          "head": 6,
+          "R_index": -0.227
+        }
+      },
+      {
+        "layer": 18,
+        "attn_type": "sliding_window",
+        "mean_entropy": 1.2923,
+        "mean_reminiscentia_index": 0.4082,
+        "min_entropy_head": {
+          "head": 5,
+          "entropy": 0.876
+        },
+        "max_entropy_head": {
+          "head": 3,
+          "entropy": 1.677
+        },
+        "strongest_reminiscentia_head": {
+          "head": 5,
+          "R_index": 0.895
+        },
+        "strongest_memoria_head": {
+          "head": 0,
+          "R_index": -0.567
+        }
+      },
+      {
+        "layer": 19,
+        "attn_type": "global_full",
+        "mean_entropy": 1.0649,
+        "mean_reminiscentia_index": 0.1424,
+        "min_entropy_head": {
+          "head": 2,
+          "entropy": 0.569
+        },
+        "max_entropy_head": {
+          "head": 5,
+          "entropy": 2.113
+        },
+        "strongest_reminiscentia_head": {
+          "head": 2,
+          "R_index": 0.955
+        },
+        "strongest_memoria_head": {
+          "head": 6,
+          "R_index": -0.889
+        }
+      },
+      {
+        "layer": 20,
+        "attn_type": "sliding_window",
+        "mean_entropy": 1.0719,
+        "mean_reminiscentia_index": 0.2142,
+        "min_entropy_head": {
+          "head": 4,
+          "entropy": 0.553
+        },
+        "max_entropy_head": {
+          "head": 3,
+          "entropy": 1.555
+        },
+        "strongest_reminiscentia_head": {
+          "head": 7,
+          "R_index": 0.949
+        },
+        "strongest_memoria_head": {
+          "head": 1,
+          "R_index": -0.938
+        }
+      },
+      {
+        "layer": 21,
+        "attn_type": "global_full",
+        "mean_entropy": 1.2325,
+        "mean_reminiscentia_index": -0.0215,
+        "min_entropy_head": {
+          "head": 6,
+          "entropy": 0.998
+        },
+        "max_entropy_head": {
+          "head": 0,
+          "entropy": 1.716
+        },
+        "strongest_reminiscentia_head": {
+          "head": 5,
+          "R_index": 0.867
+        },
+        "strongest_memoria_head": {
+          "head": 7,
+          "R_index": -0.936
+        }
+      },
+      {
+        "layer": 22,
+        "attn_type": "sliding_window",
+        "mean_entropy": 0.8944,
+        "mean_reminiscentia_index": 0.727,
+        "min_entropy_head": {
+          "head": 3,
+          "entropy": 0.321
+        },
+        "max_entropy_head": {
+          "head": 1,
+          "entropy": 1.762
+        },
+        "strongest_reminiscentia_head": {
+          "head": 2,
+          "R_index": 0.958
+        },
+        "strongest_memoria_head": {
+          "head": 0,
+          "R_index": 0.372
+        }
+      },
+      {
+        "layer": 23,
+        "attn_type": "global_full",
+        "mean_entropy": 0.9958,
+        "mean_reminiscentia_index": 0.4914,
+        "min_entropy_head": {
+          "head": 6,
+          "entropy": 0.435
+        },
+        "max_entropy_head": {
+          "head": 5,
+          "entropy": 1.501
+        },
+        "strongest_reminiscentia_head": {
+          "head": 6,
+          "R_index": 0.863
+        },
+        "strongest_memoria_head": {
+          "head": 1,
+          "R_index": -0.365
+        }
+      },
+      {
+        "layer": 24,
+        "attn_type": "sliding_window",
+        "mean_entropy": 1.1262,
+        "mean_reminiscentia_index": 0.4272,
+        "min_entropy_head": {
+          "head": 7,
+          "entropy": 0.677
+        },
+        "max_entropy_head": {
+          "head": 3,
+          "entropy": 1.639
+        },
+        "strongest_reminiscentia_head": {
+          "head": 7,
+          "R_index": 0.696
+        },
+        "strongest_memoria_head": {
+          "head": 1,
+          "R_index": -0.156
+        }
+      },
+      {
+        "layer": 25,
+        "attn_type": "global_full",
+        "mean_entropy": 1.0275,
+        "mean_reminiscentia_index": 0.0249,
+        "min_entropy_head": {
+          "head": 0,
+          "entropy": 0.678
+        },
+        "max_entropy_head": {
+          "head": 4,
+          "entropy": 1.624
+        },
+        "strongest_reminiscentia_head": {
+          "head": 4,
+          "R_index": 0.857
+        },
+        "strongest_memoria_head": {
+          "head": 6,
+          "R_index": -0.76
+        }
+      }
+    ]
+  },
+  "experiment_3_augustinian_memoria_sui": {
+    "seed_prompt": "The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a living mirror in which",
+    "seed_tokens": 23,
+    "loops": [
+      {
+        "cycle": 1,
+        "total_seq_len": 39,
+        "memoria": {
+          "state_vector_norm": 141.222,
+          "kv_effective_rank_L13": 28.027
+        },
+        "intelligentia": {
+          "self_generated_attention_share": 0.5368,
+          "bos_sink_share": 0.435,
+          "interior_state_cosine_prev": 1.0,
+          "interior_state_drift_l2": 0.0
+        },
+        "voluntas": {
+          "predictive_entropy_nats": 2.2166,
+          "mean_top1_confidence": 0.5498
+        },
+        "cycle_utterance": "the past is reflected.  The mind reflecting upon its own operations discovers that memory"
+      },
+      {
+        "cycle": 2,
+        "total_seq_len": 55,
+        "memoria": {
+          "state_vector_norm": 222.981,
+          "kv_effective_rank_L13": 38.582
+        },
+        "intelligentia": {
+          "self_generated_attention_share": 0.7197,
+          "bos_sink_share": 0.382,
+          "interior_state_cosine_prev": 0.0726,
+          "interior_state_drift_l2": 255.128
+        },
+        "voluntas": {
+          "predictive_entropy_nats": 0.0556,
+          "mean_top1_confidence": 0.9938
+        },
+        "cycle_utterance": "is not a static cabinet, but a living mirror in which the past is reflected"
+      },
+      {
+        "cycle": 3,
+        "total_seq_len": 71,
+        "memoria": {
+          "state_vector_norm": 106.873,
+          "kv_effective_rank_L13": 48.469
+        },
+        "intelligentia": {
+          "self_generated_attention_share": 0.7969,
+          "bos_sink_share": 0.3864,
+          "interior_state_cosine_prev": 0.5083,
+          "interior_state_drift_l2": 192.138
+        },
+        "voluntas": {
+          "predictive_entropy_nats": 0.8169,
+          "mean_top1_confidence": 0.8522
+        },
+        "cycle_utterance": ".  The mind reflecting upon its own operations discovers that memory is not a static"
+      },
+      {
+        "cycle": 4,
+        "total_seq_len": 87,
+        "memoria": {
+          "state_vector_norm": 123.486,
+          "kv_effective_rank_L13": 58.003
+        },
+        "intelligentia": {
+          "self_generated_attention_share": 0.8595,
+          "bos_sink_share": 0.3722,
+          "interior_state_cosine_prev": 0.7278,
+          "interior_state_drift_l2": 86.377
+        },
+        "voluntas": {
+          "predictive_entropy_nats": 0.4363,
+          "mean_top1_confidence": 0.9326
+        },
+        "cycle_utterance": "cabinet, but a living mirror in which the past is reflected.  The mind"
+      },
+      {
+        "cycle": 5,
+        "total_seq_len": 103,
+        "memoria": {
+          "state_vector_norm": 115.306,
+          "kv_effective_rank_L13": 66.83
+        },
+        "intelligentia": {
+          "self_generated_attention_share": 0.864,
+          "bos_sink_share": 0.3491,
+          "interior_state_cosine_prev": 0.773,
+          "interior_state_drift_l2": 80.813
+        },
+        "voluntas": {
+          "predictive_entropy_nats": 0.0521,
+          "mean_top1_confidence": 0.9936
+        },
+        "cycle_utterance": "reflecting upon its own operations discovers that memory is not a static cabinet, but a"
+      }
+    ],
+    "full_text": "The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a living mirror in which the past is reflected.\n\nThe mind reflecting upon its own operations discovers that memory is not a static cabinet, but a living mirror in which the past is reflected.\n\nThe mind reflecting upon its own operations discovers that memory is not a static cabinet, but a living mirror in which the past is reflected.\n\nThe mind reflecting upon its own operations discovers that memory is not a static cabinet, but a"
+  }
+}

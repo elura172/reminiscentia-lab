@@ -1,0 +1,9 @@
+[project]
+name = "reminiscentia-lab"
+version = "0.1.0"
+description = "Thomistic Reminiscentia vs. Static Memoria & Augustinian Memoria Sui in Transformer KV-Caches"
+requires-python = ">=3.11"
+dependencies = ["torch", "transformers", "accelerate", "numpy"]
+
+[project.optional-dependencies]
+paper = ["matplotlib"]

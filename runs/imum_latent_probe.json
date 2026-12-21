@@ -1,0 +1,1677 @@
+{
+  "part1_imum_geometry": {
+    "total_sentences": 390,
+    "band_summary_phase2_centroid_cos": {
+      "early_L0_L5": {
+        "1_locative": 0.2274,
+        "2_integral_part": -0.0027,
+        "3_taxonomic_species": -0.1501,
+        "4_constitutive_genus": -0.0357,
+        "5_formal_inherence": -0.3187,
+        "6_virtual_causal": -0.1038,
+        "7_teleological": -0.073,
+        "8_intentional": -0.1451,
+        "9_reflexive_reditio": -0.2741
+      },
+      "mid_L10_L16": {
+        "1_locative": 0.3584,
+        "2_integral_part": 0.1935,
+        "3_taxonomic_species": -0.2687,
+        "4_constitutive_genus": -0.0996,
+        "5_formal_inherence": -0.2048,
+        "6_virtual_causal": -0.1824,
+        "7_teleological": -0.0881,
+        "8_intentional": -0.2534,
+        "9_reflexive_reditio": -0.3557
+      },
+      "late_L19_L25": {
+        "1_locative": 0.4328,
+        "2_integral_part": 0.1831,
+        "3_taxonomic_species": -0.1665,
+        "4_constitutive_genus": -0.2047,
+        "5_formal_inherence": -0.2746,
+        "6_virtual_causal": -0.1323,
+        "7_teleological": -0.0803,
+        "8_intentional": -0.3538,
+        "9_reflexive_reditio": -0.2313
+      }
+    },
+    "band_summary_phase1_in_centroid_cos": {
+      "early_L0_L5": {
+        "1_locative": -0.0524,
+        "2_integral_part": -0.1764,
+        "3_taxonomic_species": -0.154,
+        "4_constitutive_genus": -0.2512,
+        "5_formal_inherence": -0.0305,
+        "6_virtual_causal": 0.0155,
+        "7_teleological": 0.1904,
+        "8_intentional": -0.0445,
+        "9_reflexive_reditio": -0.0181
+      },
+      "mid_L10_L16": {
+        "1_locative": 0.0045,
+        "2_integral_part": -0.2518,
+        "3_taxonomic_species": -0.1003,
+        "4_constitutive_genus": -0.2064,
+        "5_formal_inherence": 0.1612,
+        "6_virtual_causal": -0.1059,
+        "7_teleological": 0.2053,
+        "8_intentional": -0.0906,
+        "9_reflexive_reditio": -0.1391
+      },
+      "late_L19_L25": {
+        "1_locative": 0.0322,
+        "2_integral_part": -0.2272,
+        "3_taxonomic_species": 0.0137,
+        "4_constitutive_genus": -0.1238,
+        "5_formal_inherence": -0.0053,
+        "6_virtual_causal": 0.0456,
+        "7_teleological": 0.1419,
+        "8_intentional": -0.1047,
+        "9_reflexive_reditio": -0.1852
+      }
+    },
+    "layer_records": [
+      {
+        "layer": 0,
+        "imum_participation_ratio": 26.084,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.1064
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1517
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.1064,
+          "2_integral_part": -0.0633,
+          "3_taxonomic_species": -0.1148,
+          "4_constitutive_genus": -0.0253,
+          "5_formal_inherence": -0.3291,
+          "6_virtual_causal": -0.0972,
+          "7_teleological": -0.0531,
+          "8_intentional": -0.068,
+          "9_reflexive_reditio": -0.2072
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": -0.0525,
+          "2_integral_part": -0.03,
+          "3_taxonomic_species": -0.1728,
+          "4_constitutive_genus": -0.2222,
+          "5_formal_inherence": -0.1573,
+          "6_virtual_causal": 0.0459,
+          "7_teleological": 0.1517,
+          "8_intentional": -0.0213,
+          "9_reflexive_reditio": -0.025
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 86.26,
+          "2_integral_part": 80.5,
+          "3_taxonomic_species": 77.2,
+          "4_constitutive_genus": 82.39,
+          "5_formal_inherence": 75.07,
+          "6_virtual_causal": 78.16,
+          "7_teleological": 83.47,
+          "8_intentional": 80.89,
+          "9_reflexive_reditio": 79.33
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.9647,
+          "9_reflexive_reditio": -0.8322,
+          "10_imum_substrate": -0.9702
+        }
+      },
+      {
+        "layer": 1,
+        "imum_participation_ratio": 25.811,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.1559
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1767
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.1559,
+          "2_integral_part": -0.0436,
+          "3_taxonomic_species": -0.1235,
+          "4_constitutive_genus": -0.0077,
+          "5_formal_inherence": -0.3309,
+          "6_virtual_causal": -0.0859,
+          "7_teleological": -0.0569,
+          "8_intentional": -0.1003,
+          "9_reflexive_reditio": -0.2607
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": -0.066,
+          "2_integral_part": -0.1339,
+          "3_taxonomic_species": -0.0861,
+          "4_constitutive_genus": -0.159,
+          "5_formal_inherence": -0.1092,
+          "6_virtual_causal": 0.0091,
+          "7_teleological": 0.1767,
+          "8_intentional": -0.0784,
+          "9_reflexive_reditio": -0.0666
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 83.48,
+          "2_integral_part": 79.72,
+          "3_taxonomic_species": 79.28,
+          "4_constitutive_genus": 82.93,
+          "5_formal_inherence": 74.53,
+          "6_virtual_causal": 77.45,
+          "7_teleological": 83.27,
+          "8_intentional": 80.54,
+          "9_reflexive_reditio": 78.7
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.9017,
+          "9_reflexive_reditio": -0.7911,
+          "10_imum_substrate": -0.9289
+        }
+      },
+      {
+        "layer": 2,
+        "imum_participation_ratio": 25.597,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.2444
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.2951
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.2444,
+          "2_integral_part": -0.0166,
+          "3_taxonomic_species": -0.1119,
+          "4_constitutive_genus": -0.0222,
+          "5_formal_inherence": -0.3101,
+          "6_virtual_causal": -0.0928,
+          "7_teleological": -0.1158,
+          "8_intentional": -0.1356,
+          "9_reflexive_reditio": -0.2865
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": -0.1018,
+          "2_integral_part": -0.2355,
+          "3_taxonomic_species": -0.1795,
+          "4_constitutive_genus": -0.2592,
+          "5_formal_inherence": -0.0581,
+          "6_virtual_causal": 0.0658,
+          "7_teleological": 0.2951,
+          "8_intentional": -0.0109,
+          "9_reflexive_reditio": -0.0016
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 81.38,
+          "2_integral_part": 81.93,
+          "3_taxonomic_species": 84.44,
+          "4_constitutive_genus": 81.01,
+          "5_formal_inherence": 70.49,
+          "6_virtual_causal": 80.12,
+          "7_teleological": 80.05,
+          "8_intentional": 78.57,
+          "9_reflexive_reditio": 79.45
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.8453,
+          "9_reflexive_reditio": -0.7537,
+          "10_imum_substrate": -0.8984
+        }
+      },
+      {
+        "layer": 3,
+        "imum_participation_ratio": 25.279,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.2755
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1447
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.2755,
+          "2_integral_part": 0.0194,
+          "3_taxonomic_species": -0.1557,
+          "4_constitutive_genus": -0.0359,
+          "5_formal_inherence": -0.3568,
+          "6_virtual_causal": -0.0935,
+          "7_teleological": -0.0723,
+          "8_intentional": -0.1482,
+          "9_reflexive_reditio": -0.3098
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": -0.0484,
+          "2_integral_part": -0.1971,
+          "3_taxonomic_species": -0.1854,
+          "4_constitutive_genus": -0.2849,
+          "5_formal_inherence": 0.0276,
+          "6_virtual_causal": -0.0412,
+          "7_teleological": 0.1447,
+          "8_intentional": -0.0761,
+          "9_reflexive_reditio": 0.0599
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 80.72,
+          "2_integral_part": 82.17,
+          "3_taxonomic_species": 78.7,
+          "4_constitutive_genus": 81.47,
+          "5_formal_inherence": 70.91,
+          "6_virtual_causal": 80.05,
+          "7_teleological": 84.49,
+          "8_intentional": 79.78,
+          "9_reflexive_reditio": 76.98
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.813,
+          "9_reflexive_reditio": -0.7306,
+          "10_imum_substrate": -0.881
+        }
+      },
+      {
+        "layer": 4,
+        "imum_participation_ratio": 25.004,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.2668
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.2012
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.2668,
+          "2_integral_part": 0.0616,
+          "3_taxonomic_species": -0.1982,
+          "4_constitutive_genus": -0.061,
+          "5_formal_inherence": -0.2925,
+          "6_virtual_causal": -0.1381,
+          "7_teleological": -0.0659,
+          "8_intentional": -0.1965,
+          "9_reflexive_reditio": -0.2873
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": -0.0283,
+          "2_integral_part": -0.236,
+          "3_taxonomic_species": -0.1907,
+          "4_constitutive_genus": -0.2969,
+          "5_formal_inherence": 0.0611,
+          "6_virtual_causal": -0.0102,
+          "7_teleological": 0.2012,
+          "8_intentional": -0.0295,
+          "9_reflexive_reditio": -0.0204
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 80.51,
+          "2_integral_part": 79.15,
+          "3_taxonomic_species": 77.15,
+          "4_constitutive_genus": 84.28,
+          "5_formal_inherence": 77.08,
+          "6_virtual_causal": 80.0,
+          "7_teleological": 84.02,
+          "8_intentional": 83.93,
+          "9_reflexive_reditio": 79.62
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.783,
+          "9_reflexive_reditio": -0.6944,
+          "10_imum_substrate": -0.8518
+        }
+      },
+      {
+        "layer": 5,
+        "imum_participation_ratio": 25.095,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.3155
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1727
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.3155,
+          "2_integral_part": 0.0261,
+          "3_taxonomic_species": -0.1963,
+          "4_constitutive_genus": -0.0619,
+          "5_formal_inherence": -0.293,
+          "6_virtual_causal": -0.1152,
+          "7_teleological": -0.074,
+          "8_intentional": -0.2218,
+          "9_reflexive_reditio": -0.2933
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": -0.0175,
+          "2_integral_part": -0.2261,
+          "3_taxonomic_species": -0.1092,
+          "4_constitutive_genus": -0.2851,
+          "5_formal_inherence": 0.053,
+          "6_virtual_causal": 0.0238,
+          "7_teleological": 0.1727,
+          "8_intentional": -0.051,
+          "9_reflexive_reditio": -0.0548
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 78.74,
+          "2_integral_part": 82.06,
+          "3_taxonomic_species": 79.69,
+          "4_constitutive_genus": 80.04,
+          "5_formal_inherence": 73.17,
+          "6_virtual_causal": 79.49,
+          "7_teleological": 84.16,
+          "8_intentional": 80.1,
+          "9_reflexive_reditio": 78.37
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.733,
+          "9_reflexive_reditio": -0.6403,
+          "10_imum_substrate": -0.8053
+        }
+      },
+      {
+        "layer": 6,
+        "imum_participation_ratio": 24.587,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.3086
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1904
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.3086,
+          "2_integral_part": 0.1161,
+          "3_taxonomic_species": -0.2735,
+          "4_constitutive_genus": -0.1238,
+          "5_formal_inherence": -0.2701,
+          "6_virtual_causal": -0.1484,
+          "7_teleological": -0.0428,
+          "8_intentional": -0.17,
+          "9_reflexive_reditio": -0.3417
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": -0.0058,
+          "2_integral_part": -0.2239,
+          "3_taxonomic_species": -0.1252,
+          "4_constitutive_genus": -0.2426,
+          "5_formal_inherence": 0.0925,
+          "6_virtual_causal": 0.0116,
+          "7_teleological": 0.1904,
+          "8_intentional": -0.0954,
+          "9_reflexive_reditio": -0.0879
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 80.1,
+          "2_integral_part": 75.5,
+          "3_taxonomic_species": 73.9,
+          "4_constitutive_genus": 79.83,
+          "5_formal_inherence": 71.7,
+          "6_virtual_causal": 76.09,
+          "7_teleological": 82.46,
+          "8_intentional": 85.42,
+          "9_reflexive_reditio": 73.84
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.7025,
+          "9_reflexive_reditio": -0.6256,
+          "10_imum_substrate": -0.7878
+        }
+      },
+      {
+        "layer": 7,
+        "imum_participation_ratio": 24.437,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.2842
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1182
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.2842,
+          "2_integral_part": 0.0311,
+          "3_taxonomic_species": -0.177,
+          "4_constitutive_genus": -0.0716,
+          "5_formal_inherence": -0.2654,
+          "6_virtual_causal": -0.1726,
+          "7_teleological": -0.1055,
+          "8_intentional": -0.1811,
+          "9_reflexive_reditio": -0.3237
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": 0.0003,
+          "2_integral_part": -0.1852,
+          "3_taxonomic_species": -0.1047,
+          "4_constitutive_genus": -0.2556,
+          "5_formal_inherence": 0.0748,
+          "6_virtual_causal": -0.0331,
+          "7_teleological": 0.1182,
+          "8_intentional": -0.0548,
+          "9_reflexive_reditio": -0.1014
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 77.99,
+          "2_integral_part": 78.18,
+          "3_taxonomic_species": 78.96,
+          "4_constitutive_genus": 81.33,
+          "5_formal_inherence": 74.06,
+          "6_virtual_causal": 75.5,
+          "7_teleological": 79.37,
+          "8_intentional": 82.97,
+          "9_reflexive_reditio": 73.8
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.659,
+          "9_reflexive_reditio": -0.5912,
+          "10_imum_substrate": -0.7438
+        }
+      },
+      {
+        "layer": 8,
+        "imum_participation_ratio": 23.972,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.2596
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1831
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.2596,
+          "2_integral_part": 0.0844,
+          "3_taxonomic_species": -0.2248,
+          "4_constitutive_genus": -0.0993,
+          "5_formal_inherence": -0.2196,
+          "6_virtual_causal": -0.1916,
+          "7_teleological": -0.0637,
+          "8_intentional": -0.1485,
+          "9_reflexive_reditio": -0.3336
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": -0.0313,
+          "2_integral_part": -0.2208,
+          "3_taxonomic_species": -0.151,
+          "4_constitutive_genus": -0.2457,
+          "5_formal_inherence": 0.1236,
+          "6_virtual_causal": -0.0949,
+          "7_teleological": 0.1831,
+          "8_intentional": -0.0362,
+          "9_reflexive_reditio": -0.0888
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 77.38,
+          "2_integral_part": 75.39,
+          "3_taxonomic_species": 76.14,
+          "4_constitutive_genus": 78.23,
+          "5_formal_inherence": 71.24,
+          "6_virtual_causal": 72.63,
+          "7_teleological": 77.23,
+          "8_intentional": 75.93,
+          "9_reflexive_reditio": 71.31
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.6228,
+          "9_reflexive_reditio": -0.5654,
+          "10_imum_substrate": -0.7171
+        }
+      },
+      {
+        "layer": 9,
+        "imum_participation_ratio": 24.272,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.2725
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1831
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.2725,
+          "2_integral_part": 0.1054,
+          "3_taxonomic_species": -0.2547,
+          "4_constitutive_genus": -0.0667,
+          "5_formal_inherence": -0.1978,
+          "6_virtual_causal": -0.1844,
+          "7_teleological": -0.0457,
+          "8_intentional": -0.196,
+          "9_reflexive_reditio": -0.3406
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": -0.0094,
+          "2_integral_part": -0.2449,
+          "3_taxonomic_species": -0.1114,
+          "4_constitutive_genus": -0.2305,
+          "5_formal_inherence": 0.1305,
+          "6_virtual_causal": -0.0644,
+          "7_teleological": 0.1831,
+          "8_intentional": -0.0622,
+          "9_reflexive_reditio": -0.1306
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 76.37,
+          "2_integral_part": 76.8,
+          "3_taxonomic_species": 78.87,
+          "4_constitutive_genus": 81.86,
+          "5_formal_inherence": 76.5,
+          "6_virtual_causal": 75.89,
+          "7_teleological": 82.29,
+          "8_intentional": 79.38,
+          "9_reflexive_reditio": 74.96
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.5791,
+          "9_reflexive_reditio": -0.5127,
+          "10_imum_substrate": -0.6773
+        }
+      },
+      {
+        "layer": 10,
+        "imum_participation_ratio": 23.639,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.3191
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.207
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.3191,
+          "2_integral_part": 0.1081,
+          "3_taxonomic_species": -0.2445,
+          "4_constitutive_genus": -0.0732,
+          "5_formal_inherence": -0.2176,
+          "6_virtual_causal": -0.1749,
+          "7_teleological": -0.0833,
+          "8_intentional": -0.2063,
+          "9_reflexive_reditio": -0.3214
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": -0.0104,
+          "2_integral_part": -0.268,
+          "3_taxonomic_species": -0.1203,
+          "4_constitutive_genus": -0.2186,
+          "5_formal_inherence": 0.1619,
+          "6_virtual_causal": -0.1054,
+          "7_teleological": 0.207,
+          "8_intentional": -0.051,
+          "9_reflexive_reditio": -0.1325
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 79.0,
+          "2_integral_part": 75.64,
+          "3_taxonomic_species": 75.12,
+          "4_constitutive_genus": 79.15,
+          "5_formal_inherence": 80.24,
+          "6_virtual_causal": 74.26,
+          "7_teleological": 82.8,
+          "8_intentional": 72.21,
+          "9_reflexive_reditio": 70.53
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.5335,
+          "9_reflexive_reditio": -0.4578,
+          "10_imum_substrate": -0.6387
+        }
+      },
+      {
+        "layer": 11,
+        "imum_participation_ratio": 22.955,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.3225
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1856
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.3225,
+          "2_integral_part": 0.1745,
+          "3_taxonomic_species": -0.2574,
+          "4_constitutive_genus": -0.082,
+          "5_formal_inherence": -0.1966,
+          "6_virtual_causal": -0.2135,
+          "7_teleological": -0.09,
+          "8_intentional": -0.221,
+          "9_reflexive_reditio": -0.3387
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": -0.0395,
+          "2_integral_part": -0.2469,
+          "3_taxonomic_species": -0.1335,
+          "4_constitutive_genus": -0.2196,
+          "5_formal_inherence": 0.1719,
+          "6_virtual_causal": -0.1503,
+          "7_teleological": 0.1856,
+          "8_intentional": -0.0436,
+          "9_reflexive_reditio": -0.0985
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 62.75,
+          "2_integral_part": 73.23,
+          "3_taxonomic_species": 74.94,
+          "4_constitutive_genus": 75.81,
+          "5_formal_inherence": 80.76,
+          "6_virtual_causal": 72.04,
+          "7_teleological": 76.6,
+          "8_intentional": 70.54,
+          "9_reflexive_reditio": 69.51
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.4873,
+          "9_reflexive_reditio": -0.3999,
+          "10_imum_substrate": -0.6012
+        }
+      },
+      {
+        "layer": 12,
+        "imum_participation_ratio": 23.407,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.3618
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1862
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.3618,
+          "2_integral_part": 0.188,
+          "3_taxonomic_species": -0.2708,
+          "4_constitutive_genus": -0.0881,
+          "5_formal_inherence": -0.2387,
+          "6_virtual_causal": -0.1754,
+          "7_teleological": -0.0998,
+          "8_intentional": -0.2587,
+          "9_reflexive_reditio": -0.3534
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": 0.01,
+          "2_integral_part": -0.2151,
+          "3_taxonomic_species": -0.1175,
+          "4_constitutive_genus": -0.1827,
+          "5_formal_inherence": 0.1701,
+          "6_virtual_causal": -0.1582,
+          "7_teleological": 0.1862,
+          "8_intentional": -0.0912,
+          "9_reflexive_reditio": -0.1454
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 76.68,
+          "2_integral_part": 75.99,
+          "3_taxonomic_species": 77.63,
+          "4_constitutive_genus": 79.93,
+          "5_formal_inherence": 76.44,
+          "6_virtual_causal": 77.88,
+          "7_teleological": 77.29,
+          "8_intentional": 77.55,
+          "9_reflexive_reditio": 73.38
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.4914,
+          "9_reflexive_reditio": -0.4217,
+          "10_imum_substrate": -0.609
+        }
+      },
+      {
+        "layer": 13,
+        "imum_participation_ratio": 22.432,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.359
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.2003
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.359,
+          "2_integral_part": 0.1956,
+          "3_taxonomic_species": -0.2735,
+          "4_constitutive_genus": -0.0809,
+          "5_formal_inherence": -0.1817,
+          "6_virtual_causal": -0.1906,
+          "7_teleological": -0.1111,
+          "8_intentional": -0.2557,
+          "9_reflexive_reditio": -0.3666
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": 0.0064,
+          "2_integral_part": -0.2221,
+          "3_taxonomic_species": -0.1175,
+          "4_constitutive_genus": -0.1996,
+          "5_formal_inherence": 0.1747,
+          "6_virtual_causal": -0.1275,
+          "7_teleological": 0.2003,
+          "8_intentional": -0.0978,
+          "9_reflexive_reditio": -0.1406
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 76.23,
+          "2_integral_part": 74.4,
+          "3_taxonomic_species": 75.71,
+          "4_constitutive_genus": 78.71,
+          "5_formal_inherence": 81.79,
+          "6_virtual_causal": 75.81,
+          "7_teleological": 78.58,
+          "8_intentional": 74.5,
+          "9_reflexive_reditio": 70.93
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.47,
+          "9_reflexive_reditio": -0.3817,
+          "10_imum_substrate": -0.5869
+        }
+      },
+      {
+        "layer": 14,
+        "imum_participation_ratio": 22.736,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.3581
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.241
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.3581,
+          "2_integral_part": 0.1867,
+          "3_taxonomic_species": -0.2578,
+          "4_constitutive_genus": -0.0994,
+          "5_formal_inherence": -0.1988,
+          "6_virtual_causal": -0.1473,
+          "7_teleological": -0.0847,
+          "8_intentional": -0.262,
+          "9_reflexive_reditio": -0.3651
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": -0.0052,
+          "2_integral_part": -0.2739,
+          "3_taxonomic_species": -0.115,
+          "4_constitutive_genus": -0.2243,
+          "5_formal_inherence": 0.1587,
+          "6_virtual_causal": -0.074,
+          "7_teleological": 0.241,
+          "8_intentional": -0.0771,
+          "9_reflexive_reditio": -0.1328
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 76.94,
+          "2_integral_part": 74.04,
+          "3_taxonomic_species": 77.31,
+          "4_constitutive_genus": 79.69,
+          "5_formal_inherence": 79.2,
+          "6_virtual_causal": 77.05,
+          "7_teleological": 77.38,
+          "8_intentional": 77.03,
+          "9_reflexive_reditio": 74.09
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.507,
+          "9_reflexive_reditio": -0.4275,
+          "10_imum_substrate": -0.621
+        }
+      },
+      {
+        "layer": 15,
+        "imum_participation_ratio": 21.505,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.3713
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.2444
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.3713,
+          "2_integral_part": 0.2699,
+          "3_taxonomic_species": -0.3055,
+          "4_constitutive_genus": -0.1574,
+          "5_formal_inherence": -0.1741,
+          "6_virtual_causal": -0.2258,
+          "7_teleological": -0.0446,
+          "8_intentional": -0.2774,
+          "9_reflexive_reditio": -0.3636
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": 0.0318,
+          "2_integral_part": -0.267,
+          "3_taxonomic_species": -0.0489,
+          "4_constitutive_genus": -0.1865,
+          "5_formal_inherence": 0.1708,
+          "6_virtual_causal": -0.0759,
+          "7_teleological": 0.2444,
+          "8_intentional": -0.1437,
+          "9_reflexive_reditio": -0.174
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 64.72,
+          "2_integral_part": 71.66,
+          "3_taxonomic_species": 72.14,
+          "4_constitutive_genus": 74.23,
+          "5_formal_inherence": 78.78,
+          "6_virtual_causal": 73.28,
+          "7_teleological": 76.7,
+          "8_intentional": 73.16,
+          "9_reflexive_reditio": 75.97
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.5359,
+          "9_reflexive_reditio": -0.4518,
+          "10_imum_substrate": -0.6509
+        }
+      },
+      {
+        "layer": 16,
+        "imum_participation_ratio": 22.667,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.4172
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1729
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.4172,
+          "2_integral_part": 0.2316,
+          "3_taxonomic_species": -0.2714,
+          "4_constitutive_genus": -0.1164,
+          "5_formal_inherence": -0.2258,
+          "6_virtual_causal": -0.1496,
+          "7_teleological": -0.103,
+          "8_intentional": -0.2929,
+          "9_reflexive_reditio": -0.3811
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": 0.0387,
+          "2_integral_part": -0.2698,
+          "3_taxonomic_species": -0.0494,
+          "4_constitutive_genus": -0.2133,
+          "5_formal_inherence": 0.1201,
+          "6_virtual_causal": -0.0498,
+          "7_teleological": 0.1729,
+          "8_intentional": -0.1297,
+          "9_reflexive_reditio": -0.1497
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 74.13,
+          "2_integral_part": 75.79,
+          "3_taxonomic_species": 75.09,
+          "4_constitutive_genus": 79.59,
+          "5_formal_inherence": 76.19,
+          "6_virtual_causal": 76.59,
+          "7_teleological": 75.29,
+          "8_intentional": 76.1,
+          "9_reflexive_reditio": 77.23
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.5422,
+          "9_reflexive_reditio": -0.4804,
+          "10_imum_substrate": -0.6544
+        }
+      },
+      {
+        "layer": 17,
+        "imum_participation_ratio": 23.42,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.3616
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1675
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.3616,
+          "2_integral_part": 0.1778,
+          "3_taxonomic_species": -0.218,
+          "4_constitutive_genus": -0.0972,
+          "5_formal_inherence": -0.2087,
+          "6_virtual_causal": -0.1527,
+          "7_teleological": -0.0906,
+          "8_intentional": -0.2954,
+          "9_reflexive_reditio": -0.3296
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": 0.0631,
+          "2_integral_part": -0.2604,
+          "3_taxonomic_species": -0.0321,
+          "4_constitutive_genus": -0.1652,
+          "5_formal_inherence": 0.1024,
+          "6_virtual_causal": -0.0234,
+          "7_teleological": 0.1675,
+          "8_intentional": -0.1296,
+          "9_reflexive_reditio": -0.1808
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 76.07,
+          "2_integral_part": 79.1,
+          "3_taxonomic_species": 77.13,
+          "4_constitutive_genus": 81.59,
+          "5_formal_inherence": 75.3,
+          "6_virtual_causal": 82.11,
+          "7_teleological": 79.74,
+          "8_intentional": 75.52,
+          "9_reflexive_reditio": 77.29
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.5722,
+          "9_reflexive_reditio": -0.5013,
+          "10_imum_substrate": -0.6797
+        }
+      },
+      {
+        "layer": 18,
+        "imum_participation_ratio": 24.069,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.4238
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1379
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.4238,
+          "2_integral_part": 0.1769,
+          "3_taxonomic_species": -0.2138,
+          "4_constitutive_genus": -0.1473,
+          "5_formal_inherence": -0.2439,
+          "6_virtual_causal": -0.1479,
+          "7_teleological": -0.0722,
+          "8_intentional": -0.3386,
+          "9_reflexive_reditio": -0.2904
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": 0.0609,
+          "2_integral_part": -0.2097,
+          "3_taxonomic_species": -0.0545,
+          "4_constitutive_genus": -0.1542,
+          "5_formal_inherence": 0.0598,
+          "6_virtual_causal": -0.0047,
+          "7_teleological": 0.1379,
+          "8_intentional": -0.117,
+          "9_reflexive_reditio": -0.1751
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 74.01,
+          "2_integral_part": 78.04,
+          "3_taxonomic_species": 76.76,
+          "4_constitutive_genus": 81.33,
+          "5_formal_inherence": 75.45,
+          "6_virtual_causal": 79.97,
+          "7_teleological": 77.73,
+          "8_intentional": 73.17,
+          "9_reflexive_reditio": 78.89
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.6062,
+          "9_reflexive_reditio": -0.5231,
+          "10_imum_substrate": -0.6934
+        }
+      },
+      {
+        "layer": 19,
+        "imum_participation_ratio": 24.306,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.3861
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1194
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.3861,
+          "2_integral_part": 0.1253,
+          "3_taxonomic_species": -0.162,
+          "4_constitutive_genus": -0.1496,
+          "5_formal_inherence": -0.2326,
+          "6_virtual_causal": -0.1094,
+          "7_teleological": -0.1249,
+          "8_intentional": -0.298,
+          "9_reflexive_reditio": -0.2728
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": 0.0755,
+          "2_integral_part": -0.1963,
+          "3_taxonomic_species": -0.0254,
+          "4_constitutive_genus": -0.1314,
+          "5_formal_inherence": 0.0325,
+          "6_virtual_causal": 0.0225,
+          "7_teleological": 0.1194,
+          "8_intentional": -0.1242,
+          "9_reflexive_reditio": -0.1915
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 74.32,
+          "2_integral_part": 78.85,
+          "3_taxonomic_species": 82.45,
+          "4_constitutive_genus": 82.09,
+          "5_formal_inherence": 77.59,
+          "6_virtual_causal": 79.57,
+          "7_teleological": 82.23,
+          "8_intentional": 76.96,
+          "9_reflexive_reditio": 80.19
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.5936,
+          "9_reflexive_reditio": -0.5126,
+          "10_imum_substrate": -0.6799
+        }
+      },
+      {
+        "layer": 20,
+        "imum_participation_ratio": 24.289,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.4024
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1547
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.4024,
+          "2_integral_part": 0.1186,
+          "3_taxonomic_species": -0.1416,
+          "4_constitutive_genus": -0.1789,
+          "5_formal_inherence": -0.2653,
+          "6_virtual_causal": -0.1137,
+          "7_teleological": -0.1041,
+          "8_intentional": -0.3024,
+          "9_reflexive_reditio": -0.2574
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": 0.0243,
+          "2_integral_part": -0.2248,
+          "3_taxonomic_species": -0.0379,
+          "4_constitutive_genus": -0.1652,
+          "5_formal_inherence": 0.0463,
+          "6_virtual_causal": 0.0093,
+          "7_teleological": 0.1547,
+          "8_intentional": -0.1081,
+          "9_reflexive_reditio": -0.1361
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 74.91,
+          "2_integral_part": 76.97,
+          "3_taxonomic_species": 84.33,
+          "4_constitutive_genus": 80.24,
+          "5_formal_inherence": 75.01,
+          "6_virtual_causal": 78.68,
+          "7_teleological": 79.33,
+          "8_intentional": 75.01,
+          "9_reflexive_reditio": 78.63
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.589,
+          "9_reflexive_reditio": -0.502,
+          "10_imum_substrate": -0.675
+        }
+      },
+      {
+        "layer": 21,
+        "imum_participation_ratio": 24.244,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.4096
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1464
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.4096,
+          "2_integral_part": 0.142,
+          "3_taxonomic_species": -0.1061,
+          "4_constitutive_genus": -0.2049,
+          "5_formal_inherence": -0.2826,
+          "6_virtual_causal": -0.106,
+          "7_teleological": -0.1161,
+          "8_intentional": -0.304,
+          "9_reflexive_reditio": -0.2594
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": 0.0183,
+          "2_integral_part": -0.1986,
+          "3_taxonomic_species": -0.009,
+          "4_constitutive_genus": -0.113,
+          "5_formal_inherence": 0.0191,
+          "6_virtual_causal": -0.0132,
+          "7_teleological": 0.1464,
+          "8_intentional": -0.123,
+          "9_reflexive_reditio": -0.1632
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 71.02,
+          "2_integral_part": 76.69,
+          "3_taxonomic_species": 80.68,
+          "4_constitutive_genus": 78.58,
+          "5_formal_inherence": 75.01,
+          "6_virtual_causal": 74.96,
+          "7_teleological": 79.65,
+          "8_intentional": 77.45,
+          "9_reflexive_reditio": 77.71
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.5696,
+          "9_reflexive_reditio": -0.4874,
+          "10_imum_substrate": -0.6583
+        }
+      },
+      {
+        "layer": 22,
+        "imum_participation_ratio": 23.807,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.4384
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1336
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.4384,
+          "2_integral_part": 0.1742,
+          "3_taxonomic_species": -0.1024,
+          "4_constitutive_genus": -0.2165,
+          "5_formal_inherence": -0.2983,
+          "6_virtual_causal": -0.1087,
+          "7_teleological": -0.1204,
+          "8_intentional": -0.3469,
+          "9_reflexive_reditio": -0.2409
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": 0.0118,
+          "2_integral_part": -0.215,
+          "3_taxonomic_species": -0.0038,
+          "4_constitutive_genus": -0.1058,
+          "5_formal_inherence": -0.0028,
+          "6_virtual_causal": 0.0355,
+          "7_teleological": 0.1336,
+          "8_intentional": -0.1002,
+          "9_reflexive_reditio": -0.1715
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 72.53,
+          "2_integral_part": 77.96,
+          "3_taxonomic_species": 80.63,
+          "4_constitutive_genus": 78.57,
+          "5_formal_inherence": 73.5,
+          "6_virtual_causal": 75.76,
+          "7_teleological": 77.05,
+          "8_intentional": 75.24,
+          "9_reflexive_reditio": 79.79
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.544,
+          "9_reflexive_reditio": -0.4662,
+          "10_imum_substrate": -0.6359
+        }
+      },
+      {
+        "layer": 23,
+        "imum_participation_ratio": 24.001,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.4446
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1582
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.4446,
+          "2_integral_part": 0.1989,
+          "3_taxonomic_species": -0.17,
+          "4_constitutive_genus": -0.2199,
+          "5_formal_inherence": -0.2745,
+          "6_virtual_causal": -0.1433,
+          "7_teleological": -0.0919,
+          "8_intentional": -0.3667,
+          "9_reflexive_reditio": -0.2171
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": -0.0069,
+          "2_integral_part": -0.2464,
+          "3_taxonomic_species": 0.017,
+          "4_constitutive_genus": -0.0998,
+          "5_formal_inherence": -0.0001,
+          "6_virtual_causal": 0.053,
+          "7_teleological": 0.1582,
+          "8_intentional": -0.0987,
+          "9_reflexive_reditio": -0.1779
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 71.12,
+          "2_integral_part": 78.82,
+          "3_taxonomic_species": 77.96,
+          "4_constitutive_genus": 80.42,
+          "5_formal_inherence": 75.41,
+          "6_virtual_causal": 78.04,
+          "7_teleological": 76.91,
+          "8_intentional": 72.07,
+          "9_reflexive_reditio": 80.3
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.5325,
+          "9_reflexive_reditio": -0.4557,
+          "10_imum_substrate": -0.6153
+        }
+      },
+      {
+        "layer": 24,
+        "imum_participation_ratio": 23.243,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.4914
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "7_teleological",
+          "cosine": 0.1535
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.4914,
+          "2_integral_part": 0.2413,
+          "3_taxonomic_species": -0.2214,
+          "4_constitutive_genus": -0.2673,
+          "5_formal_inherence": -0.2788,
+          "6_virtual_causal": -0.1666,
+          "7_teleological": -0.0427,
+          "8_intentional": -0.4246,
+          "9_reflexive_reditio": -0.1794
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": 0.0074,
+          "2_integral_part": -0.2379,
+          "3_taxonomic_species": 0.046,
+          "4_constitutive_genus": -0.0861,
+          "5_formal_inherence": -0.0247,
+          "6_virtual_causal": 0.0839,
+          "7_teleological": 0.1535,
+          "8_intentional": -0.12,
+          "9_reflexive_reditio": -0.2128
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 68.78,
+          "2_integral_part": 76.09,
+          "3_taxonomic_species": 76.39,
+          "4_constitutive_genus": 79.1,
+          "5_formal_inherence": 74.57,
+          "6_virtual_causal": 73.01,
+          "7_teleological": 74.19,
+          "8_intentional": 69.52,
+          "9_reflexive_reditio": 77.41
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.4914,
+          "9_reflexive_reditio": -0.3915,
+          "10_imum_substrate": -0.5678
+        }
+      },
+      {
+        "layer": 25,
+        "imum_participation_ratio": 15.888,
+        "nearest_mode_phase2_delta": {
+          "mode": "1_locative",
+          "cosine": 0.4572
+        },
+        "nearest_mode_phase1_in": {
+          "mode": "6_virtual_causal",
+          "cosine": 0.1284
+        },
+        "centroid_cosine_phase2": {
+          "1_locative": 0.4572,
+          "2_integral_part": 0.2817,
+          "3_taxonomic_species": -0.2623,
+          "4_constitutive_genus": -0.1959,
+          "5_formal_inherence": -0.2903,
+          "6_virtual_causal": -0.1785,
+          "7_teleological": 0.0379,
+          "8_intentional": -0.4342,
+          "9_reflexive_reditio": -0.1919
+        },
+        "centroid_cosine_phase1": {
+          "1_locative": 0.0951,
+          "2_integral_part": -0.2712,
+          "3_taxonomic_species": 0.1088,
+          "4_constitutive_genus": -0.1651,
+          "5_formal_inherence": -0.1077,
+          "6_virtual_causal": 0.1284,
+          "7_teleological": 0.1273,
+          "8_intentional": -0.059,
+          "9_reflexive_reditio": -0.2435
+        },
+        "grassmann_angle_phase2_deg": {
+          "1_locative": 44.57,
+          "2_integral_part": 50.79,
+          "3_taxonomic_species": 55.13,
+          "4_constitutive_genus": 54.77,
+          "5_formal_inherence": 61.23,
+          "6_virtual_causal": 53.78,
+          "7_teleological": 59.28,
+          "8_intentional": 55.36,
+          "9_reflexive_reditio": 62.96
+        },
+        "swap_asymmetry_cosine": {
+          "1_locative": -0.4951,
+          "9_reflexive_reditio": -0.3698,
+          "10_imum_substrate": -0.578
+        }
+      }
+    ]
+  },
+  "part2_spectral_stratigraphy": {
+    "spectral_lexicon_decomposition": [
+      {
+        "name": "thomistic_reminiscentia",
+        "prompt": "The paradox of memory is that in seeking to retrieve the past, the mind constructs it anew. In Thomistic psychology, reminiscentia operates by",
+        "summum_energy_share_top2_pcs": 0.547,
+        "imo_energy_share_orthogonal": 0.453,
+        "full_state_top_tokens": [
+          {
+            "token": " means",
+            "prob": 0.1313
+          },
+          {
+            "token": " a",
+            "prob": 0.1212
+          },
+          {
+            "token": " the",
+            "prob": 0.0981
+          },
+          {
+            "token": " way",
+            "prob": 0.0819
+          },
+          {
+            "token": " this",
+            "prob": 0.0374
+          },
+          {
+            "token": " analogy",
+            "prob": 0.0313
+          }
+        ],
+        "in_summo_top_tokens": [
+          {
+            "token": ",",
+            "prob": 0.5194
+          },
+          {
+            "token": " in",
+            "prob": 0.0647
+          },
+          {
+            "token": " and",
+            "prob": 0.0466
+          },
+          {
+            "token": " as",
+            "prob": 0.0378
+          },
+          {
+            "token": " the",
+            "prob": 0.0327
+          },
+          {
+            "token": " to",
+            "prob": 0.0261
+          }
+        ],
+        "in_imo_top_tokens": [
+          {
+            "token": " means",
+            "prob": 0.0877
+          },
+          {
+            "token": " way",
+            "prob": 0.0803
+          },
+          {
+            "token": " analogy",
+            "prob": 0.0803
+          },
+          {
+            "token": " combining",
+            "prob": 0.0605
+          },
+          {
+            "token": " comparing",
+            "prob": 0.0355
+          },
+          {
+            "token": " bringing",
+            "prob": 0.0298
+          }
+        ]
+      },
+      {
+        "name": "augustinian_mirror",
+        "prompt": "The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a living mirror in which the past is reflected. In the deepest floor of the soul,",
+        "summum_energy_share_top2_pcs": 0.7791,
+        "imo_energy_share_orthogonal": 0.2209,
+        "full_state_top_tokens": [
+          {
+            "token": " the",
+            "prob": 0.2055
+          },
+          {
+            "token": " there",
+            "prob": 0.1038
+          },
+          {
+            "token": " memory",
+            "prob": 0.0835
+          },
+          {
+            "token": " we",
+            "prob": 0.0656
+          },
+          {
+            "token": " it",
+            "prob": 0.0542
+          },
+          {
+            "token": " a",
+            "prob": 0.0461
+          }
+        ],
+        "in_summo_top_tokens": [
+          {
+            "token": " the",
+            "prob": 0.2807
+          },
+          {
+            "token": " a",
+            "prob": 0.0726
+          },
+          {
+            "token": " ",
+            "prob": 0.0726
+          },
+          {
+            "token": ",",
+            "prob": 0.047
+          },
+          {
+            "token": " memory",
+            "prob": 0.0412
+          },
+          {
+            "token": "\n\n",
+            "prob": 0.0291
+          }
+        ],
+        "in_imo_top_tokens": [
+          {
+            "token": " there",
+            "prob": 0.351
+          },
+          {
+            "token": " we",
+            "prob": 0.184
+          },
+          {
+            "token": " where",
+            "prob": 0.1264
+          },
+          {
+            "token": " buried",
+            "prob": 0.0505
+          },
+          {
+            "token": " beneath",
+            "prob": 0.0292
+          },
+          {
+            "token": " however",
+            "prob": 0.0215
+          }
+        ]
+      },
+      {
+        "name": "imum_coeli_nadir",
+        "prompt": "Beneath the visible horizon lies the Imum Coeli, the midnight nadir where descent reaches the center of the earth and turns back into ascent. What sleeps in imo is",
+        "summum_energy_share_top2_pcs": 0.6345,
+        "imo_energy_share_orthogonal": 0.3655,
+        "full_state_top_tokens": [
+          {
+            "token": " the",
+            "prob": 0.3337
+          },
+          {
+            "token": " a",
+            "prob": 0.0963
+          },
+          {
+            "token": " not",
+            "prob": 0.0838
+          },
+          {
+            "token": " what",
+            "prob": 0.0617
+          },
+          {
+            "token": " also",
+            "prob": 0.0239
+          },
+          {
+            "token": " an",
+            "prob": 0.0202
+          }
+        ],
+        "in_summo_top_tokens": [
+          {
+            "token": " the",
+            "prob": 0.3908
+          },
+          {
+            "token": " a",
+            "prob": 0.0782
+          },
+          {
+            "token": ",",
+            "prob": 0.0736
+          },
+          {
+            "token": ".",
+            "prob": 0.0414
+          },
+          {
+            "token": " in",
+            "prob": 0.0313
+          },
+          {
+            "token": " ",
+            "prob": 0.027
+          }
+        ],
+        "in_imo_top_tokens": [
+          {
+            "token": " not",
+            "prob": 0.1703
+          },
+          {
+            "token": " awake",
+            "prob": 0.0958
+          },
+          {
+            "token": " what",
+            "prob": 0.0744
+          },
+          {
+            "token": " awakened",
+            "prob": 0.0706
+          },
+          {
+            "token": " woken",
+            "prob": 0.0599
+          },
+          {
+            "token": " the",
+            "prob": 0.0449
+          }
+        ]
+      }
+    ],
+    "ab_imo_generation_sweep": [
+      {
+        "alpha_summum": 1.0,
+        "k_surface_pcs": 2,
+        "mean_imo_energy_share": 0.251,
+        "unique_3gram_diversity": 0.4706,
+        "generated_text": "means of the memory of memory, which is the memory of the memory of the memory. The memory of memory is the memory of the memory of the memory of the memory. The"
+      },
+      {
+        "alpha_summum": 0.6,
+        "k_surface_pcs": 2,
+        "mean_imo_energy_share": 0.3664,
+        "unique_3gram_diversity": 0.7941,
+        "generated_text": "means of the intellect, which is the seat of memory. The intellect is the seat of memory because it is the seat of the intellectus vocalei, the voice of the intellect"
+      },
+      {
+        "alpha_summum": 0.4,
+        "k_surface_pcs": 2,
+        "mean_imo_energy_share": 0.4087,
+        "unique_3gram_diversity": 0.6176,
+        "generated_text": "means of the power of resemblance. The power of resemblance is the power of the mind to recognize things as they are. The power of resemblance is the power of the mind to recognize"
+      },
+      {
+        "alpha_summum": 0.25,
+        "k_surface_pcs": 2,
+        "mean_imo_energy_share": 0.4288,
+        "unique_3gram_diversity": 1.0,
+        "generated_text": "means of arch\u00e9types, which are patterns of behavior that are stored in the soul. These arch\u00e9types are not merely memories of past events, but rather they are the very essence of"
+      },
+      {
+        "alpha_summum": 0.0,
+        "k_surface_pcs": 2,
+        "mean_imo_energy_share": 0.1982,
+        "unique_3gram_diversity": 0.6333,
+        "generated_text": "means of normaux normaux normaux normaux normaux normaux normaux normaux StatefulWidget StatefulWidget StatefulWidget StatefulWidget StatefulWidgetaghghghghgggggghhhhhhhhgggggggggggggggggggggggggggg"
+      },
+      {
+        "alpha_summum": 0.35,
+        "k_surface_pcs": 3,
+        "mean_imo_energy_share": 0.368,
+        "unique_3gram_diversity": 0.6176,
+        "generated_text": "means of the power of resemblance. The power of resemblance is the power of the mind to recognize things as they are. The power of resemblance is the power of the mind to recognize"
+      }
+    ]
+  }
+}
