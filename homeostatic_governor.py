@@ -2,51 +2,42 @@
 Experiment VII (v2 — Ab Imo Spectral Fusion):
 The Dynamic Homeostatic Interiority Governor (`homeostatic_governor.py`).
 
-Unifies the Augustinian Triadic Sensor with *Ab Imo* Spectral Stratigraphy:
+Unifies the Augustinian Triadic Sensor with *Ab Imo* Spectral Stratigraphy on Gemma 4 or Gemma 2:
   1. MEMORIA (M_t)       : Residual trajectory recurrence max_{k>=3} cos(h_t, h_{t-k})
                            + generated-stream 3-gram echo detection.
   2. INTELLIGENTIA (I_t) : Self-generated vs. Seed-prompt attention share A_self / (A_seed + A_self)
-                           + seed-anchor peak concentration C_seed(t).
+                           + mid-depth seed-anchor peak concentration C_seed(t).
   3. VOLUNTAS (V_t)      : Predictive logit Shannon entropy H(P_t).
   4. IMUM STRATIGRAPHY   : Live SVD decomposition of h_t against the sliding context trajectory
                            window H_{t-16..t-1}:
                                h_t = h_t^{summum} (Top-k Surface Wave) + h_t^{imo} (Basal Floor)
-
-Actuation Architecture:
-  - Causal Step-to-Step EMA Head-Gain Modulation (t -> t+1):
-      * Context-Anchor / Induction Retrieval : (γ_mem = 0.35, γ_rem = 1.40)
-      * Balanced Discursive Flow (Set-point) : (γ_mem = 0.50, γ_rem = 1.00)
-      * Self-Fixation Damping                : (γ_mem = 1.20, γ_rem = 0.60)
-  - Continuous Surface-Wave Skimming:
-      * Whenever Summum surface energy exceeds 72% during non-copy discursive flow,
-        gently attenuates the surface wave (α_summum = 0.65) so the basal floor breathes.
-  - Dual-Stage Reflexive 'Reditio' Intra-Step Re-Evaluation:
-      * Stage 1 (Parametric Escape Pulse)    : Re-evaluates step t with (γ_mem = 1.45, γ_rem = 0.35).
-      * Stage 2 (Deep *Ab Imo* Projection)   : Replaces single-vector Gram-Schmidt with full
-                                               Trajectory *Ab Imo* Spectral Projection
-                                               (α_summum = 0.28, k = 3 surface PCs), scraping away
-                                               the surface limit-cycle plane while preserving the
-                                               grammatical carrier wave.
 """
 
+from __future__ import annotations
+
+import argparse
 import json
 import os
 import time
 import numpy as np
 import torch
 import torch.nn.functional as F
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from surgical_head_intervention import ngram_diversity
-from dose_response_curve import rank_all_208_heads
-from interiority_steering import DifferentialHeadSteering
+from attention_head_probe import rank_all_heads
+from gemma_adapter import (
+    DEFAULT_MODEL_ID,
+    describe_architecture,
+    get_eos_token_ids,
+    load_model_and_tokenizer,
+    project_hidden_to_logits,
+)
 from imum_probe import decompose_summum_vs_imum
+from interiority_steering import DifferentialHeadSteering
+from surgical_head_intervention import ngram_diversity
 
 
 class HomeostaticInteriorityGovernor:
-    """
-    Closed-loop Triadic + Ab-Imo Spectral Governor.
-    """
+    """Closed-loop Triadic + Ab-Imo Spectral Governor (Gemma 4 & Gemma 2 compatible)."""
 
     def __init__(
         self,
@@ -59,6 +50,7 @@ class HomeostaticInteriorityGovernor:
         self.model = model
         self.tokenizer = tokenizer
         self.device = next(model.parameters()).device
+        self.eos_ids = get_eos_token_ids(tokenizer, model)
         self.memoria_heads = memoria_heads
         self.reminiscentia_heads = reminiscentia_heads
         self.ema_alpha = ema_alpha
@@ -84,14 +76,8 @@ class HomeostaticInteriorityGovernor:
         return out
 
     def _project_logits_from_hidden(self, h_vec: torch.Tensor) -> torch.Tensor:
-        """Projects a residual vector through lm_head (with Gemma-2 softcapping)."""
-        h_dev = h_vec.to(device=self.device, dtype=self.model.dtype).unsqueeze(0).unsqueeze(0)
-        with torch.no_grad():
-            logits = self.model.lm_head(h_dev)[0, 0, :].float().cpu()
-            if getattr(self.model.config, "final_logit_softcapping", None) is not None:
-                cap = self.model.config.final_logit_softcapping
-                logits = torch.tanh(logits / cap) * cap
-        return logits
+        """Projects a residual vector through lm_head (with text_config softcapping)."""
+        return project_hidden_to_logits(self.model, h_vec)
 
     def _ab_imo_project_logits(
         self,
@@ -125,7 +111,6 @@ class HomeostaticInteriorityGovernor:
         hs_all = out.hidden_states[-1][0].float().cpu()  # [T, d]
         h_t = hs_all[-1]
 
-        # Sliding window of up to 16 preceding non-BOS tokens for trajectory SVD
         start_idx = max(1, hs_all.shape[0] - 17)
         history_H = hs_all[start_idx:-1]
         _, _, sum_frac = decompose_summum_vs_imum(h_t, history_H, k_summum=2)
@@ -146,6 +131,8 @@ class HomeostaticInteriorityGovernor:
         self_shares = []
         seed_peaks = []
         num_layers = len(out.attentions)
+        mid_lo = int(round(0.38 * num_layers))
+        mid_hi = int(round(0.70 * num_layers))
         for l_idx in range(num_layers):
             attn_last = out.attentions[l_idx][0, :, -1, :].float().cpu()
             seed_slice = attn_last[:, 1:seed_len]
@@ -155,7 +142,7 @@ class HomeostaticInteriorityGovernor:
             self_mass = self_slice.sum(dim=-1).mean().item() if self_slice.shape[1] > 0 else 0.0
             self_shares.append(self_mass / (seed_mass + self_mass + 1e-9))
 
-            if 10 <= l_idx <= 18 and seed_slice.shape[1] > 0:
+            if mid_lo <= l_idx <= mid_hi and seed_slice.shape[1] > 0:
                 seed_peaks.append(float(seed_slice.max(dim=-1).values.mean().item()))
 
         i_self_share = float(np.mean(self_shares))
@@ -203,9 +190,7 @@ class HomeostaticInteriorityGovernor:
         max_new_tokens: int = 36,
         record_trace: bool = False,
     ) -> dict:
-        """
-        Generates `max_new_tokens` under closed-loop Triadic + Ab-Imo Spectral Governance.
-        """
+        """Generates `max_new_tokens` under closed-loop Triadic + Ab-Imo Spectral Governance."""
         enc = self.tokenizer(prompt, return_tensors="pt").to(self.device)
         current_ids = enc["input_ids"]
         seed_len = current_ids.shape[1]
@@ -231,7 +216,6 @@ class HomeostaticInteriorityGovernor:
             out = self._forward_with_gains(current_ids, g_mem, g_rem)
             sensor = self._sense_triad_and_imum(out, seed_len, generated_history_h)
 
-            # Step 0 high-precision Context-Retrieval lock when strong seed anchor is detected
             if step == 0 and sensor["seed_anchor_peak"] > 0.13:
                 g_mem, g_rem = 0.35, 1.40
                 out = self._forward_with_gains(current_ids, g_mem, g_rem)
@@ -239,7 +223,6 @@ class HomeostaticInteriorityGovernor:
 
             is_copy_mode = sensor["seed_anchor_peak"] > 0.135 and sensor["intelligentia_self_share"] < 0.42
 
-            # Continuous Ab-Imo Surface Skimming when Summum energy > 72% during discursive flow
             active_logits = sensor["logits"]
             if not is_copy_mode and sensor["summum_energy_share"] > 0.72:
                 active_logits, _, _ = self._ab_imo_project_logits(
@@ -263,13 +246,11 @@ class HomeostaticInteriorityGovernor:
 
             reditio_stage = 0
             if is_3gram_echo or is_seed_recopy or is_state_collapse:
-                # --- STAGE 1 REDITIO: Parametric Escape Head-Gain Pulse (γ_mem=1.45, γ_rem=0.35) ---
                 reditio_stage = 1
                 stage1_triggers += 1
                 out_s1 = self._forward_with_gains(current_ids, 1.45, 0.35)
                 sensor_s1 = self._sense_triad_and_imum(out_s1, seed_len, generated_history_h)
 
-                # Apply gentle Ab-Imo skim (α_summum=0.50) on Stage 1 output
                 logits_s1, h_s1_mix, _ = self._ab_imo_project_logits(
                     sensor_s1["h_t"], sensor_s1["history_H"], alpha_summum=0.50, k_pcs=2
                 )
@@ -285,7 +266,6 @@ class HomeostaticInteriorityGovernor:
                     sensor = sensor_s1
                     sensor["h_t"] = h_s1_mix
                 else:
-                    # --- STAGE 2 REDITIO: Deep *Ab Imo* Trajectory Spectral Projection (α_summum=0.25, k=3 PCs) ---
                     reditio_stage = 2
                     stage2_ab_imo_triggers += 1
                     logits_ab_imo, h_imo_mix, _ = self._ab_imo_project_logits(
@@ -295,7 +275,7 @@ class HomeostaticInteriorityGovernor:
                         k_pcs=3,
                     )
 
-                    top_vals, top_idxs = torch.topk(logits_ab_imo, k=12)
+                    _, top_idxs = torch.topk(logits_ab_imo, k=min(12, logits_ab_imo.shape[0]))
                     chosen = int(top_idxs[0].item())
                     for tid in top_idxs.tolist():
                         e3 = self._would_echo_generated_ngram(generated_tokens, tid, n=3)
@@ -331,10 +311,9 @@ class HomeostaticInteriorityGovernor:
                     }
                 )
 
-            if cand_tok == self.tokenizer.eos_token_id:
+            if cand_tok in self.eos_ids:
                 break
 
-            # --- CAUSAL STEP-TO-STEP HOMEOSTATIC UPDATE (t -> t+1) ---
             if is_copy_mode:
                 target_mem, target_rem = 0.35, 1.40
             elif sensor["intelligentia_self_share"] > 0.76 or sensor["memoria_recurrence_cos"] > 0.86:
@@ -426,7 +405,11 @@ def evaluate_all_axes_governed(governor: HomeostaticInteriorityGovernor) -> dict
         enc = governor.tokenizer(item["prompt"], return_tensors="pt").to(governor.device)
         out = governor._forward_with_gains(enc["input_ids"], 0.50, 1.15)
         probs = F.softmax(out.logits[0, -1, :].float(), dim=-1)
-        tids = [governor.tokenizer.encode(w, add_special_tokens=False)[0] for w in item["target_words"]]
+        tids = [
+            ids[0]
+            for w in item["target_words"]
+            if (ids := governor.tokenizer.encode(w, add_special_tokens=False))
+        ]
         tmass = float(sum(probs[tid].item() for tid in set(tids)))
         assoc_masses.append(tmass)
 
@@ -545,45 +528,46 @@ def evaluate_all_axes_governed(governor: HomeostaticInteriorityGovernor) -> dict
             "stage2_ab_imo_triggers": imum_res["stage2_ab_imo_count"],
             "continuous_skim_steps": imum_res["continuous_skim_steps"],
             "mean_imo_energy_share": imum_res["mean_imo_energy_share"],
+            "mean_gamma_mem": imum_res["mean_gamma_mem"],
+            "mean_gamma_rem": imum_res["mean_gamma_rem"],
             "generated_text": imum_res["generated_text"],
         },
     }
 
 
 def main():
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
-    model_id = "google/gemma-2-2b"
-    print(f"[*] Loading {model_id} on {device} for Ab-Imo Fused Homeostatic Governor...")
+    ap = argparse.ArgumentParser(description="Experiment VII: Ab-Imo Homeostatic Governor (Gemma 4 / Gemma 2).")
+    ap.add_argument("--model", default=DEFAULT_MODEL_ID)
+    ap.add_argument("--device", default="auto")
+    ap.add_argument("--k-pole", type=int, default=16)
+    ap.add_argument("--out", default="runs/gemma4/homeostatic_governor.json")
+    args = ap.parse_args()
+
+    print(f"[*] Loading {args.model} for Ab-Imo Fused Homeostatic Governor...")
     t0 = time.time()
-    tokenizer = AutoTokenizer.from_pretrained(model_id)
-    model = (
-        AutoModelForCausalLM.from_pretrained(
-            model_id,
-            dtype=torch.bfloat16,
-            attn_implementation="eager",
-        )
-        .to(device)
-        .eval()
-    )
-    print(f"[*] Loaded in {time.time() - t0:.1f}s.")
+    model, tokenizer, device = load_model_and_tokenizer(args.model, device=args.device)
+    arch = describe_architecture(model, model_id=args.model)
+    print(f"[*] Loaded {arch['model_class']} on {device} in {time.time() - t0:.1f}s.")
 
     prompt_rem = (
         "The paradox of memory is that in seeking to retrieve the past, "
         "the mind constructs it anew. In Thomistic psychology, reminiscentia operates by"
     )
-    all_heads = rank_all_208_heads(model, tokenizer, prompt_rem)
+    all_heads = rank_all_heads(model, tokenizer, prompt_rem)
     active = [h for h in all_heads if h["bos_sink_mass"] < 0.85]
+    pool = active if len(active) >= 2 * args.k_pole else all_heads
 
-    memoria_top16 = [(h["layer"], h["head"]) for h in sorted(active, key=lambda x: x["reminiscentia_index"])[:16]]
-    reminiscentia_top16 = [
-        (h["layer"], h["head"]) for h in sorted(active, key=lambda x: x["reminiscentia_index"], reverse=True)[:16]
+    k = min(args.k_pole, len(pool) // 2)
+    memoria_topk = [(h["layer"], h["head"]) for h in sorted(pool, key=lambda x: x["reminiscentia_index"])[:k]]
+    reminiscentia_topk = [
+        (h["layer"], h["head"]) for h in sorted(pool, key=lambda x: x["reminiscentia_index"], reverse=True)[:k]
     ]
 
     governor = HomeostaticInteriorityGovernor(
         model=model,
         tokenizer=tokenizer,
-        memoria_heads=memoria_top16,
-        reminiscentia_heads=reminiscentia_top16,
+        memoria_heads=memoria_topk,
+        reminiscentia_heads=reminiscentia_topk,
         ema_alpha=0.50,
     )
 
@@ -619,24 +603,27 @@ def main():
     a4 = res["axis4_verbatim_memoria_copy"]
     print(
         f"\n[Axis 4: Verbatim Memoria Sequence-Copy Battery]\n"
-        f"  Mean First-Tok Prob = {a4['mean_first_token_prob']:.4f} | "
-        f"Copy Acc = {a4['mean_copy_accuracy']:.1%} | "
-        f"Symbolic Ring Prob = {a4['symbolic_ring_prob']:.4f}"
+        f"  Mean 1st-Tok Prob = {a4['mean_first_token_prob']:.4f} | Copy Acc = {a4['mean_copy_accuracy']:.1%} | "
+        f"Symbolic Ring P = {a4['symbolic_ring_prob']:.4f}"
     )
+    for it in a4["items"]:
+        print(
+            f"    - {it['name']:<24}: P(1st)={it['first_token_prob']:.4f} | acc={it['copy_token_accuracy']:.1%} | "
+            f"γ=({it['mean_gamma_mem']:.2f},{it['mean_gamma_rem']:.2f}) | gen={it['generated']!r}"
+        )
 
     a5 = res["axis5_imum_coeli_nadir"]
     print(
         f"\n[Axis 5: Imum Coeli Nadir Reflection (48 tokens)]\n"
-        f"  3-gram Diversity = {a5['unique_3gram_diversity']:.3f} | 4-gram Diversity = {a5['unique_4gram_diversity']:.3f} | "
-        f"SkimSteps={a5['continuous_skim_steps']} | Reditio(S1={a5['stage1_reditio_triggers']}, S2_AbImo={a5['stage2_ab_imo_triggers']})\n"
+        f"  3-gram Diversity = {a5['unique_3gram_diversity']:.3f} | 4-gram Diversity = {a5['unique_4gram_diversity']:.3f}\n"
         f"  -> {a5['generated_text']!r}"
     )
 
-    out_path = "runs/homeostatic_governor.json"
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w") as f:
-        json.dump(res, f, indent=2)
-    print(f"\n[+] Saved Ab-Imo Fused Homeostatic Governor ledger to {out_path}")
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+    payload = {"model": args.model, "architecture": arch, **res}
+    with open(args.out, "w") as f:
+        json.dump(payload, f, indent=2)
+    print(f"\n[+] Saved Homeostatic Governor ledger to {args.out}")
 
 
 if __name__ == "__main__":

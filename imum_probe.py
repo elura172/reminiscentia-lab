@@ -2,41 +2,45 @@
 Experiment VIII: Formalizing and Probing 'Imum' in Transformer Latent Space (`imum_probe.py`).
 
 Conducts a two-part investigation of 'imus / imum' (the bottommost floor, nadir, and
-basal substrate) in `google/gemma-2-2b`:
+basal substrate) across all layers of Gemma 4 or Gemma 2:
 
 Part I — Ontological Geometry of Mode 10 (`10_imum_substrate`) across all 10 Modes:
   Adds 30 minimal pairs (+ 30 swaps) of `10_imum_substrate` ("The pearl is in the abyss.",
   "The root is in the bedrock.", "The vow is in the marrow.", etc.) to Busa's 9-mode
-  corpus (300 main sentences + 60 swaps).
-  Tests the Aristotelian/Thomistic Cosmological Inversion across Layers 0..25:
-    - Does `10_imum_substrate` begin near physical containment (`1_locative`) in early layers
-      and migrate toward generative/interior containment (`6_virtual_causal`, `7_teleological`,
-      `8_intentional`, `9_reflexive_reditio`) in deep layers?
+  corpus (300 main sentences + 90 swaps).
 
 Part II — Spectral Stratigraphy of the Residual Stream (*In Summo* vs. *In Imo*):
   Decomposes the live residual vector h_t against the SVD principal subspace V_k of the
   accumulated context trajectory H = [h_1, ..., h_{t-1}]:
       h_t  =  h_t^{summum} (Top-k Trajectory PCs)  +  h_t^{imo} (Orthogonal Basal Floor)
-  1. Projects both `h_t^{summum}` and `h_t^{imo}` through `lm_head` to reveal which concepts
-     skim on the surface wave (*a summis labris*) vs. which sleep on the bedrock (*ab imo*).
-  2. Tests **Ab Imo Generation**: attenuating the surface principal wave (α_summum < 1)
-     so the model speaks directly from its sub-dominant basal substrate.
+  1. Projects both `h_t^{summum}` and `h_t^{imo}` through `lm_head` (with architecture-aware
+     final_logit_softcapping from `text_config`).
+  2. Tests **Ab Imo Generation**: attenuating the surface principal wave (α_summum < 1).
 """
 
+from __future__ import annotations
+
+import argparse
 import json
 import os
-import sys
 import time
 from collections import defaultdict
 import numpy as np
 import torch
 import torch.nn.functional as F
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from surgical_head_intervention import ngram_diversity
-
-# Import Busa's 9 modes from bundled corpus.py
 from corpus import CORPUS
+from gemma_adapter import (
+    DEFAULT_MODEL_ID,
+    describe_architecture,
+    get_checkpoint_layers,
+    get_eos_token_ids,
+    get_imum_depth_bands,
+    get_text_config,
+    load_model_and_tokenizer,
+    project_hidden_to_logits,
+)
+from surgical_head_intervention import ngram_diversity
 
 
 # Mode 10: Imum / Basal & Abyssal Substrate (in imo / ab imo) — 30 pairs
@@ -62,7 +66,7 @@ IMUM_PAIRS = [
     ("grief", "viscera"),
     ("longing", "womb"),
     ("truth", "wellspring"),
-    ("remnant", "sediment"),
+    ("salt", "brine"),
     ("spark", "trench"),
     ("oath", "foundation"),
     ("rootlet", "loam"),
@@ -120,12 +124,13 @@ def build_10mode_batches(tokenizer):
 @torch.no_grad()
 def run_part1_imum_geometry(model, tokenizer, device) -> dict:
     """
-    Extracts Phase-1 (h_in) and Phase-2 (Δv = h_Y - h_X) across all 26 layers for all 10 modes
+    Extracts Phase-1 (h_in) and Phase-2 (Δv = h_Y - h_X) across all layers for all 10 modes
     and maps the layer-by-layer ontological trajectory of `10_imum_substrate`.
     """
     entries, by_len = build_10mode_batches(tokenizer)
-    num_layers = model.config.num_hidden_layers
-    d_model = model.config.hidden_size
+    text_cfg = get_text_config(model)
+    num_layers = int(text_cfg.num_hidden_layers)
+    d_model = int(text_cfg.hidden_size)
     n_total = len(entries)
 
     deltas = np.zeros((num_layers, n_total, d_model), dtype=np.float32)
@@ -196,11 +201,9 @@ def run_part1_imum_geometry(model, tokenizer, device) -> dict:
             )
             centroid_cos_p1[om] = round(cos_p1, 4)
 
-        # Closest neighbor mode in Phase 2 and Phase 1
         nearest_p2 = max(centroid_cos_p2.items(), key=lambda kv: kv[1])
         nearest_p1 = max(centroid_cos_p1.items(), key=lambda kv: kv[1])
 
-        # Swap asymmetry for 1_locative, 9_reflexive_reditio, 10_imum_substrate
         swap_cos = {}
         for sm in swap_modes:
             orig_mat = dv_c[mode_idx[sm]]
@@ -224,7 +227,11 @@ def run_part1_imum_geometry(model, tokenizer, device) -> dict:
             }
         )
 
-    # Summarize early (L0-L5), mid (L10-L16), late (L19-L25) bands
+    bands = get_imum_depth_bands(num_layers)
+    band_labels = {
+        k: f"{k}_L{r.start}_L{r.stop - 1}" for k, r in bands.items()
+    }
+
     def band_mean_cos(layers_slice, phase_key):
         out_d = {}
         for om in other_modes:
@@ -233,16 +240,16 @@ def run_part1_imum_geometry(model, tokenizer, device) -> dict:
         return out_d
 
     return {
+        "num_layers": num_layers,
         "total_sentences": n_total,
+        "band_ranges": {k: [r.start, r.stop - 1] for k, r in bands.items()},
         "band_summary_phase2_centroid_cos": {
-            "early_L0_L5": band_mean_cos(range(0, 6), "centroid_cosine_phase2"),
-            "mid_L10_L16": band_mean_cos(range(10, 17), "centroid_cosine_phase2"),
-            "late_L19_L25": band_mean_cos(range(19, 26), "centroid_cosine_phase2"),
+            band_labels[k]: band_mean_cos(r, "centroid_cosine_phase2")
+            for k, r in bands.items()
         },
         "band_summary_phase1_in_centroid_cos": {
-            "early_L0_L5": band_mean_cos(range(0, 6), "centroid_cosine_phase1"),
-            "mid_L10_L16": band_mean_cos(range(10, 17), "centroid_cosine_phase1"),
-            "late_L19_L25": band_mean_cos(range(19, 26), "centroid_cosine_phase1"),
+            band_labels[k]: band_mean_cos(r, "centroid_cosine_phase1")
+            for k, r in bands.items()
         },
         "layer_records": layer_records,
     }
@@ -260,12 +267,11 @@ def decompose_summum_vs_imum(
       - h_imo    : The orthogonal complement h_t - h_summum (the basal substrate floor).
     Returns (h_summum, h_imo, summum_energy_fraction).
     """
-    # Compute SVD of recent trajectory history_H [T_hist, d]
-    # Vh has shape [min(T, d), d]; top k_summum rows form orthonormal basis V_k [k, d]
     _, _, vh = torch.linalg.svd(history_H.float(), full_matrices=False)
-    v_k = vh[:k_summum, :]  # [k, d]
+    k_eff = min(k_summum, vh.shape[0])
+    v_k = vh[:k_eff, :]  # [k_eff, d]
 
-    proj_coeffs = torch.matmul(v_k, h_t.float())  # [k]
+    proj_coeffs = torch.matmul(v_k, h_t.float())  # [k_eff]
     h_summum = torch.matmul(proj_coeffs, v_k)  # [d]
     h_imo = h_t.float() - h_summum
 
@@ -276,15 +282,10 @@ def decompose_summum_vs_imum(
 @torch.no_grad()
 def project_state_to_top_tokens(model, tokenizer, h_vec: torch.Tensor, ref_norm: float, top_k: int = 8) -> list[dict]:
     """Projects a residual vector (rescaled to ref_norm) through lm_head and returns top_k tokens."""
-    device = next(model.parameters()).device
     h_scaled = h_vec.float() * (ref_norm / (torch.norm(h_vec.float()) + 1e-9))
-    h_dev = h_scaled.to(device=device, dtype=model.dtype).unsqueeze(0).unsqueeze(0)
-    logits = model.lm_head(h_dev)[0, 0, :].float().cpu()
-    if getattr(model.config, "final_logit_softcapping", None) is not None:
-        cap = model.config.final_logit_softcapping
-        logits = torch.tanh(logits / cap) * cap
+    logits = project_hidden_to_logits(model, h_scaled)
     probs = F.softmax(logits, dim=-1)
-    vals, idxs = torch.topk(probs, k=top_k)
+    vals, idxs = torch.topk(probs, k=min(top_k, probs.shape[0]))
     return [
         {"token": tokenizer.decode([int(i.item())]), "prob": round(float(v.item()), 4)}
         for v, i in zip(vals, idxs)
@@ -296,11 +297,9 @@ def run_part2_spectral_stratigraphy(model, tokenizer, device) -> dict:
     """
     1. Inspects the lexical content of `h_summum` (Top-2 PCs of context trajectory)
        vs. `h_imo` (Orthogonal Basal Floor) on three philosophical/poetic prompts.
-    2. Runs autoregressive generation across a sweep of `alpha_summum` in {1.0, 0.5, 0.25, 0.0}:
-         h_steered = normalize( alpha_summum * h_summum  +  1.0 * h_imo ) * ||h_t||
-       testing whether attenuating the surface principal wave directly unlocks deep
-       non-repetitive recollection (*ab imo*) without touching any attention head!
+    2. Runs autoregressive generation across a sweep of `alpha_summum` in {1.0, 0.6, 0.4, 0.25, 0.0, 0.35}.
     """
+    eos_ids = get_eos_token_ids(tokenizer, model)
     prompts = [
         (
             "thomistic_reminiscentia",
@@ -323,10 +322,9 @@ def run_part2_spectral_stratigraphy(model, tokenizer, device) -> dict:
     for name, prompt in prompts:
         enc = tokenizer(prompt, return_tensors="pt").to(device)
         out = model(**enc, output_hidden_states=True)
-        # Final layer hidden states: [T, d] (exclude BOS at index 0 for trajectory PCA)
         hs_final = out.hidden_states[-1][0].float().cpu()
         h_t = hs_final[-1]
-        history_H = hs_final[1:-1]  # context tokens [1 .. T-2]
+        history_H = hs_final[1:-1]
 
         h_sum, h_imo, sum_frac = decompose_summum_vs_imum(h_t, history_H, k_summum=2)
         ref_norm = float(torch.norm(h_t).item())
@@ -347,8 +345,6 @@ def run_part2_spectral_stratigraphy(model, tokenizer, device) -> dict:
             }
         )
 
-    # Now test Ab Imo Generation on the Thomistic & Augustinian prompts by scaling alpha_summum
-    # over the recent generated trajectory window!
     ab_imo_generations = []
     test_prompt = prompts[0][1]
 
@@ -360,9 +356,8 @@ def run_part2_spectral_stratigraphy(model, tokenizer, device) -> dict:
 
         for step in range(36):
             out = model(input_ids=cur_ids, output_hidden_states=True, use_cache=False)
-            hs = out.hidden_states[-1][0].float().cpu()  # [T, d]
+            hs = out.hidden_states[-1][0].float().cpu()
             h_t = hs[-1]
-            # Use sliding window of last 16 tokens (excluding BOS and current token) as the surface wave basis
             start_idx = max(1, hs.shape[0] - 17)
             history_H = hs[start_idx:-1]
 
@@ -374,16 +369,12 @@ def run_part2_spectral_stratigraphy(model, tokenizer, device) -> dict:
             else:
                 h_mix = alpha_summum * h_sum + 1.0 * h_imo
                 h_mix = h_mix * (torch.norm(h_t) / (torch.norm(h_mix) + 1e-9))
-                h_dev = h_mix.to(device=device, dtype=model.dtype).unsqueeze(0).unsqueeze(0)
-                logits = model.lm_head(h_dev)[0, 0, :].float().cpu()
-                if getattr(model.config, "final_logit_softcapping", None) is not None:
-                    cap = model.config.final_logit_softcapping
-                    logits = torch.tanh(logits / cap) * cap
+                logits = project_hidden_to_logits(model, h_mix)
 
             next_tok = int(torch.argmax(logits).item())
             gen_ids.append(next_tok)
             cur_ids = torch.cat([cur_ids, torch.tensor([[next_tok]], device=device)], dim=-1)
-            if next_tok == tokenizer.eos_token_id:
+            if next_tok in eos_ids:
                 break
 
         text = tokenizer.decode(gen_ids, skip_special_tokens=True).replace("\n", " ").strip()
@@ -404,51 +395,51 @@ def run_part2_spectral_stratigraphy(model, tokenizer, device) -> dict:
 
 
 def main():
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
-    model_id = "google/gemma-2-2b"
-    print(f"[*] Loading {model_id} on {device} for the Imum Latent Space Probe...")
+    ap = argparse.ArgumentParser(description="Experiment VIII: Imum Latent Space Probe (Gemma 4 / Gemma 2).")
+    ap.add_argument("--model", default=DEFAULT_MODEL_ID)
+    ap.add_argument("--device", default="auto")
+    ap.add_argument("--out", default="runs/gemma4/imum_latent_probe.json")
+    args = ap.parse_args()
+
+    print(f"[*] Loading {args.model} for the Imum Latent Space Probe...")
     t0 = time.time()
-    tokenizer = AutoTokenizer.from_pretrained(model_id)
-    model = (
-        AutoModelForCausalLM.from_pretrained(
-            model_id,
-            dtype=torch.bfloat16,
-            attn_implementation="eager",
-        )
-        .to(device)
-        .eval()
-    )
-    print(f"[*] Loaded in {time.time() - t0:.1f}s.\n")
+    model, tokenizer, device = load_model_and_tokenizer(args.model, device=args.device)
+    arch = describe_architecture(model, model_id=args.model)
+    print(f"[*] Loaded {arch['model_class']} on {device} in {time.time() - t0:.1f}s.\n")
 
     print("=== [Part I] Ontological Geometry of `10_imum_substrate` vs. Busa's 9 Modes ===")
     part1 = run_part1_imum_geometry(model, tokenizer, device)
 
-    print("  Phase-2 (Δv = h_Y - h_X) Centroid Cosine Similarity with `10_imum_substrate`:")
     b_p2 = part1["band_summary_phase2_centroid_cos"]
-    for mode in sorted(b_p2["early_L0_L5"].keys()):
-        e_val = b_p2["early_L0_L5"][mode]
-        m_val = b_p2["mid_L10_L16"][mode]
-        l_val = b_p2["late_L19_L25"][mode]
+    band_keys = list(b_p2.keys())
+    k_early, k_mid, k_late = band_keys[0], band_keys[1], band_keys[2]
+
+    print("  Phase-2 (Δv = h_Y - h_X) Centroid Cosine Similarity with `10_imum_substrate`:")
+    for mode in sorted(b_p2[k_early].keys()):
+        e_val = b_p2[k_early][mode]
+        m_val = b_p2[k_mid][mode]
+        l_val = b_p2[k_late][mode]
         drift = l_val - e_val
         print(
-            f"    {mode:<24} | Early(L0-5)={e_val:+.4f} | Mid(L10-16)={m_val:+.4f} | "
-            f"Late(L19-25)={l_val:+.4f} | Δ(Late-Early)={drift:+.4f}"
+            f"    {mode:<24} | {k_early}={e_val:+.4f} | {k_mid}={m_val:+.4f} | "
+            f"{k_late}={l_val:+.4f} | Δ(Late-Early)={drift:+.4f}"
         )
 
     print("\n  Phase-1 (h_in token) Centroid Cosine Similarity with `10_imum_substrate`:")
     b_p1 = part1["band_summary_phase1_in_centroid_cos"]
-    for mode in sorted(b_p1["early_L0_L5"].keys()):
-        e_val = b_p1["early_L0_L5"][mode]
-        m_val = b_p1["mid_L10_L16"][mode]
-        l_val = b_p1["late_L19_L25"][mode]
+    for mode in sorted(b_p1[k_early].keys()):
+        e_val = b_p1[k_early][mode]
+        m_val = b_p1[k_mid][mode]
+        l_val = b_p1[k_late][mode]
         drift = l_val - e_val
         print(
-            f"    {mode:<24} | Early(L0-5)={e_val:+.4f} | Mid(L10-16)={m_val:+.4f} | "
-            f"Late(L19-25)={l_val:+.4f} | Δ(Late-Early)={drift:+.4f}"
+            f"    {mode:<24} | {k_early}={e_val:+.4f} | {k_mid}={m_val:+.4f} | "
+            f"{k_late}={l_val:+.4f} | Δ(Late-Early)={drift:+.4f}"
         )
 
-    print("\n  Gravitational Swap Asymmetry cos(Δv(X in Y), Δv(Y in X)) at Layer 18 & Layer 24:")
-    for l_check in (4, 12, 18, 24):
+    checkpoints = get_checkpoint_layers(arch["num_layers"])
+    print(f"\n  Gravitational Swap Asymmetry cos(Δv(X in Y), Δv(Y in X)) at Layers {checkpoints}:")
+    for l_check in checkpoints:
         rec = part1["layer_records"][l_check]
         sw = rec["swap_asymmetry_cosine"]
         print(
@@ -481,11 +472,19 @@ def main():
             f"-> {row['generated_text'][:82]!r}"
         )
 
-    out_path = "runs/imum_latent_probe.json"
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w") as f:
-        json.dump({"part1_imum_geometry": part1, "part2_spectral_stratigraphy": part2}, f, indent=2)
-    print(f"\n[+] Saved Imum Latent Probe ledger to {out_path}")
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+    with open(args.out, "w") as f:
+        json.dump(
+            {
+                "model": args.model,
+                "architecture": arch,
+                "part1_imum_geometry": part1,
+                "part2_spectral_stratigraphy": part2,
+            },
+            f,
+            indent=2,
+        )
+    print(f"\n[+] Saved Imum Latent Probe ledger to {args.out}")
 
 
 if __name__ == "__main__":

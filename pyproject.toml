@@ -1,9 +1,9 @@
 [project]
 name = "reminiscentia-lab"
-version = "0.1.0"
-description = "Thomistic Reminiscentia vs. Static Memoria & Augustinian Memoria Sui in Transformer KV-Caches"
+version = "0.2.0"
+description = "White-box attention-head surgery, RoPE KV-cache ablation, and closed-loop spectral steering for Gemma 4 & Gemma 2"
 requires-python = ">=3.11"
-dependencies = ["torch", "transformers", "accelerate", "numpy"]
+dependencies = ["torch", "transformers>=5.5.0", "accelerate", "numpy"]
 
 [project.optional-dependencies]
 paper = ["matplotlib"]

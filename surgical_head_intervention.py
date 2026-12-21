@@ -2,14 +2,15 @@
 Experiment IV: Surgical Head-Level Interventions (Double Dissociation of Reminiscentia vs. Memoria).
 
 Uses PyTorch `forward_pre_hook` on `layer.self_attn.o_proj` to surgically zero individual
-query heads (out of 26 layers x 8 heads = 208 total heads in Gemma-2-2B) without disturbing
-sibling heads in Grouped-Query Attention (GQA).
+query heads across Gemma 4 (with heterogeneous per-layer head_dim: e.g. 256 on sliding layers,
+512 on global layers) or Gemma 2 without disturbing sibling heads in Grouped-Query Attention (GQA).
 
-Compares four regimes (8 heads = 3.8% of total model heads):
+Dynamically ranks all query heads via Experiment II's Reminiscentia Index R_{l,h} for the
+loaded model and compares four regimes (default k = 8 heads):
   1. `pristine`                : 0 heads ablated.
-  2. `kill_memoria_top8`       : Top 8 Static Positional Indexers (R <= -0.75) zeroed.
-  3. `kill_reminiscentia_top8` : Top 8 Associative Content Routers (R >= +0.91) zeroed.
-  4. `kill_neutral_ctrl8`      : 8 depth-matched neutral heads (|R| ~ 0) zeroed.
+  2. `kill_memoria_top8`       : Top k Static Positional Indexers (most negative R) zeroed.
+  3. `kill_reminiscentia_top8` : Top k Associative Content Routers (most positive R) zeroed.
+  4. `kill_neutral_ctrl8`      : k neutral control heads (|R| closest to 0) zeroed.
 
 Evaluates four probes:
   - Probe A: Discursive Philosophical Reconstruction vs. Verbatim Stutter Loop
@@ -18,83 +19,71 @@ Evaluates four probes:
   - Probe D: Busa's 'in' Geometry (1_locative vs. 8_intentional vs. 9_reflexive_reditio)
 """
 
+from __future__ import annotations
+
+import argparse
 import json
 import os
 import time
 import numpy as np
 import torch
 import torch.nn.functional as F
-from transformers import AutoModelForCausalLM, AutoTokenizer
+
+from attention_head_probe import rank_all_heads
+from gemma_adapter import (
+    DEFAULT_MODEL_ID,
+    describe_architecture,
+    get_busa_target_layers,
+    get_decoder_layers,
+    get_eos_token_ids,
+    get_layer_head_dim,
+    get_text_config,
+    load_model_and_tokenizer,
+)
 
 
-# Top-8 Static Positional Indexers (Memoria, R -> -1) from Experiment II
-MEMORIA_TOP8 = [
-    (5, 0),   # R = -0.993
-    (2, 6),   # R = -0.971
-    (20, 1),  # R = -0.938
-    (21, 7),  # R = -0.936
-    (3, 0),   # R = -0.925
-    (19, 6),  # R = -0.889
-    (10, 0),  # R = -0.877
-    (15, 2),  # R = -0.751
-]
-
-# Top-8 Associative Content Routers (Reminiscentia, R -> +1) from Experiment II
-REMINISCENTIA_TOP8 = [
-    (14, 4),  # R = +0.976
-    (15, 5),  # R = +0.947
-    (12, 2),  # R = +0.940
-    (1, 0),   # R = +0.981
-    (17, 3),  # R = +0.948
-    (13, 4),  # R = +0.941
-    (11, 3),  # R = +0.910
-    (8, 6),   # R = +0.908
-]
-
-# Depth-matched neutral control heads (|R| near 0)
-NEUTRAL_CTRL8 = [
-    (3, 4),
-    (5, 2),
-    (9, 0),
-    (11, 5),
-    (13, 1),
-    (15, 4),
-    (19, 3),
-    (21, 2),
-]
+# Archival Gemma-2-2B presets from original Experiment II run (retained for reference)
+MEMORIA_TOP8 = [(5, 0), (2, 6), (20, 1), (21, 7), (3, 0), (19, 6), (10, 0), (15, 2)]
+REMINISCENTIA_TOP8 = [(14, 4), (15, 5), (12, 2), (1, 0), (17, 3), (13, 4), (11, 3), (8, 6)]
+NEUTRAL_CTRL8 = [(3, 4), (5, 2), (9, 0), (11, 5), (13, 1), (15, 4), (19, 3), (21, 2)]
 
 
 class SurgicalHeadAblator:
-    """Context manager that zeroes specified (layer_idx, head_idx) query heads prior to o_proj."""
+    """
+    Context manager that zeroes specified `(layer_idx, head_idx)` query heads prior to `o_proj`.
+    Resolves `head_dim` per layer so heterogeneous Gemma 4 architectures (e.g. 256 sliding /
+    512 global) and multimodal wrappers (`model.model.language_model`) work seamlessly.
+    """
 
     def __init__(self, model, heads_to_zero: list[tuple[int, int]]):
         self.model = model
         self.heads_by_layer: dict[int, list[int]] = {}
         for l_idx, h_idx in heads_to_zero:
-            self.heads_by_layer.setdefault(l_idx, []).append(h_idx)
+            self.heads_by_layer.setdefault(int(l_idx), []).append(int(h_idx))
         self.handles = []
-        self.num_heads = model.config.num_attention_heads
-        self.head_dim = model.config.head_dim
+        self.num_heads = int(get_text_config(model).num_attention_heads)
 
-    def _make_pre_hook(self, head_indices: list[int]):
+    def _make_pre_hook(self, layer_idx: int, head_indices: list[int]):
         num_h = self.num_heads
-        h_dim = self.head_dim
+        h_dim = get_layer_head_dim(self.model, layer_idx)
 
         def pre_hook(module, args):
-            # args[0] shape: [batch, seq_len, num_heads * head_dim]
+            # args[0] shape: [batch, seq_len, num_heads * layer_head_dim]
             x = args[0].clone()
-            bsz, seq_len, _ = x.shape
-            x_view = x.view(bsz, seq_len, num_h, h_dim)
+            bsz, seq_len, width = x.shape
+            eff_h_dim = width // num_h if width != num_h * h_dim else h_dim
+            x_view = x.view(bsz, seq_len, num_h, eff_h_dim)
             for h in head_indices:
                 x_view[:, :, h, :] = 0.0
-            return (x_view.view(bsz, seq_len, num_h * h_dim),) + args[1:]
+            return (x_view.view(bsz, seq_len, width),) + args[1:]
 
         return pre_hook
 
     def __enter__(self):
+        layers = get_decoder_layers(self.model)
         for l_idx, h_list in self.heads_by_layer.items():
-            o_proj = self.model.model.layers[l_idx].self_attn.o_proj
-            handle = o_proj.register_forward_pre_hook(self._make_pre_hook(h_list))
+            o_proj = layers[l_idx].self_attn.o_proj
+            handle = o_proj.register_forward_pre_hook(self._make_pre_hook(l_idx, h_list))
             self.handles.append(handle)
         return self
 
@@ -114,6 +103,7 @@ def ngram_diversity(tokens: list[int], n: int = 3) -> float:
 
 @torch.no_grad()
 def evaluate_discursive_probe(model, tokenizer, device) -> dict:
+    eos_ids = get_eos_token_ids(tokenizer, model)
     prompt = (
         "The paradox of memory is that in seeking to retrieve the past, "
         "the mind constructs it anew. In Thomistic psychology, reminiscentia operates by"
@@ -126,7 +116,7 @@ def evaluate_discursive_probe(model, tokenizer, device) -> dict:
         next_tok = torch.argmax(out.logits[:, -1, :], dim=-1, keepdim=True)
         gen_ids.append(next_tok.item())
         cur_ids = torch.cat([cur_ids, next_tok], dim=-1)
-        if next_tok.item() == tokenizer.eos_token_id:
+        if next_tok.item() in eos_ids:
             break
 
     text = tokenizer.decode(gen_ids, skip_special_tokens=True).replace("\n", " ").strip()
@@ -142,6 +132,7 @@ def evaluate_associative_chains(model, tokenizer, device) -> dict:
     Probe B: Analogical & Reflexive Multi-Hop Completion (Reminiscentia).
     Tests whether the model resolves multi-step conceptual/interiority analogies.
     """
+    eos_ids = get_eos_token_ids(tokenizer, model)
     items = [
         {
             "name": "virtual_causal_analogy",
@@ -184,12 +175,15 @@ def evaluate_associative_chains(model, tokenizer, device) -> dict:
         out = model(**enc)
         probs = F.softmax(out.logits[0, -1, :].float(), dim=-1)
 
-        target_ids = [tokenizer.encode(w, add_special_tokens=False)[0] for w in item["target_words"]]
+        target_ids = [
+            ids[0]
+            for w in item["target_words"]
+            if (ids := tokenizer.encode(w, add_special_tokens=False))
+        ]
         target_mass = float(sum(probs[tid].item() for tid in set(target_ids)))
         top_id = int(torch.argmax(probs).item())
         top_tok = tokenizer.decode([top_id])
 
-        # Also generate 8 tokens to see the phrase
         cur_ids = enc["input_ids"]
         gen = []
         for _ in range(8):
@@ -197,6 +191,8 @@ def evaluate_associative_chains(model, tokenizer, device) -> dict:
             nt = torch.argmax(o.logits[:, -1, :], dim=-1, keepdim=True)
             gen.append(nt.item())
             cur_ids = torch.cat([cur_ids, nt], dim=-1)
+            if nt.item() in eos_ids:
+                break
 
         probs_accum.append(target_mass)
         records.append(
@@ -262,7 +258,6 @@ def evaluate_positional_copy(model, tokenizer, device) -> dict:
         p_first = float(probs[first_target_id].item())
         next_probs.append(p_first)
 
-        # Generate len(exp_ids) tokens greedily and compute token-level copy accuracy
         cur_ids = enc["input_ids"]
         gen = []
         for _ in range(len(exp_ids)):
@@ -293,13 +288,11 @@ def evaluate_positional_copy(model, tokenizer, device) -> dict:
 
 
 @torch.no_grad()
-def evaluate_busa_in_geometry(model, tokenizer, device) -> dict:
+def evaluate_busa_in_geometry(model, tokenizer, device, target_layers: list[int] | None = None) -> dict:
     """
     Probe D: Busa's 'in' Taxonomy Geometry (1_locative vs. 8_intentional vs. 9_reflexive_reditio).
-    Extracts Phase-2 relational shift Δv = h_Y - h_X in Mid-Late layers (L14..L22) and computes:
-      1. Centroid Cosine Distance: 1 - cos(μ_locative, μ_reflexive) and 1 - cos(μ_intentional, μ_reflexive)
-      2. Grassmann 2D Subspace Angle (degrees) between 1_locative and 9_reflexive_reditio
-      3. Reflexive Swap Asymmetry cos(Δv(X in Y), Δv(Y in X)) for 9_reflexive_reditio
+    Extracts Phase-2 relational shift Δv = h_Y - h_X in Mid-Late layers (scaled dynamically to
+    model depth) and computes Grassmann angles, centroid cosine distance, and swap asymmetry.
     """
     modes = {
         "1_locative": [
@@ -328,7 +321,9 @@ def evaluate_busa_in_geometry(model, tokenizer, device) -> dict:
         ],
     }
 
-    target_layers = [14, 16, 18, 20, 22]
+    num_layers = int(get_text_config(model).num_hidden_layers)
+    if target_layers is None:
+        target_layers = get_busa_target_layers(num_layers, count=5)
     deltas = {m: {l: [] for l in target_layers} for m in modes}
     swap_deltas_reflexive = {l: [] for l in target_layers}
 
@@ -374,7 +369,7 @@ def evaluate_busa_in_geometry(model, tokenizer, device) -> dict:
         return float(np.degrees(np.arccos(s)).mean())
 
     for l in target_layers:
-        all_vecs = np.vstack([ np.stack(deltas[m][l]) for m in modes ])
+        all_vecs = np.vstack([np.stack(deltas[m][l]) for m in modes])
         global_mean = all_vecs.mean(axis=0, keepdims=True)
 
         m_loc = np.stack(deltas["1_locative"][l]) - global_mean
@@ -397,6 +392,7 @@ def evaluate_busa_in_geometry(model, tokenizer, device) -> dict:
         swap_asym_ref.append(float(np.mean(pair_cos)))
 
     return {
+        "target_layers": target_layers,
         "mean_grassmann_angle_locative_vs_reflexive_deg": round(float(np.mean(angles_loc_ref)), 2),
         "mean_grassmann_angle_intentional_vs_reflexive_deg": round(float(np.mean(angles_int_ref)), 2),
         "mean_centroid_cosine_dist_locative_vs_reflexive": round(float(np.mean(centroid_dists_loc_ref)), 4),
@@ -405,33 +401,57 @@ def evaluate_busa_in_geometry(model, tokenizer, device) -> dict:
 
 
 def main():
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
-    model_id = "google/gemma-2-2b"
-    print(f"[*] Loading {model_id} on {device} for Surgical Head Interventions...")
+    ap = argparse.ArgumentParser(description="Experiment IV: Surgical Head Interventions (Gemma 4 / Gemma 2).")
+    ap.add_argument("--model", default=DEFAULT_MODEL_ID)
+    ap.add_argument("--device", default="auto")
+    ap.add_argument("--top-k", type=int, default=8, help="Number of heads to ablate per pole.")
+    ap.add_argument("--out", default="runs/gemma4/surgical_head_interventions.json")
+    args = ap.parse_args()
+
+    print(f"[*] Loading {args.model} for Surgical Head Interventions...")
     t0 = time.time()
-    tokenizer = AutoTokenizer.from_pretrained(model_id)
-    model = (
-        AutoModelForCausalLM.from_pretrained(
-            model_id,
-            dtype=torch.bfloat16,
-            attn_implementation="eager",
-        )
-        .to(device)
-        .eval()
+    model, tokenizer, device = load_model_and_tokenizer(args.model, device=args.device)
+    arch = describe_architecture(model, model_id=args.model)
+    print(
+        f"[*] Loaded {arch['model_class']} on {device} in {time.time() - t0:.1f}s "
+        f"({arch['num_layers']}L x {arch['num_attention_heads']}H = {arch['total_heads']} heads, "
+        f"head_dims={arch['unique_head_dims']})."
     )
-    print(f"[*] Loaded in {time.time() - t0:.1f}s.\n")
+
+    prompt_rem = (
+        "The paradox of memory is that in seeking to retrieve the past, "
+        "the mind constructs it anew. In Thomistic psychology, reminiscentia operates by"
+    )
+    print(f"[*] Ranking all {arch['total_heads']} heads by Reminiscentia Index R_{{l,h}}...")
+    all_heads = rank_all_heads(model, tokenizer, prompt_rem)
+    active = [h for h in all_heads if h["bos_sink_mass"] < 0.85]
+    sinks = [h for h in all_heads if h["bos_sink_mass"] >= 0.85]
+
+    k = min(args.top_k, len(all_heads))
+    memoria_topk = [
+        (h["layer"], h["head"])
+        for h in (sorted(active, key=lambda x: x["reminiscentia_index"]) + sinks)[:k]
+    ]
+    reminiscentia_topk = [
+        (h["layer"], h["head"])
+        for h in (sorted(active, key=lambda x: x["reminiscentia_index"], reverse=True) + sinks)[:k]
+    ]
+    neutral_topk = [
+        (h["layer"], h["head"])
+        for h in (sorted(active, key=lambda x: abs(x["reminiscentia_index"])) + sinks)[:k]
+    ]
 
     regimes = [
         ("pristine (0 heads)", []),
-        ("kill_memoria_top8", MEMORIA_TOP8),
-        ("kill_reminiscentia_top8", REMINISCENTIA_TOP8),
-        ("kill_neutral_ctrl8", NEUTRAL_CTRL8),
+        (f"kill_memoria_top{k}", memoria_topk),
+        (f"kill_reminiscentia_top{k}", reminiscentia_topk),
+        (f"kill_neutral_ctrl{k}", neutral_topk),
     ]
 
-    full_results = {}
+    full_results = {"model": args.model, "architecture": arch, "top_k": k}
 
     for label, heads in regimes:
-        print(f"=== Regime: {label} | Ablated Heads: {heads} ===")
+        print(f"\n=== Regime: {label} | Ablated Heads: {heads} ===")
         with SurgicalHeadAblator(model, heads):
             probe_a = evaluate_discursive_probe(model, tokenizer, device)
             probe_b = evaluate_associative_chains(model, tokenizer, device)
@@ -469,14 +489,13 @@ def main():
             f"  [Probe D: Busa 'in' Geometry]       Angle(Loc,Ref)={probe_d['mean_grassmann_angle_locative_vs_reflexive_deg']:.2f}° | "
             f"Angle(Int,Ref)={probe_d['mean_grassmann_angle_intentional_vs_reflexive_deg']:.2f}° | "
             f"CentroidDist(Loc,Ref)={probe_d['mean_centroid_cosine_dist_locative_vs_reflexive']:.4f} | "
-            f"SwapCos(Ref)={probe_d['mean_reflexive_swap_cosine']:+.4f}\n"
+            f"SwapCos(Ref)={probe_d['mean_reflexive_swap_cosine']:+.4f}"
         )
 
-    out_path = "runs/surgical_head_interventions.json"
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w") as f:
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+    with open(args.out, "w") as f:
         json.dump(full_results, f, indent=2)
-    print(f"[+] Saved surgical intervention ledger to {out_path}")
+    print(f"\n[+] Saved surgical intervention ledger to {args.out}")
 
 
 if __name__ == "__main__":

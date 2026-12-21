@@ -5,8 +5,8 @@ in Self-Referential Token Loops.
 Tracks a multi-cycle recursive reflection loop where the model continuously reads and extends
 its own generated stream, measuring the three Augustinian faculties at each cycle:
   1. MEMORIA (Substance):
-     - Effective Spectral Rank (Roy-Vetterli exp-entropy of singular values) of the KV-cache
-       Key manifold across layers, plus final residual state norm ||h_t||_2.
+     - Effective Spectral Rank (Roy-Vetterli exp-entropy of singular values) of the mid-depth
+       KV-owning layer's Key manifold, plus final residual state norm ||h_t||_2.
   2. INTELLIGENTIA (Internal Vision / Self-Presence):
      - Self-Attention Ratio: fraction of non-BOS attention mass directed toward the model's
        *own* previously generated tokens vs. the external seed prompt.
@@ -16,8 +16,17 @@ its own generated stream, measuring the three Augustinian faculties at each cycl
      - Predictive Logit Entropy H(P(y)) and Top-1 token commitment probability.
 """
 
+from __future__ import annotations
+
 import torch
 import torch.nn.functional as F
+
+from gemma_adapter import (
+    describe_architecture,
+    get_eos_token_ids,
+    get_mid_kv_layer_idx,
+    get_output_cache,
+)
 
 
 def effective_spectral_rank(matrix: torch.Tensor) -> float:
@@ -43,15 +52,17 @@ def run_memoria_sui_probe(
     tokens_per_loop: int = 16,
 ):
     device = next(model.parameters()).device
+    eos_ids = get_eos_token_ids(tokenizer, model)
     seed_enc = tokenizer(seed_prompt, return_tensors="pt").to(device)
     seed_len = seed_enc["input_ids"].shape[1]
 
     current_ids = seed_enc["input_ids"]
     prev_hidden = None
     loop_records = []
+    mid_layer_idx = None
 
     for cycle in range(loops):
-        # Greedy/low-temp continuation for this reflection step
+        # Greedy continuation for this reflection step
         gen_tokens = []
         for _ in range(tokens_per_loop):
             step_out = model(input_ids=current_ids, use_cache=False)
@@ -59,7 +70,7 @@ def run_memoria_sui_probe(
             next_tok = torch.argmax(next_logits, dim=-1, keepdim=True)
             gen_tokens.append(next_tok.item())
             current_ids = torch.cat([current_ids, next_tok], dim=-1)
-            if next_tok.item() == tokenizer.eos_token_id:
+            if next_tok.item() in eos_ids:
                 break
 
         # Full inspection pass over the accumulated self-referential sequence
@@ -70,24 +81,22 @@ def run_memoria_sui_probe(
             use_cache=True,
         )
 
-        # 1. MEMORIA: Final hidden state norm & KV-cache Key manifold effective rank (mid layer 13)
+        # 1. MEMORIA: Final hidden state norm & mid KV-owning layer Key manifold effective rank
         h_final = out.hidden_states[-1][0, -1, :].float().cpu()
         h_norm = float(torch.norm(h_final).item())
 
-        mid_layer_idx = len(out.past_key_values.layers) // 2
-        # keys shape: [1, kv_heads, seq_len, head_dim] -> flatten heads into feature dim
-        k_mid = out.past_key_values.layers[mid_layer_idx].keys[0].float().cpu()
+        cache = get_output_cache(out)
+        mid_layer_idx = get_mid_kv_layer_idx(cache)
+        k_mid = cache.layers[mid_layer_idx].keys[0].float().cpu()
         k_flat = k_mid.permute(1, 0, 2).reshape(k_mid.shape[1], -1)  # [seq_len, kv_heads * head_dim]
         mem_eff_rank = effective_spectral_rank(k_flat)
 
         # 2. INTELLIGENTIA: Self-Attention Ratio (attention to self-generated tokens vs. seed tokens)
-        # Inspect the generated tokens of the current cycle querying the history
         total_len = current_ids.shape[1]
         gen_start = total_len - len(gen_tokens)
         self_attn_ratios = []
         bos_masses = []
         for l_idx in range(len(out.attentions)):
-            # attn shape: [1, H, T, T]; slice queries in current cycle [gen_start : total_len]
             attn_q = out.attentions[l_idx][0, :, gen_start:, :].float().cpu()  # [H, L_cycle, T]
             bos_mass = attn_q[:, :, 0].mean().item()
             seed_mass = attn_q[:, :, 1:seed_len].sum(dim=-1).mean().item()
@@ -121,6 +130,8 @@ def run_memoria_sui_probe(
                 "total_seq_len": int(total_len),
                 "memoria": {
                     "state_vector_norm": round(h_norm, 3),
+                    "kv_mid_layer_idx": int(mid_layer_idx),
+                    "kv_effective_rank_mid": round(mem_eff_rank, 3),
                     "kv_effective_rank_L13": round(mem_eff_rank, 3),
                 },
                 "intelligentia": {
@@ -140,6 +151,8 @@ def run_memoria_sui_probe(
     return {
         "seed_prompt": seed_prompt,
         "seed_tokens": int(seed_len),
+        "kv_mid_layer_idx": int(mid_layer_idx) if mid_layer_idx is not None else None,
+        "architecture": describe_architecture(model),
         "loops": loop_records,
         "full_text": tokenizer.decode(current_ids[0], skip_special_tokens=True),
     }

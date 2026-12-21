@@ -1,7 +1,8 @@
 """
 Experiment II: Attention Head Phenotype Probe (Reminiscentia Routers vs. Memoria Indexers).
 
-Measures two complementary properties across all 26 layers x 8 heads of Gemma-2-2B:
+Measures two complementary properties across ALL layers x heads of Gemma 4 (including
+heterogeneous sliding/full attention layers and KV-shared consumer layers) or Gemma 2:
   1. Shannon Entropy & BOS-Sink Mass of full-sequence attention distributions.
   2. The Reminiscentia Index R_{l,h} in [-1, +1] under surgical single-layer RoPE-relocated
      cache permutation:
@@ -9,11 +10,26 @@ Measures two complementary properties across all 26 layers x 8 heads of Gemma-2-
          D_sem < D_pos  =>  R_{l,h} > 0  (Associative Router / Reminiscentia).
        - If a head locks onto fixed positional coordinates (A_perm[j] ≈ A_base[j]),
          D_pos < D_sem  =>  R_{l,h} < 0  (Static Indexer / Memoria).
+
+For Gemma 4 KV-shared layers (`kv_sharing_mode == "reuse"`), `KVAblationContext` surgically
+permutes only that target layer's view of `shared_kv_states[layer_type]` without disturbing
+the producer layer or sibling shared layers.
 """
 
-import torch
+from __future__ import annotations
+
 import numpy as np
-from reminiscentia_probe import ablate_cache
+import torch
+
+from gemma_adapter import (
+    KVAblationContext,
+    cache_kwarg,
+    describe_architecture,
+    get_kv_sharing_modes,
+    get_layer_head_dim,
+    get_layer_types,
+    get_output_cache,
+)
 
 
 def js_divergence(p: torch.Tensor, q: torch.Tensor, eps: float = 1e-9) -> torch.Tensor:
@@ -29,118 +45,155 @@ def js_divergence(p: torch.Tensor, q: torch.Tensor, eps: float = 1e-9) -> torch.
 
 
 @torch.no_grad()
-def run_attention_head_probe(model, tokenizer, prompt: str):
+def rank_all_heads(model, tokenizer, prompt: str) -> list[dict]:
+    """
+    Computes entropy, BOS-sink mass, and Reminiscentia Index R_{l,h} for every query head
+    across all layers of the model (works on Gemma 4 with KV sharing and heterogeneous head_dim
+    as well as Gemma 2).
+    """
     device = next(model.parameters()).device
     enc = tokenizer(prompt, return_tensors="pt").to(device)
     input_ids = enc["input_ids"]
 
-    # 1. Full sequence forward pass to measure pristine Shannon entropy per head
     full_out = model(input_ids=input_ids, output_attentions=True, use_cache=True)
     num_layers = len(full_out.attentions)
-    num_heads = full_out.attentions[0].shape[1]
+    num_heads = int(full_out.attentions[0].shape[1])
+    layer_types = get_layer_types(model)
+    kv_modes = get_kv_sharing_modes(model)
 
-    # 2. Prefill prefix [0 .. N-2] so we can probe single-layer cache permutation at query token N-1
     prefix_ids = input_ids[:, :-1]
     query_id = input_ids[:, -1:]
     prefill_out = model(input_ids=prefix_ids, use_cache=True)
-    pristine_cache = prefill_out.past_key_values
+    pristine_cache = get_output_cache(prefill_out)
 
-    base_step = model(
-        input_ids=query_id,
-        past_key_values=ablate_cache(model, pristine_cache, "none", [])[0],
-        output_attentions=True,
-        use_cache=True,
-    )
-
-    layer_Summaries = []
-    all_heads = []
-
-    for l_idx in range(num_layers):
-        # Full-pass attention weights: [1, H, T, T]
-        attn_full = full_out.attentions[l_idx][0].float().cpu()  # [H, T, T]
-        eps = 1e-9
-        p_full = attn_full.clamp(min=eps)
-        # Average entropy over query positions t >= 4 (where context window is non-trivial)
-        ent_per_q = -torch.sum(p_full * torch.log(p_full), dim=-1)  # [H, T]
-        mean_entropy = ent_per_q[:, 4:].mean(dim=-1)  # [H]
-        bos_sink = attn_full[:, 4:, 0].mean(dim=-1)  # [H]
-
-        # Single-layer RoPE-relocated cache permutation at layer l_idx
-        perm_cache, perm = ablate_cache(
-            model, pristine_cache, "permute_rerotate", [l_idx], seed=107
-        )
-        perm_step = model(
+    with KVAblationContext(model, pristine_cache, "none", []) as base_ctx:
+        base_step = model(
             input_ids=query_id,
-            past_key_values=perm_cache,
+            **cache_kwarg(model, base_ctx.cache),
             output_attentions=True,
             use_cache=True,
         )
 
-        # Query attention at step N-1 over keys [0 .. N-1]: shape [H, N]
+    all_heads = []
+    for l_idx in range(num_layers):
+        attn_full = full_out.attentions[l_idx][0].float().cpu()  # [H, T, T]
+        eps = 1e-9
+        p_full = attn_full.clamp(min=eps)
+        q_start = min(4, max(0, attn_full.shape[1] - 1))
+        ent_per_q = -torch.sum(p_full * torch.log(p_full), dim=-1)  # [H, T]
+        mean_entropy = ent_per_q[:, q_start:].mean(dim=-1)  # [H]
+        bos_sink = attn_full[:, q_start:, 0].mean(dim=-1)  # [H]
+
+        with KVAblationContext(model, pristine_cache, "permute_rerotate", [l_idx], seed=107) as perm_ctx:
+            perm_step = model(
+                input_ids=query_id,
+                **cache_kwarg(model, perm_ctx.cache),
+                output_attentions=True,
+                use_cache=True,
+            )
+            perm_cpu = perm_ctx.perm.cpu()
+
         a_base = base_step.attentions[l_idx][0, :, 0, :].float().cpu()
         a_perm = perm_step.attentions[l_idx][0, :, 0, :].float().cpu()
-        perm_cpu = perm.cpu()
 
-        # Restrict to cached content tokens [1 .. N-2] (excluding BOS=0 and self=N-1)
-        content_base = a_base[:, 1:-1]  # [H, N-2]
-        content_perm = a_perm[:, 1:-1]  # [H, N-2]
-        # Under permute_rerotate, slot j (1-indexed) holds original token perm[j]
-        content_relocated_target = a_base[:, perm_cpu[1:]]  # [H, N-2]
+        content_base = a_base[:, 1:-1]
+        content_perm = a_perm[:, 1:-1]
+        content_relocated = a_base[:, perm_cpu[1:]]
 
-        # D_pos: JSD between A_perm and static coordinate distribution A_base
-        d_pos = js_divergence(content_perm, content_base)  # [H]
-        # D_sem: JSD between A_perm and relocated semantic token distribution A_base[perm]
-        d_sem = js_divergence(content_perm, content_relocated_target)  # [H]
-
-        # Reminiscentia Index R in [-1, +1]: >0 = tracks semantic token; <0 = locks to static position
+        d_pos = js_divergence(content_perm, content_base)
+        d_sem = js_divergence(content_perm, content_relocated)
         rem_index = ((d_pos - d_sem) / (d_pos + d_sem + 1e-9)).numpy()
 
+        lt = layer_types[l_idx]
+        kv_mode = kv_modes[l_idx] or "independent"
+        h_dim = get_layer_head_dim(model, l_idx)
+
         for h_idx in range(num_heads):
-            head_rec = {
-                "layer": l_idx,
-                "head": h_idx,
-                "entropy": round(float(mean_entropy[h_idx]), 4),
-                "bos_sink_mass": round(float(bos_sink[h_idx]), 4),
-                "jsd_positional": round(float(d_pos[h_idx]), 4),
-                "jsd_semantic": round(float(d_sem[h_idx]), 4),
-                "reminiscentia_index": round(float(rem_index[h_idx]), 4),
-            }
-            all_heads.append(head_rec)
+            all_heads.append(
+                {
+                    "layer": int(l_idx),
+                    "head": int(h_idx),
+                    "layer_type": lt,
+                    "kv_sharing_mode": kv_mode,
+                    "head_dim": h_dim,
+                    "entropy": round(float(mean_entropy[h_idx]), 4),
+                    "bos_sink_mass": round(float(bos_sink[h_idx]), 4),
+                    "jsd_positional": round(float(d_pos[h_idx]), 4),
+                    "jsd_semantic": round(float(d_sem[h_idx]), 4),
+                    "reminiscentia_index": round(float(rem_index[h_idx]), 4),
+                }
+            )
 
-        min_h = int(torch.argmin(mean_entropy).item())
-        max_h = int(torch.argmax(mean_entropy).item())
-        best_rem_h = int(np.argmax(rem_index))
-        best_mem_h = int(np.argmin(rem_index))
+    return all_heads
 
-        layer_Summaries.append(
+
+@torch.no_grad()
+def run_attention_head_probe(model, tokenizer, prompt: str):
+    arch = describe_architecture(model)
+    all_heads = rank_all_heads(model, tokenizer, prompt)
+    num_layers = arch["num_layers"]
+    num_heads = arch["num_attention_heads"]
+    layer_types = get_layer_types(model)
+    kv_modes = get_kv_sharing_modes(model)
+
+    layer_summaries = []
+    for l_idx in range(num_layers):
+        l_heads = [h for h in all_heads if h["layer"] == l_idx]
+        entropies = np.array([h["entropy"] for h in l_heads], dtype=np.float64)
+        rem_indices = np.array([h["reminiscentia_index"] for h in l_heads], dtype=np.float64)
+
+        min_h = int(np.argmin(entropies))
+        max_h = int(np.argmax(entropies))
+        best_rem_h = int(np.argmax(rem_indices))
+        best_mem_h = int(np.argmin(rem_indices))
+
+        lt = layer_types[l_idx]
+        attn_label = "sliding_window" if lt == "sliding_attention" else "global_full"
+        layer_summaries.append(
             {
                 "layer": l_idx,
-                "attn_type": "sliding_window" if (l_idx % 2 == 0) else "global_full",
-                "mean_entropy": round(float(mean_entropy.mean()), 4),
-                "mean_reminiscentia_index": round(float(rem_index.mean()), 4),
-                "min_entropy_head": {"head": min_h, "entropy": round(float(mean_entropy[min_h]), 3)},
-                "max_entropy_head": {"head": max_h, "entropy": round(float(mean_entropy[max_h]), 3)},
+                "attn_type": attn_label,
+                "layer_type": lt,
+                "kv_sharing_mode": kv_modes[l_idx] or "independent",
+                "head_dim": get_layer_head_dim(model, l_idx),
+                "mean_entropy": round(float(entropies.mean()), 4),
+                "mean_reminiscentia_index": round(float(rem_indices.mean()), 4),
+                "min_entropy_head": {"head": min_h, "entropy": round(float(entropies[min_h]), 3)},
+                "max_entropy_head": {"head": max_h, "entropy": round(float(entropies[max_h]), 3)},
                 "strongest_reminiscentia_head": {
                     "head": best_rem_h,
-                    "R_index": round(float(rem_index[best_rem_h]), 3),
+                    "R_index": round(float(rem_indices[best_rem_h]), 3),
                 },
                 "strongest_memoria_head": {
                     "head": best_mem_h,
-                    "R_index": round(float(rem_index[best_mem_h]), 3),
+                    "R_index": round(float(rem_indices[best_mem_h]), 3),
                 },
             }
         )
 
-    # Rank top 5 purest Reminiscentia heads (R -> +1, low BOS sink) and top 5 purest Memoria heads (R -> -1)
+    # Architectural group summaries (sliding vs. full, KV-owning vs. KV-shared)
+    sliding_r = [s["mean_reminiscentia_index"] for s in layer_summaries if s["layer_type"] == "sliding_attention"]
+    full_r = [s["mean_reminiscentia_index"] for s in layer_summaries if s["layer_type"] == "full_attention"]
+    owning_r = [s["mean_reminiscentia_index"] for s in layer_summaries if s["kv_sharing_mode"] != "reuse"]
+    shared_r = [s["mean_reminiscentia_index"] for s in layer_summaries if s["kv_sharing_mode"] == "reuse"]
+
     active_heads = [h for h in all_heads if h["bos_sink_mass"] < 0.75]
-    top_reminiscentia = sorted(active_heads, key=lambda x: x["reminiscentia_index"], reverse=True)[:6]
-    top_memoria = sorted(active_heads, key=lambda x: x["reminiscentia_index"])[:6]
+    pool = active_heads if len(active_heads) >= 6 else all_heads
+    top_reminiscentia = sorted(pool, key=lambda x: x["reminiscentia_index"], reverse=True)[:6]
+    top_memoria = sorted(pool, key=lambda x: x["reminiscentia_index"])[:6]
 
     return {
         "prompt": prompt,
+        "architecture": arch,
         "num_layers": num_layers,
         "num_heads_per_layer": num_heads,
+        "group_means": {
+            "sliding_attention_mean_R": round(float(np.mean(sliding_r)), 4) if sliding_r else None,
+            "full_attention_mean_R": round(float(np.mean(full_r)), 4) if full_r else None,
+            "kv_owning_mean_R": round(float(np.mean(owning_r)), 4) if owning_r else None,
+            "kv_shared_mean_R": round(float(np.mean(shared_r)), 4) if shared_r else None,
+        },
         "top_reminiscentia_heads": top_reminiscentia,
         "top_memoria_heads": top_memoria,
-        "layer_summaries": layer_Summaries,
+        "layer_summaries": layer_summaries,
     }

@@ -1,106 +1,50 @@
 """
-Experiment V: Dose-Response Ablation Curve (k = 0, 4, 8, 16, 32, 48 Heads)
-across Busa's 'in' Geometry (150 sentences from corpus.py)
-and the Reminiscentia / Memoria Cognitive Battery.
+Experiment V: Dose-Response Ablation Curve (k = 0, 4, 8, 16, 32, 48[, 64] Heads)
+across Busa's 'in' Geometry (180 sentences from corpus.py) and the Reminiscentia /
+Memoria Cognitive Battery on Gemma 4 or Gemma 2.
 
-Ranks all 208 query heads (26 layers x 8 heads) in `google/gemma-2-2b` by their
-Reminiscentia Index R_{l,h} in [-1, +1], then sweeps k in {0, 4, 8, 16, 32, 48}
-(up to 23.1% of all attention heads in the model) under three families:
+Ranks all query heads (num_layers x num_attention_heads) by their Reminiscentia Index
+R_{l,h} in [-1, +1], then sweeps k across three families:
   1. `kill_memoria`       : k heads with most negative R (Static Positional Indexers)
   2. `kill_reminiscentia` : k heads with most positive R (Associative Content Routers)
   3. `kill_neutral_ctrl`  : k heads with |R| closest to 0 (Neutral Control)
 """
 
+from __future__ import annotations
+
+import argparse
 import json
 import os
-import sys
 import time
 from collections import defaultdict
 import numpy as np
 import torch
 
-from transformers import AutoModelForCausalLM, AutoTokenizer
-from reminiscentia_probe import ablate_cache
-from attention_head_probe import js_divergence
+from attention_head_probe import rank_all_heads
+from corpus import CORPUS
+from gemma_adapter import (
+    DEFAULT_MODEL_ID,
+    describe_architecture,
+    get_busa_target_layers,
+    get_text_config,
+    load_model_and_tokenizer,
+)
 from surgical_head_intervention import (
     SurgicalHeadAblator,
-    evaluate_discursive_probe,
     evaluate_associative_chains,
+    evaluate_discursive_probe,
     evaluate_positional_copy,
 )
 
-# Import full 30-pair-per-mode Busa corpus
-from corpus import CORPUS
-
-
-@torch.no_grad()
-def rank_all_208_heads(model, tokenizer, prompt: str) -> list[dict]:
-    """Computes R_{l,h} for all 26 x 8 = 208 heads and returns full list of head records."""
-    device = next(model.parameters()).device
-    enc = tokenizer(prompt, return_tensors="pt").to(device)
-    input_ids = enc["input_ids"]
-
-    full_out = model(input_ids=input_ids, output_attentions=True, use_cache=True)
-    num_layers = len(full_out.attentions)
-    num_heads = full_out.attentions[0].shape[1]
-
-    prefix_ids = input_ids[:, :-1]
-    query_id = input_ids[:, -1:]
-    prefill_out = model(input_ids=prefix_ids, use_cache=True)
-    pristine_cache = prefill_out.past_key_values
-
-    base_step = model(
-        input_ids=query_id,
-        past_key_values=ablate_cache(model, pristine_cache, "none", [])[0],
-        output_attentions=True,
-        use_cache=True,
-    )
-
-    all_heads = []
-    for l_idx in range(num_layers):
-        attn_full = full_out.attentions[l_idx][0].float().cpu()
-        bos_sink = attn_full[:, 4:, 0].mean(dim=-1)
-
-        perm_cache, perm = ablate_cache(
-            model, pristine_cache, "permute_rerotate", [l_idx], seed=107
-        )
-        perm_step = model(
-            input_ids=query_id,
-            past_key_values=perm_cache,
-            output_attentions=True,
-            use_cache=True,
-        )
-
-        a_base = base_step.attentions[l_idx][0, :, 0, :].float().cpu()
-        a_perm = perm_step.attentions[l_idx][0, :, 0, :].float().cpu()
-        perm_cpu = perm.cpu()
-
-        content_base = a_base[:, 1:-1]
-        content_perm = a_perm[:, 1:-1]
-        content_relocated = a_base[:, perm_cpu[1:]]
-
-        d_pos = js_divergence(content_perm, content_base)
-        d_sem = js_divergence(content_perm, content_relocated)
-        rem_index = ((d_pos - d_sem) / (d_pos + d_sem + 1e-9)).numpy()
-
-        for h_idx in range(num_heads):
-            all_heads.append(
-                {
-                    "layer": int(l_idx),
-                    "head": int(h_idx),
-                    "bos_sink_mass": float(bos_sink[h_idx]),
-                    "reminiscentia_index": float(rem_index[h_idx]),
-                }
-            )
-
-    return all_heads
+# Backwards-compatible alias for downstream scripts
+rank_all_208_heads = rank_all_heads
 
 
 def prepare_busa_batches(tokenizer, target_modes: list[str]):
     """
-    Pre-tokenizes the 30 pairs per mode from busa-in-geometry/corpus.py (plus swap pairs
-    for 9_reflexive_reditio and 1_locative) and groups them by exact token length T
-    for zero-padding batched execution on MPS.
+    Pre-tokenizes the 30 pairs per mode from corpus.py (plus swap pairs for
+    9_reflexive_reditio and 1_locative) and groups them by exact token length T
+    for zero-padding batched execution.
     """
     entries = []
     for mode in target_modes:
@@ -142,23 +86,28 @@ def prepare_busa_batches(tokenizer, target_modes: list[str]):
 
 
 @torch.no_grad()
-def evaluate_busa_full_corpus(model, entries, by_len, device, target_layers=(14, 16, 18, 20, 22, 24)):
+def evaluate_busa_full_corpus(model, entries, by_len, device, target_layers: list[int] | tuple[int, ...] | None = None):
     """
-    Runs all 180 sentences grouped by exact sequence length in ~5 batched forward passes,
-    then computes:
-      - Grassmann 2D Subspace Angles (1_locative vs 9_reflexive_reditio, 8_intentional vs 9_reflexive_reditio,
-        6_virtual_causal vs 9_reflexive_reditio)
+    Runs all 180 sentences grouped by exact sequence length, then computes:
+      - Grassmann 2D Subspace Angles (1_locative, 8_intentional, 6_virtual_causal vs 9_reflexive_reditio)
       - Fisher Discriminant Ratio J_Fisher(1_locative, 9_reflexive_reditio) on Δv = h_Y - h_X
       - Centroid Cosine Distance 1 - cos(μ_loc, μ_ref)
       - Participation Ratio (effective dimensionality) of 9_reflexive_reditio
       - Reflexive Swap Asymmetry cos(Δv(X in Y), Δv(Y in X))
     """
+    text_cfg = get_text_config(model)
+    num_layers = int(text_cfg.num_hidden_layers)
+    hidden_size = int(text_cfg.hidden_size)
+    if target_layers is None:
+        target_layers = get_busa_target_layers(num_layers, count=6)
+    else:
+        target_layers = [l for l in target_layers if 0 <= l < num_layers]
+
     n_total = len(entries)
-    deltas_by_layer = {l: np.zeros((n_total, model.config.hidden_size), dtype=np.float32) for l in target_layers}
-    in_vecs_by_layer = {l: np.zeros((n_total, model.config.hidden_size), dtype=np.float32) for l in target_layers}
+    deltas_by_layer = {l: np.zeros((n_total, hidden_size), dtype=np.float32) for l in target_layers}
+    in_vecs_by_layer = {l: np.zeros((n_total, hidden_size), dtype=np.float32) for l in target_layers}
 
     for seq_len, batch_items in by_len.items():
-        idxs = [item[0] for item in batch_items]
         batch_ids = torch.stack([item[1]["input_ids"] for item in batch_items], dim=0).to(device)
         out = model(input_ids=batch_ids, output_hidden_states=True)
 
@@ -176,7 +125,6 @@ def evaluate_busa_full_corpus(model, entries, by_len, device, target_layers=(14,
     ref_swap_indices = [i for i, e in enumerate(entries) if e["mode"] == "9_reflexive_reditio__swap"]
 
     def grassmann_angle(A_mat, B_mat, k=2):
-        # Location subspace (uncentered per-mode SVD after global centering, matching busa-in-geometry/analyze.py)
         u_a = np.linalg.svd(A_mat, full_matrices=False)[2][:k].T
         u_b = np.linalg.svd(B_mat, full_matrices=False)[2][:k].T
         s = np.clip(np.linalg.svd(u_a.T @ u_b, compute_uv=False), -1.0, 1.0)
@@ -218,11 +166,12 @@ def evaluate_busa_full_corpus(model, entries, by_len, device, target_layers=(14,
             grassmann_angle(in_c[mode_indices["1_locative"]], in_c[mode_indices["9_reflexive_reditio"]], k=2)
         )
 
-        # Fisher discriminant ratio: ||mu_1 - mu_2||^2 / (Var_1 + Var_2)
         mu_loc = m_loc.mean(axis=0)
         mu_ref = m_ref.mean(axis=0)
         between_sq = float(np.sum((mu_loc - mu_ref) ** 2))
-        within_var = float(np.mean(np.sum((m_loc - mu_loc) ** 2, axis=-1)) + np.mean(np.sum((m_ref - mu_ref) ** 2, axis=-1)))
+        within_var = float(
+            np.mean(np.sum((m_loc - mu_loc) ** 2, axis=-1)) + np.mean(np.sum((m_ref - mu_ref) ** 2, axis=-1))
+        )
         fisher_loc_ref.append(between_sq / (within_var + 1e-9))
 
         cos_lr = float(np.dot(mu_loc, mu_ref) / (np.linalg.norm(mu_loc) * np.linalg.norm(mu_ref) + 1e-9))
@@ -237,6 +186,7 @@ def evaluate_busa_full_corpus(model, entries, by_len, device, target_layers=(14,
         swap_cos_ref.append(float(np.mean(pair_cos)))
 
     return {
+        "target_layers": list(target_layers),
         "phase2_angle_locative_vs_reflexive_deg": round(float(np.mean(ang_loc_ref)), 2),
         "phase2_angle_intentional_vs_reflexive_deg": round(float(np.mean(ang_int_ref)), 2),
         "phase2_angle_virtual_causal_vs_reflexive_deg": round(float(np.mean(ang_vc_ref)), 2),
@@ -249,31 +199,30 @@ def evaluate_busa_full_corpus(model, entries, by_len, device, target_layers=(14,
 
 
 def main():
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
-    model_id = "google/gemma-2-2b"
-    print(f"[*] Loading {model_id} on {device} for Dose-Response Curve...")
+    ap = argparse.ArgumentParser(description="Experiment V: Dose-Response Ablation Curve (Gemma 4 / Gemma 2).")
+    ap.add_argument("--model", default=DEFAULT_MODEL_ID)
+    ap.add_argument("--device", default="auto")
+    ap.add_argument("--doses", default="0,4,8,16,32,48", help="Comma-separated head ablation doses (e.g. 0,4,8,16,32,48,64).")
+    ap.add_argument("--out", default="runs/gemma4/dose_response_curve.json")
+    args = ap.parse_args()
+
+    print(f"[*] Loading {args.model} for Dose-Response Curve...")
     t0 = time.time()
-    tokenizer = AutoTokenizer.from_pretrained(model_id)
-    model = (
-        AutoModelForCausalLM.from_pretrained(
-            model_id,
-            dtype=torch.bfloat16,
-            attn_implementation="eager",
-        )
-        .to(device)
-        .eval()
+    model, tokenizer, device = load_model_and_tokenizer(args.model, device=args.device)
+    arch = describe_architecture(model, model_id=args.model)
+    total_heads = arch["total_heads"]
+    print(
+        f"[*] Loaded {arch['model_class']} on {device} in {time.time() - t0:.1f}s "
+        f"({arch['num_layers']}L x {arch['num_attention_heads']}H = {total_heads} heads)."
     )
-    print(f"[*] Loaded in {time.time() - t0:.1f}s.")
 
     prompt_rem = (
         "The paradox of memory is that in seeking to retrieve the past, "
         "the mind constructs it anew. In Thomistic psychology, reminiscentia operates by"
     )
-    print("[*] Ranking all 208 attention heads by Reminiscentia Index R_{l,h}...")
-    all_heads = rank_all_208_heads(model, tokenizer, prompt_rem)
+    print(f"[*] Ranking all {total_heads} attention heads by Reminiscentia Index R_{{l,h}}...")
+    all_heads = rank_all_heads(model, tokenizer, prompt_rem)
 
-    # Sort poles (filtering out near-pure BOS sinks > 0.85 so we ablate active routing heads first,
-    # then appending remaining heads if needed)
     active = [h for h in all_heads if h["bos_sink_mass"] < 0.85]
     sinks = [h for h in all_heads if h["bos_sink_mass"] >= 0.85]
 
@@ -290,12 +239,16 @@ def main():
         + sorted(sinks, key=lambda x: abs(x["reminiscentia_index"]))
     )
 
-    print(f"[*] Preparing 180-sentence Busa corpus batches (`1_locative`, `6_virtual_causal`, `8_intentional`, `9_reflexive_reditio`)...")
+    print("[*] Preparing 180-sentence Busa corpus batches (`1_locative`, `6_virtual_causal`, `8_intentional`, `9_reflexive_reditio`)...")
     target_modes = ["1_locative", "6_virtual_causal", "8_intentional", "9_reflexive_reditio"]
     entries, by_len = prepare_busa_batches(tokenizer, target_modes)
     print(f"[*] Prepared {len(entries)} sentences across {len(by_len)} exact-length batches.\n")
 
-    doses = [0, 4, 8, 16, 32, 48]
+    parsed_doses = [int(x.strip()) for x in args.doses.split(",") if x.strip()]
+    doses = sorted({d for d in parsed_doses if 0 <= d <= total_heads})
+    if 0 not in doses:
+        doses = [0] + doses
+
     families = [
         ("kill_memoria", memoria_ranked),
         ("kill_reminiscentia", reminiscentia_ranked),
@@ -303,15 +256,15 @@ def main():
     ]
 
     curve_results = {
-        "model": model_id,
-        "total_heads": 208,
+        "model": args.model,
+        "architecture": arch,
+        "total_heads": total_heads,
         "doses": doses,
         "baseline_k0": None,
         "families": {fam: [] for fam, _ in families},
     }
 
-    # Evaluate k = 0 once
-    print("=== Evaluating Baseline (k = 0 / 208 heads, 0.0%) ===")
+    print(f"=== Evaluating Baseline (k = 0 / {total_heads} heads, 0.0%) ===")
     with SurgicalHeadAblator(model, []):
         base_a = evaluate_discursive_probe(model, tokenizer, device)
         base_b = evaluate_associative_chains(model, tokenizer, device)
@@ -332,12 +285,6 @@ def main():
     }
     curve_results["baseline_k0"] = base_rec
     print(
-        f"  [k=00] AssocMass={base_Rec['associative_target_mass']:.4f} (Reditio={base_rec['reditio_mind_prob']:.4f}) | "
-        f"CopyProb={base_rec['verbatim_first_token_prob']:.4f} (Acc={base_rec['verbatim_copy_acc']:.1%}) | "
-        f"Busa Angle(Loc,Ref)={base_d['phase2_angle_locative_vs_reflexive_deg']:.2f}° | "
-        f"Fisher={base_d['fisher_discriminant_locative_vs_reflexive']:.4f} | "
-        f"SwapCos={base_d['reflexive_swap_asymmetry_cosine']:+.4f}\n"
-        if False else
         f"  [k=00] AssocMass={base_rec['associative_target_mass']:.4f} (Reditio={base_rec['reditio_mind_prob']:.4f}) | "
         f"CopyProb={base_rec['verbatim_first_tok_prob']:.4f} (Acc={base_rec['verbatim_copy_acc']:.1%}) | "
         f"Busa Angle(Loc,Ref)={base_d['phase2_angle_locative_vs_reflexive_deg']:.2f}° | "
@@ -359,7 +306,7 @@ def main():
 
             rec = {
                 "k": k,
-                "pct_heads": round(100.0 * k / 208.0, 2),
+                "pct_heads": round(100.0 * k / float(total_heads), 2),
                 "mean_ablated_R": round(mean_r, 4),
                 "discursive_3gram_div": pa["unique_3gram_ratio"],
                 "discursive_sample": pa["generated_text"][:75],
@@ -381,11 +328,10 @@ def main():
             )
         print()
 
-    out_path = "runs/dose_response_curve.json"
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    with open(out_path, "w") as f:
+    os.makedirs(os.path.dirname(args.out) or ".", exist_ok=True)
+    with open(args.out, "w") as f:
         json.dump(curve_results, f, indent=2)
-    print(f"[+] Saved complete dose-response ledger to {out_path}")
+    print(f"[+] Saved complete dose-response ledger to {args.out}")
 
 
 if __name__ == "__main__":
