@@ -16,10 +16,13 @@ Handles Gemma 4 architectural features transparently:
 from __future__ import annotations
 
 import copy
+import gc
 import inspect
 from typing import Any
 
 import torch
+import torch.nn as nn
+import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 try:
@@ -182,23 +185,76 @@ def describe_architecture(model, model_id: str | None = None) -> dict[str, Any]:
     }
 
 
+class CPUOffloadedEmbedding(nn.Module):
+    """
+    Host-RAM offloaded wrapper for Gemma 4's Per-Layer Embedding (PLE) table
+    (`embed_tokens_per_layer`, e.g. 4.7 GB on google/gemma-4-E2B).
+
+    Because PLE is a pure token-ID row lookup with zero matrix multiplication, keeping
+    the table on CPU and moving only the tiny `[B, T, L * d_ple]` output slice to MPS/CUDA
+    preserves bit-for-bit identical outputs while cutting active GPU memory in half.
+    """
+
+    def __init__(self, embedding_module: nn.Module):
+        super().__init__()
+        self.weight = nn.Parameter(embedding_module.weight.detach().to("cpu"), requires_grad=False)
+        self.padding_idx = getattr(embedding_module, "padding_idx", None)
+        scale = getattr(embedding_module, "scalar_embed_scale", None)
+        if scale is None:
+            buf = getattr(embedding_module, "embed_scale", None)
+            scale = float(buf.item()) if buf is not None else 1.0
+        self.scalar_embed_scale = float(scale)
+        self.embed_scale_cpu = torch.tensor(scale, dtype=self.weight.dtype)
+
+    def _apply(self, fn, recurse=True):
+        # Keep the large PLE table pinned in host CPU memory when `.to(device)` is called on the parent model.
+        return self
+
+    def forward(self, input_ids: torch.Tensor) -> torch.Tensor:
+        target_device = input_ids.device
+        out = F.embedding(input_ids.to("cpu"), self.weight, padding_idx=self.padding_idx)
+        if self.scalar_embed_scale != 1.0:
+            out = out * self.embed_scale_cpu
+        return out.to(device=target_device)
+
+
+def optimize_gemma4_for_text_mps(model, offload_ple: bool = True, prune_multimodal: bool = True):
+    """
+    Frees unused vision/audio towers (~1.0 GB on E2B) for text-only experiments and offloads
+    Gemma 4's Per-Layer Embedding table (~4.7 GB on E2B) to CPU RAM so the remaining ~4.6 GB
+    decoder runs comfortably inside 16 GB Apple Silicon unified memory without Metal swap thrash.
+    """
+    if prune_multimodal and hasattr(model, "model"):
+        wrapper = model.model
+        for attr in ("vision_tower", "audio_tower", "embed_vision", "embed_audio"):
+            if getattr(wrapper, attr, None) is not None:
+                setattr(wrapper, attr, None)
+    if offload_ple:
+        text_model = get_text_model(model)
+        ple = getattr(text_model, "embed_tokens_per_layer", None)
+        if ple is not None and not isinstance(ple, CPUOffloadedEmbedding):
+            text_model.embed_tokens_per_layer = CPUOffloadedEmbedding(ple)
+    gc.collect()
+    return model
+
+
 def load_model_and_tokenizer(
     model_id: str = DEFAULT_MODEL_ID,
     device: str | None = None,
     dtype: torch.dtype = torch.bfloat16,
+    offload_ple_on_mps: bool = True,
 ):
     """Loads any Gemma 4 / Gemma 2 checkpoint in eager attention mode with architecture summary."""
     dev = select_device(device)
     tokenizer = AutoTokenizer.from_pretrained(model_id)
-    model = (
-        AutoModelForCausalLM.from_pretrained(
-            model_id,
-            dtype=dtype,
-            attn_implementation="eager",
-        )
-        .to(dev)
-        .eval()
+    model = AutoModelForCausalLM.from_pretrained(
+        model_id,
+        dtype=dtype,
+        attn_implementation="eager",
     )
+    if dev == "mps" and offload_ple_on_mps:
+        optimize_gemma4_for_text_mps(model, offload_ple=True, prune_multimodal=True)
+    model = model.to(dev).eval()
     return model, tokenizer, dev
 
 

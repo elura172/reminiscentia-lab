@@ -1,0 +1,461 @@
+{
+  "model": "google/gemma-4-E2B",
+  "architecture": {
+    "model_id": "google/gemma-4-E2B",
+    "model_class": "Gemma4ForConditionalGeneration",
+    "model_type": "gemma4",
+    "text_model_type": "gemma4_text",
+    "num_layers": 35,
+    "num_attention_heads": 8,
+    "total_heads": 280,
+    "hidden_size": 1536,
+    "unique_head_dims": [
+      256,
+      512
+    ],
+    "sliding_layers": 28,
+    "full_layers": 7,
+    "num_kv_shared_layers": 20,
+    "first_kv_shared_layer_idx": 15,
+    "kv_producer_by_type": {
+      "sliding_attention": 13,
+      "full_attention": 14
+    },
+    "attention_k_eq_v": false,
+    "hidden_size_per_layer_input": 256,
+    "enable_moe_block": false,
+    "final_logit_softcapping": 30.0
+  },
+  "top_k": 8,
+  "pristine (0 heads)": {
+    "ablated_heads": [],
+    "probe_a_discursive_generation": {
+      "unique_3gram_ratio": 1.0,
+      "generated_text": "way of a process of recollection, which is a form of memory that is not merely a passive storage of information but an active process of bringing the past into the present. This process"
+    },
+    "probe_b_associative_reminiscentia": {
+      "mean_target_prob_mass": 0.4049,
+      "items": [
+        {
+          "name": "virtual_causal_analogy",
+          "target_prob_mass": 0.2628,
+          "top1_token": " premise",
+          "completion": "premise.  The logical conclusion is contained"
+        },
+        {
+          "name": "thomistic_reditio_interiority",
+          "target_prob_mass": 0.5774,
+          "top1_token": " mind",
+          "completion": "mind.  When the eye perceives a"
+        },
+        {
+          "name": "aristotelian_recollection_chain",
+          "target_prob_mass": 0.5836,
+          "top1_token": " past",
+          "completion": "past.  The first is a static"
+        },
+        {
+          "name": "augustinian_trinity_loop",
+          "target_prob_mass": 0.1957,
+          "top1_token": " the",
+          "completion": "the act of love. This is the"
+        }
+      ]
+    },
+    "probe_c_positional_memoria_copy": {
+      "mean_first_token_prob": 0.9279,
+      "mean_copy_accuracy": 0.8958,
+      "items": [
+        {
+          "name": "alphanumeric_registry",
+          "first_token_prob": 0.9712,
+          "copy_token_accuracy": 0.8333,
+          "generated": " Q4 - X8].",
+          "expected": " Q4 - X8]"
+        },
+        {
+          "name": "numeric_cipher",
+          "first_token_prob": 0.9846,
+          "copy_token_accuracy": 1.0,
+          "generated": " 63 27 95",
+          "expected": " 63 27 95"
+        },
+        {
+          "name": "symbolic_ring",
+          "first_token_prob": 0.7875,
+          "copy_token_accuracy": 0.75,
+          "generated": " velvet / anvil }.",
+          "expected": " velvet / anvil }"
+        },
+        {
+          "name": "ledger_codes",
+          "first_token_prob": 0.9683,
+          "copy_token_accuracy": 1.0,
+          "generated": "812-KP",
+          "expected": "812-KP"
+        }
+      ]
+    },
+    "probe_d_busa_in_geometry": {
+      "target_layers": [
+        18,
+        21,
+        24,
+        28,
+        31
+      ],
+      "mean_grassmann_angle_locative_vs_reflexive_deg": 73.57,
+      "mean_grassmann_angle_intentional_vs_reflexive_deg": 78.56,
+      "mean_centroid_cosine_dist_locative_vs_reflexive": 1.4853,
+      "mean_reflexive_swap_cosine": -0.1835
+    }
+  },
+  "kill_memoria_top8": {
+    "ablated_heads": [
+      [
+        0,
+        1
+      ],
+      [
+        12,
+        3
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        6,
+        3
+      ]
+    ],
+    "probe_a_discursive_generation": {
+      "unique_3gram_ratio": 0.8529,
+      "generated_text": "way of the intellect, which is the faculty of the mind that is responsible for the formation of ideas, and their storage in memory. The intellect is the faculty of the mind that"
+    },
+    "probe_b_associative_reminiscentia": {
+      "mean_target_prob_mass": 0.3109,
+      "items": [
+        {
+          "name": "virtual_causal_analogy",
+          "target_prob_mass": 0.0661,
+          "top1_token": " logical",
+          "completion": "logical conclusion.  As the spark is"
+        },
+        {
+          "name": "thomistic_reditio_interiority",
+          "target_prob_mass": 0.5333,
+          "top1_token": " mind",
+          "completion": "mind.  When the eye perceives stone"
+        },
+        {
+          "name": "aristotelian_recollection_chain",
+          "target_prob_mass": 0.5339,
+          "top1_token": " past",
+          "completion": "past.  The memory is a process"
+        },
+        {
+          "name": "augustinian_trinity_loop",
+          "target_prob_mass": 0.1104,
+          "top1_token": " the",
+          "completion": "the power of love.  In Augustine"
+        }
+      ]
+    },
+    "probe_c_positional_memoria_copy": {
+      "mean_first_token_prob": 0.9184,
+      "mean_copy_accuracy": 0.8958,
+      "items": [
+        {
+          "name": "alphanumeric_registry",
+          "first_token_prob": 0.9298,
+          "copy_token_accuracy": 0.8333,
+          "generated": " Q4 - X8.",
+          "expected": " Q4 - X8]"
+        },
+        {
+          "name": "numeric_cipher",
+          "first_token_prob": 0.9795,
+          "copy_token_accuracy": 1.0,
+          "generated": " 63 27 95",
+          "expected": " 63 27 95"
+        },
+        {
+          "name": "symbolic_ring",
+          "first_token_prob": 0.8074,
+          "copy_token_accuracy": 0.75,
+          "generated": " velvet / anvil }.",
+          "expected": " velvet / anvil }"
+        },
+        {
+          "name": "ledger_codes",
+          "first_token_prob": 0.9568,
+          "copy_token_accuracy": 1.0,
+          "generated": "812-KP",
+          "expected": "812-KP"
+        }
+      ]
+    },
+    "probe_d_busa_in_geometry": {
+      "target_layers": [
+        18,
+        21,
+        24,
+        28,
+        31
+      ],
+      "mean_grassmann_angle_locative_vs_reflexive_deg": 76.06,
+      "mean_grassmann_angle_intentional_vs_reflexive_deg": 78.61,
+      "mean_centroid_cosine_dist_locative_vs_reflexive": 1.4734,
+      "mean_reflexive_swap_cosine": -0.1461
+    }
+  },
+  "kill_reminiscentia_top8": {
+    "ablated_heads": [
+      [
+        29,
+        5
+      ],
+      [
+        29,
+        4
+      ],
+      [
+        29,
+        6
+      ],
+      [
+        24,
+        2
+      ],
+      [
+        24,
+        1
+      ],
+      [
+        19,
+        3
+      ],
+      [
+        14,
+        5
+      ],
+      [
+        29,
+        1
+      ]
+    ],
+    "probe_a_discursive_generation": {
+      "unique_3gram_ratio": 1.0,
+      "generated_text": "way of a process of recollection, which is a form of memory that is not merely a passive storage of information but an active process of bringing the past into the present. This process"
+    },
+    "probe_b_associative_reminiscentia": {
+      "mean_target_prob_mass": 0.396,
+      "items": [
+        {
+          "name": "virtual_causal_analogy",
+          "target_prob_mass": 0.2428,
+          "top1_token": " premise",
+          "completion": "premise.  The logical conclusion is the"
+        },
+        {
+          "name": "thomistic_reditio_interiority",
+          "target_prob_mass": 0.5337,
+          "top1_token": " mind",
+          "completion": "mind. The mind is the organ of"
+        },
+        {
+          "name": "aristotelian_recollection_chain",
+          "target_prob_mass": 0.6025,
+          "top1_token": " past",
+          "completion": "past.  The first is a static"
+        },
+        {
+          "name": "augustinian_trinity_loop",
+          "target_prob_mass": 0.205,
+          "top1_token": " the",
+          "completion": "the act of willing. This is a"
+        }
+      ]
+    },
+    "probe_c_positional_memoria_copy": {
+      "mean_first_token_prob": 0.7378,
+      "mean_copy_accuracy": 1.0,
+      "items": [
+        {
+          "name": "alphanumeric_registry",
+          "first_token_prob": 0.8044,
+          "copy_token_accuracy": 1.0,
+          "generated": " Q4 - X8]",
+          "expected": " Q4 - X8]"
+        },
+        {
+          "name": "numeric_cipher",
+          "first_token_prob": 0.9632,
+          "copy_token_accuracy": 1.0,
+          "generated": " 63 27 95",
+          "expected": " 63 27 95"
+        },
+        {
+          "name": "symbolic_ring",
+          "first_token_prob": 0.3139,
+          "copy_token_accuracy": 1.0,
+          "generated": " velvet / anvil }",
+          "expected": " velvet / anvil }"
+        },
+        {
+          "name": "ledger_codes",
+          "first_token_prob": 0.8697,
+          "copy_token_accuracy": 1.0,
+          "generated": "812-KP",
+          "expected": "812-KP"
+        }
+      ]
+    },
+    "probe_d_busa_in_geometry": {
+      "target_layers": [
+        18,
+        21,
+        24,
+        28,
+        31
+      ],
+      "mean_grassmann_angle_locative_vs_reflexive_deg": 73.77,
+      "mean_grassmann_angle_intentional_vs_reflexive_deg": 77.95,
+      "mean_centroid_cosine_dist_locative_vs_reflexive": 1.4887,
+      "mean_reflexive_swap_cosine": -0.1863
+    }
+  },
+  "kill_neutral_ctrl8": {
+    "ablated_heads": [
+      [
+        21,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        23,
+        0
+      ],
+      [
+        21,
+        0
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        20,
+        6
+      ]
+    ],
+    "probe_a_discursive_generation": {
+      "unique_3gram_ratio": 0.8529,
+      "generated_text": "means of the imagination, which is the faculty of the mind that is responsible for the formation of images. The mind is the organ of the soul that is responsible for the formation of"
+    },
+    "probe_b_associative_reminiscentia": {
+      "mean_target_prob_mass": 0.4105,
+      "items": [
+        {
+          "name": "virtual_causal_analogy",
+          "target_prob_mass": 0.4128,
+          "top1_token": " premise",
+          "completion": "premise.  The logical conclusion is contained"
+        },
+        {
+          "name": "thomistic_reditio_interiority",
+          "target_prob_mass": 0.5344,
+          "top1_token": " mind",
+          "completion": "mind.  When the eye perceives a"
+        },
+        {
+          "name": "aristotelian_recollection_chain",
+          "target_prob_mass": 0.5993,
+          "top1_token": " past",
+          "completion": "past.  The study of memory is"
+        },
+        {
+          "name": "augustinian_trinity_loop",
+          "target_prob_mass": 0.0955,
+          "top1_token": " the",
+          "completion": "the power of love. The mind"
+        }
+      ]
+    },
+    "probe_c_positional_memoria_copy": {
+      "mean_first_token_prob": 0.9044,
+      "mean_copy_accuracy": 0.7291,
+      "items": [
+        {
+          "name": "alphanumeric_registry",
+          "first_token_prob": 0.9322,
+          "copy_token_accuracy": 0.8333,
+          "generated": " Q4 - X8].",
+          "expected": " Q4 - X8]"
+        },
+        {
+          "name": "numeric_cipher",
+          "first_token_prob": 0.8666,
+          "copy_token_accuracy": 0.3333,
+          "generated": " 6 3 2 7 ",
+          "expected": " 63 27 95"
+        },
+        {
+          "name": "symbolic_ring",
+          "first_token_prob": 0.8418,
+          "copy_token_accuracy": 0.75,
+          "generated": " velvet / anvil }.",
+          "expected": " velvet / anvil }"
+        },
+        {
+          "name": "ledger_codes",
+          "first_token_prob": 0.9771,
+          "copy_token_accuracy": 1.0,
+          "generated": "812-KP",
+          "expected": "812-KP"
+        }
+      ]
+    },
+    "probe_d_busa_in_geometry": {
+      "target_layers": [
+        18,
+        21,
+        24,
+        28,
+        31
+      ],
+      "mean_grassmann_angle_locative_vs_reflexive_deg": 73.97,
+      "mean_grassmann_angle_intentional_vs_reflexive_deg": 79.23,
+      "mean_centroid_cosine_dist_locative_vs_reflexive": 1.4703,
+      "mean_reflexive_swap_cosine": -0.1877
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "model": "google/gemma-4-E2B",
+  "architecture": {
+    "model_id": "google/gemma-4-E2B",
+    "model_class": "Gemma4ForConditionalGeneration",
+    "model_type": "gemma4",
+    "text_model_type": "gemma4_text",
+    "num_layers": 35,
+    "num_attention_heads": 8,
+    "total_heads": 280,
+    "hidden_size": 1536,
+    "unique_head_dims": [
+      256,
+      512
+    ],
+    "sliding_layers": 28,
+    "full_layers": 7,
+    "num_kv_shared_layers": 20,
+    "first_kv_shared_layer_idx": 15,
+    "kv_producer_by_type": {
+      "sliding_attention": 13,
+      "full_attention": 14
+    },
+    "attention_k_eq_v": false,
+    "hidden_size_per_layer_input": 256,
+    "enable_moe_block": false,
+    "final_logit_softcapping": 30.0
+  },
+  "axis1_augustinian_memoria_sui": {
+    "unique_4gram_diversity": 1.0,
+    "unique_3gram_diversity": 1.0,
+    "stage1_reditio_triggers": 4,
+    "stage2_ab_imo_triggers": 3,
+    "continuous_skim_steps": 5,
+    "mean_imo_energy_share": 0.4748,
+    "mean_gamma_mem": 0.837,
+    "mean_gamma_rem": 0.835,
+    "cycle_utterances": [
+      "the past is constantly being reflected. The mind is not a passive recipient of information",
+      ", but an active participant in the process of memory. It is the mind that",
+      "selects, organizes, and interprets the information it receives, and it is the same",
+      "mind that is responsible for the creation of new memories.  The mind is a",
+      "complex and dynamic entity, and its ability to reflect upon its own actions is a"
+    ],
+    "full_reflection": "the past is constantly being reflected. The mind is not a passive recipient of information, but an active participant in the process of memory. It is the mind that selects, organizes, and interprets the information it receives, and it is the same mind that is responsible for the creation of new memories.  The mind is a complex and dynamic entity, and its ability to reflect upon its own actions is a"
+  },
+  "axis2_thomistic_discursive": {
+    "unique_3gram_diversity": 1.0,
+    "unique_4gram_diversity": 1.0,
+    "stage1_reditio_triggers": 1,
+    "stage2_ab_imo_triggers": 1,
+    "continuous_skim_steps": 2,
+    "mean_imo_energy_share": 0.4153,
+    "mean_gamma_mem": 0.581,
+    "mean_gamma_rem": 1.024,
+    "generated_text": "way of the imagination, which is a faculty of the mind that is capable of creating images of past events. The imagination is a tool for the mind to construct the past, and"
+  },
+  "axis3_associative_reminiscentia": {
+    "mean_target_prob_mass": 0.4155,
+    "reditio_mind_prob": 0.4934,
+    "items": [
+      {
+        "name": "virtual_causal_analogy",
+        "target_prob_mass": 0.3444,
+        "completion": "syllogism.  The logical conclusion is the syllog"
+      },
+      {
+        "name": "thomistic_reditio_interiority",
+        "target_prob_mass": 0.4934,
+        "completion": "mind.  When the eye perceives an object, the sensation"
+      },
+      {
+        "name": "aristotelian_recollection_chain",
+        "target_prob_mass": 0.5927,
+        "completion": "past.  The first is a static memory, which is"
+      },
+      {
+        "name": "augustinian_trinity_loop",
+        "target_prob_mass": 0.2316,
+        "completion": "the act of love.  The mind's ability to"
+      }
+    ]
+  },
+  "axis4_verbatim_memoria_copy": {
+    "mean_first_token_prob": 0.8887,
+    "mean_copy_accuracy": 0.8958,
+    "symbolic_ring_prob": 0.6627,
+    "items": [
+      {
+        "name": "alphanumeric_registry",
+        "first_token_prob": 0.9544,
+        "copy_token_accuracy": 0.8333,
+        "generated": " Q4 - X8].",
+        "expected": " Q4 - X8]",
+        "mean_gamma_mem": 0.381,
+        "mean_gamma_rem": 1.317
+      },
+      {
+        "name": "numeric_cipher",
+        "first_token_prob": 0.9863,
+        "copy_token_accuracy": 1.0,
+        "generated": " 63 27 95",
+        "expected": " 63 27 95",
+        "mean_gamma_mem": 0.421,
+        "mean_gamma_rem": 1.333
+      },
+      {
+        "name": "symbolic_ring",
+        "first_token_prob": 0.6627,
+        "copy_token_accuracy": 0.75,
+        "generated": " velvet / anvil }.",
+        "expected": " velvet / anvil }",
+        "mean_gamma_mem": 0.35,
+        "mean_gamma_rem": 1.4
+      },
+      {
+        "name": "ledger_codes",
+        "first_token_prob": 0.9516,
+        "copy_token_accuracy": 1.0,
+        "generated": "812-KP",
+        "expected": "812-KP",
+        "mean_gamma_mem": 0.35,
+        "mean_gamma_rem": 1.4
+      }
+    ]
+  },
+  "axis5_imum_coeli_nadir": {
+    "unique_3gram_diversity": 1.0,
+    "unique_4gram_diversity": 1.0,
+    "stage1_reditio_triggers": 3,
+    "stage2_ab_imo_triggers": 2,
+    "continuous_skim_steps": 12,
+    "mean_imo_energy_share": 0.3693,
+    "mean_gamma_mem": 0.694,
+    "mean_gamma_rem": 0.942,
+    "generated_text": "the same as what rises in the morning. The same thing that is born in the west is born again in the east. The cycle of life is eternal.  The earth is a living being. It is alive. It breathes. It"
+  }
+}

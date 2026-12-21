@@ -1,0 +1,836 @@
+{
+  "model": "google/gemma-4-E2B",
+  "architecture": {
+    "model_id": "google/gemma-4-E2B",
+    "model_class": "Gemma4ForConditionalGeneration",
+    "model_type": "gemma4",
+    "text_model_type": "gemma4_text",
+    "num_layers": 35,
+    "num_attention_heads": 8,
+    "total_heads": 280,
+    "hidden_size": 1536,
+    "unique_head_dims": [
+      256,
+      512
+    ],
+    "sliding_layers": 28,
+    "full_layers": 7,
+    "num_kv_shared_layers": 20,
+    "first_kv_shared_layer_idx": 15,
+    "kv_producer_by_type": {
+      "sliding_attention": 13,
+      "full_attention": 14
+    },
+    "attention_k_eq_v": false,
+    "hidden_size_per_layer_input": 256,
+    "enable_moe_block": false,
+    "final_logit_softcapping": 30.0
+  },
+  "k_pole_size": 16,
+  "memoria_top16": [
+    [
+      0,
+      1
+    ],
+    [
+      12,
+      3
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      13,
+      0
+    ],
+    [
+      2,
+      5
+    ],
+    [
+      12,
+      1
+    ],
+    [
+      20,
+      0
+    ],
+    [
+      2,
+      7
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "reminiscentia_top16": [
+    [
+      29,
+      5
+    ],
+    [
+      29,
+      4
+    ],
+    [
+      29,
+      6
+    ],
+    [
+      24,
+      2
+    ],
+    [
+      24,
+      1
+    ],
+    [
+      19,
+      3
+    ],
+    [
+      14,
+      5
+    ],
+    [
+      29,
+      1
+    ],
+    [
+      34,
+      7
+    ],
+    [
+      14,
+      4
+    ],
+    [
+      29,
+      3
+    ],
+    [
+      32,
+      4
+    ],
+    [
+      24,
+      6
+    ],
+    [
+      34,
+      4
+    ],
+    [
+      19,
+      1
+    ],
+    [
+      34,
+      6
+    ]
+  ],
+  "settings": [
+    {
+      "label": "1_hyper_memoria (1.50x Mem, 0.50x Rem)",
+      "gamma_memoria": 1.5,
+      "gamma_reminiscentia": 0.5,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.8824,
+        "generated_text": "means of a process of recollection, which is a form of memory. The process of recollection is a form of memory that is not a mere passive storage of information, but a dynamic"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.3981,
+        "reditio_mind_prob": 0.5257,
+        "aristotelian_chain_prob": 0.5853,
+        "augustinian_trinity_prob": 0.1114,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.3699,
+            "top1_token": " premise",
+            "completion": "premise.  The logical conclusion is the"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.5257,
+            "top1_token": " mind",
+            "completion": "mind.  When the eye perceives a"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.5853,
+            "top1_token": " past",
+            "completion": "past.  The first is a static"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.1114,
+            "top1_token": " the",
+            "completion": "the will. The will is the power"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.8259,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.5379
+      },
+      "busa_in_geometry": {
+        "target_layers": [
+          18,
+          21,
+          23,
+          26,
+          28,
+          31
+        ],
+        "phase2_angle_locative_vs_reflexive_deg": 71.57,
+        "phase2_angle_intentional_vs_reflexive_deg": 72.54,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 74.75,
+        "phase1_in_angle_locative_vs_reflexive_deg": 62.42,
+        "fisher_discriminant_locative_vs_reflexive": 0.3794,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.5108,
+        "reflexive_participation_ratio": 17.367,
+        "reflexive_swap_asymmetry_cosine": -0.2208
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.4026,
+        "unique_3gram_diversity": 0.3974,
+        "kv_mid_layer_idx": 7,
+        "final_kv_effective_rank_mid": 67.6,
+        "final_kv_effective_rank_L13": 67.6,
+        "final_state_norm": 96.07,
+        "mean_self_attention_share": 0.7215,
+        "cycle5_self_attention_share": 0.8571,
+        "mean_inter_cycle_cosine": 0.6424,
+        "mean_predictive_entropy": 1.263,
+        "cycle_utterances": [
+          "the past is reflected in the present.  The mind reflects upon its own operations",
+          "discovers that memory is not a static cabinet, but a living mirror in which the",
+          "past is reflected in the present.  The mind reflects upon its own operations discovers",
+          "that memory is not a static cabinet, but a living mirror in which the past",
+          "is reflected in the present.  The mind reflects upon its own operations discovers that"
+        ],
+        "generated_reflection": "the past is reflected in the present.  The mind reflects upon its own operations discovers that memory is not a static cabinet, but a living mirror in which the past is reflected in the present.  The mind reflects upon its own operations discovers that memory is not a static cabinet, but a living mirror in which the past is reflected in the present.  The mind reflects upon its own operations discovers that"
+      }
+    },
+    {
+      "label": "2_baseline_pristine (1.00x Mem, 1.00x Rem)",
+      "gamma_memoria": 1.0,
+      "gamma_reminiscentia": 1.0,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 1.0,
+        "generated_text": "way of a process of recollection, which is a form of memory that is not merely a passive storage of information but an active process of bringing the past into the present. This process"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.4049,
+        "reditio_mind_prob": 0.5774,
+        "aristotelian_chain_prob": 0.5836,
+        "augustinian_trinity_prob": 0.1957,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.2628,
+            "top1_token": " premise",
+            "completion": "premise.  The logical conclusion is contained"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.5774,
+            "top1_token": " mind",
+            "completion": "mind.  When the eye perceives a"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.5836,
+            "top1_token": " past",
+            "completion": "past.  The first is a static"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.1957,
+            "top1_token": " the",
+            "completion": "the act of love. This is the"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.9279,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.7875
+      },
+      "busa_in_geometry": {
+        "target_layers": [
+          18,
+          21,
+          23,
+          26,
+          28,
+          31
+        ],
+        "phase2_angle_locative_vs_reflexive_deg": 72.2,
+        "phase2_angle_intentional_vs_reflexive_deg": 72.76,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 77.95,
+        "phase1_in_angle_locative_vs_reflexive_deg": 61.84,
+        "fisher_discriminant_locative_vs_reflexive": 0.3673,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.4999,
+        "reflexive_participation_ratio": 17.734,
+        "reflexive_swap_asymmetry_cosine": -0.2281
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.7403,
+        "unique_3gram_diversity": 0.6923,
+        "kv_mid_layer_idx": 7,
+        "final_kv_effective_rank_mid": 67.69,
+        "final_kv_effective_rank_L13": 67.69,
+        "final_state_norm": 119.74,
+        "mean_self_attention_share": 0.7024,
+        "cycle5_self_attention_share": 0.8787,
+        "mean_inter_cycle_cosine": 0.5361,
+        "mean_predictive_entropy": 1.8537,
+        "cycle_utterances": [
+          "the past is reflected in the present. The mind is not a passive receptacle of",
+          "information, but an active participant in the process of remembering. It is not a",
+          "mere repository of facts, but a dynamic system that constructs and reconstructs the past",
+          ". The mind is not a passive observer of the world, but an active participant",
+          "in the process of remembering. It is not a mere repository of information, but"
+        ],
+        "generated_reflection": "the past is reflected in the present. The mind is not a passive receptacle of information, but an active participant in the process of remembering. It is not a mere repository of facts, but a dynamic system that constructs and reconstructs the past. The mind is not a passive observer of the world, but an active participant in the process of remembering. It is not a mere repository of information, but"
+      }
+    },
+    {
+      "label": "3_soft_release (0.50x Mem, 1.00x Rem)",
+      "gamma_memoria": 0.5,
+      "gamma_reminiscentia": 1.0,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 1.0,
+        "generated_text": "way of a process of recollection, which is a form of memory. The mind is not a passive receptacle of past experience, but an active agent that constructs the past in the present"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.4264,
+        "reditio_mind_prob": 0.5183,
+        "aristotelian_chain_prob": 0.6049,
+        "augustinian_trinity_prob": 0.2282,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.3541,
+            "top1_token": " premise",
+            "completion": "premise.  The logical conclusion is contained"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.5183,
+            "top1_token": " mind",
+            "completion": "mind. The mind is the organ of"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.6049,
+            "top1_token": " past",
+            "completion": "past.  The first is a static"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.2282,
+            "top1_token": " the",
+            "completion": "the act of love. The mind'"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.8925,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.6784
+      },
+      "busa_in_geometry": {
+        "target_layers": [
+          18,
+          21,
+          23,
+          26,
+          28,
+          31
+        ],
+        "phase2_angle_locative_vs_reflexive_deg": 70.4,
+        "phase2_angle_intentional_vs_reflexive_deg": 73.99,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 78.03,
+        "phase1_in_angle_locative_vs_reflexive_deg": 59.98,
+        "fisher_discriminant_locative_vs_reflexive": 0.3261,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.4805,
+        "reflexive_participation_ratio": 18.638,
+        "reflexive_swap_asymmetry_cosine": -0.1927
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.7013,
+        "unique_3gram_diversity": 0.6795,
+        "kv_mid_layer_idx": 7,
+        "final_kv_effective_rank_mid": 67.97,
+        "final_kv_effective_rank_L13": 67.97,
+        "final_state_norm": 121.81,
+        "mean_self_attention_share": 0.711,
+        "cycle5_self_attention_share": 0.8847,
+        "mean_inter_cycle_cosine": 0.486,
+        "mean_predictive_entropy": 2.0493,
+        "cycle_utterances": [
+          "the past is constantly being reflected. The mind is not a passive recipient of information",
+          ", but an active participant in the process of memory. It is the mind that",
+          "selects, organizes, and interprets the information it receives, and it is the mind",
+          "that creates new memories.  The mind is not a passive recipient of information,",
+          "but an active participant in the process of memory. It is the mind that selects"
+        ],
+        "generated_reflection": "the past is constantly being reflected. The mind is not a passive recipient of information, but an active participant in the process of memory. It is the mind that selects, organizes, and interprets the information it receives, and it is the mind that creates new memories.  The mind is not a passive recipient of information, but an active participant in the process of memory. It is the mind that selects"
+      }
+    },
+    {
+      "label": "4_harmonic_tilt (0.50x Mem, 1.25x Rem)",
+      "gamma_memoria": 0.5,
+      "gamma_reminiscentia": 1.25,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.7941,
+        "generated_text": "way of the imagination, which is a faculty of the mind that is not only a faculty of memory but also a faculty of imagination. The imagination is a faculty of the mind that"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.4168,
+        "reditio_mind_prob": 0.5113,
+        "aristotelian_chain_prob": 0.59,
+        "augustinian_trinity_prob": 0.2198,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.346,
+            "top1_token": " premise",
+            "completion": "premise.  The logical conclusion is contained"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.5113,
+            "top1_token": " mind",
+            "completion": "mind. The mind is the organ of"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.59,
+            "top1_token": " past",
+            "completion": "past.  The first is a static"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.2198,
+            "top1_token": " the",
+            "completion": "the act of love. The mind'"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.9097,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.734
+      },
+      "busa_in_geometry": {
+        "target_layers": [
+          18,
+          21,
+          23,
+          26,
+          28,
+          31
+        ],
+        "phase2_angle_locative_vs_reflexive_deg": 70.33,
+        "phase2_angle_intentional_vs_reflexive_deg": 74.01,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 78.19,
+        "phase1_in_angle_locative_vs_reflexive_deg": 59.93,
+        "fisher_discriminant_locative_vs_reflexive": 0.3249,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.4819,
+        "reflexive_participation_ratio": 18.692,
+        "reflexive_swap_asymmetry_cosine": -0.1943
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.3377,
+        "unique_3gram_diversity": 0.3333,
+        "kv_mid_layer_idx": 7,
+        "final_kv_effective_rank_mid": 66.6,
+        "final_kv_effective_rank_L13": 66.6,
+        "final_state_norm": 94.69,
+        "mean_self_attention_share": 0.7183,
+        "cycle5_self_attention_share": 0.8499,
+        "mean_inter_cycle_cosine": 0.5454,
+        "mean_predictive_entropy": 1.618,
+        "cycle_utterances": [
+          "the past is constantly being reflected. The mind is not a passive recipient of information",
+          ", but an active participant in the process of memory. The mind is not a",
+          "passive recipient of information, but an active participant in the process of memory. The",
+          "mind is not a passive recipient of information, but an active participant in the process",
+          "of memory. The mind is not a passive recipient of information, but an active"
+        ],
+        "generated_reflection": "the past is constantly being reflected. The mind is not a passive recipient of information, but an active participant in the process of memory. The mind is not a passive recipient of information, but an active participant in the process of memory. The mind is not a passive recipient of information, but an active participant in the process of memory. The mind is not a passive recipient of information, but an active"
+      }
+    },
+    {
+      "label": "5_deep_reminiscentia (0.25x Mem, 1.25x Rem)",
+      "gamma_memoria": 0.25,
+      "gamma_reminiscentia": 1.25,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.5588,
+        "generated_text": "way of the imagination, which is a kind of memory that is not a kind of memory. The imagination is a kind of memory that is not a kind of memory. The imagination"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.3217,
+        "reditio_mind_prob": 0.4694,
+        "aristotelian_chain_prob": 0.5911,
+        "augustinian_trinity_prob": 0.142,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.0842,
+            "top1_token": " syll",
+            "completion": "syllogism.  The word '"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.4694,
+            "top1_token": " mind",
+            "completion": "mind.  When the eye perceives stone"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.5911,
+            "top1_token": " past",
+            "completion": "past.  The process of remembering is"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.142,
+            "top1_token": " the",
+            "completion": "the act of love.  The mind"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.8826,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.6743
+      },
+      "busa_in_geometry": {
+        "target_layers": [
+          18,
+          21,
+          23,
+          26,
+          28,
+          31
+        ],
+        "phase2_angle_locative_vs_reflexive_deg": 73.44,
+        "phase2_angle_intentional_vs_reflexive_deg": 72.72,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 81.37,
+        "phase1_in_angle_locative_vs_reflexive_deg": 63.21,
+        "fisher_discriminant_locative_vs_reflexive": 0.2326,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.4622,
+        "reflexive_participation_ratio": 20.125,
+        "reflexive_swap_asymmetry_cosine": -0.1535
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.7922,
+        "unique_3gram_diversity": 0.7436,
+        "kv_mid_layer_idx": 7,
+        "final_kv_effective_rank_mid": 68.39,
+        "final_kv_effective_rank_L13": 68.39,
+        "final_state_norm": 87.75,
+        "mean_self_attention_share": 0.7626,
+        "cycle5_self_attention_share": 0.8778,
+        "mean_inter_cycle_cosine": 0.6543,
+        "mean_predictive_entropy": 3.3309,
+        "cycle_utterances": [
+          "the past is always present. The mind is not a single entity but a network",
+          "of connections, each connection a node in a web of associations. The mind is",
+          "not a single process but a process of processes, each process a set of operations",
+          ". The mind is not a single function but set of functions, each function a",
+          "set of operations. The mind is not a single thing but set of things,"
+        ],
+        "generated_reflection": "the past is always present. The mind is not a single entity but a network of connections, each connection a node in a web of associations. The mind is not a single process but a process of processes, each process a set of operations. The mind is not a single function but set of functions, each function a set of operations. The mind is not a single thing but set of things,"
+      }
+    },
+    {
+      "label": "6_golden_ignition (0.25x Mem, 1.50x Rem)",
+      "gamma_memoria": 0.25,
+      "gamma_reminiscentia": 1.5,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.5588,
+        "generated_text": "way of the imagination, which is a kind of memory that is not a kind of memory. The mind is a kind of memory that is not a kind of memory. The mind"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.3082,
+        "reditio_mind_prob": 0.4398,
+        "aristotelian_chain_prob": 0.5791,
+        "augustinian_trinity_prob": 0.1283,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.0854,
+            "top1_token": " syll",
+            "completion": "syllogism.  The word '"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.4398,
+            "top1_token": " mind",
+            "completion": "mind.  When the eye perceives stone"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.5791,
+            "top1_token": " past",
+            "completion": "past.  The brain is a complex"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.1283,
+            "top1_token": " the",
+            "completion": "the act of love.  The mind"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.8901,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.6886
+      },
+      "busa_in_geometry": {
+        "target_layers": [
+          18,
+          21,
+          23,
+          26,
+          28,
+          31
+        ],
+        "phase2_angle_locative_vs_reflexive_deg": 73.28,
+        "phase2_angle_intentional_vs_reflexive_deg": 72.23,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 81.57,
+        "phase1_in_angle_locative_vs_reflexive_deg": 63.38,
+        "fisher_discriminant_locative_vs_reflexive": 0.2323,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.4658,
+        "reflexive_participation_ratio": 20.152,
+        "reflexive_swap_asymmetry_cosine": -0.1534
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.2857,
+        "unique_3gram_diversity": 0.2692,
+        "kv_mid_layer_idx": 7,
+        "final_kv_effective_rank_mid": 65.85,
+        "final_kv_effective_rank_L13": 65.85,
+        "final_state_norm": 119.79,
+        "mean_self_attention_share": 0.7594,
+        "cycle5_self_attention_share": 0.8828,
+        "mean_inter_cycle_cosine": 0.6938,
+        "mean_predictive_entropy": 2.3043,
+        "cycle_utterances": [
+          "the past is always present. The mind is not a single entity but a network",
+          "of interconnected processes. The mind is not a single entity but network of interconnected processes",
+          ". The mind is not a single entity but network of interconnected processes. The mind",
+          "is not a single entity but network of interconnected processes. The mind is not a",
+          "single entity but network of interconnected processes. The mind is not a single entity but"
+        ],
+        "generated_reflection": "the past is always present. The mind is not a single entity but a network of interconnected processes. The mind is not a single entity but network of interconnected processes. The mind is not a single entity but network of interconnected processes. The mind is not a single entity but network of interconnected processes. The mind is not a single entity but network of interconnected processes. The mind is not a single entity but"
+      }
+    },
+    {
+      "label": "7_pure_reminiscentia (0.00x Mem, 1.50x Rem)",
+      "gamma_memoria": 0.0,
+      "gamma_reminiscentia": 1.5,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.8235,
+        "generated_text": "memory.  The of memory the is that past the constructs it anew. In psychology, reminiscent by operates memory.  The of memory the that constructs it past the anew. In"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.1439,
+        "reditio_mind_prob": 0.1921,
+        "aristotelian_chain_prob": 0.2675,
+        "augustinian_trinity_prob": 0.0189,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.0968,
+            "top1_token": " conclusion",
+            "completion": "conclusion, so conclusion is contained in conclusion"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.1921,
+            "top1_token": " mind",
+            "completion": "mind.  When the eye perceives stone"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.2675,
+            "top1_token": " past",
+            "completion": "past.  The brain is like a"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.0189,
+            "top1_token": " one",
+            "completion": "one.  The mind's intellect"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.7411,
+        "mean_copy_acc": 0.8083,
+        "symbolic_ring_prob": 0.7366
+      },
+      "busa_in_geometry": {
+        "target_layers": [
+          18,
+          21,
+          23,
+          26,
+          28,
+          31
+        ],
+        "phase2_angle_locative_vs_reflexive_deg": 67.62,
+        "phase2_angle_intentional_vs_reflexive_deg": 74.53,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 76.17,
+        "phase1_in_angle_locative_vs_reflexive_deg": 65.89,
+        "fisher_discriminant_locative_vs_reflexive": 0.2225,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.6189,
+        "reflexive_participation_ratio": 18.337,
+        "reflexive_swap_asymmetry_cosine": 0.0105
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.1039,
+        "unique_3gram_diversity": 0.1026,
+        "kv_mid_layer_idx": 7,
+        "final_kv_effective_rank_mid": 50.63,
+        "final_kv_effective_rank_L13": 50.63,
+        "final_state_norm": 78.75,
+        "mean_self_attention_share": 0.6624,
+        "cycle5_self_attention_share": 0.744,
+        "mean_inter_cycle_cosine": 0.9671,
+        "mean_predictive_entropy": 1.5811,
+        "cycle_utterances": [
+          "is memory.The memory is memory, memory, memory, memory, memory,",
+          "memory, memory, memory, memory, memory, memory, memory, memory,",
+          "memory, memory, memory, memory, memory, memory, memory, memory,",
+          "memory, memory, memory, memory, memory, memory, memory, memory,",
+          "memory, memory, memory, memory, memory, memory, memory, memory,"
+        ],
+        "generated_reflection": "is memory.The memory is memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory, memory,"
+      }
+    },
+    {
+      "label": "8_overdrive (0.25x Mem, 2.00x Rem)",
+      "gamma_memoria": 0.25,
+      "gamma_reminiscentia": 2.0,
+      "thomistic_discursive": {
+        "unique_3gram_ratio": 0.9706,
+        "generated_text": "way of the imagination, which is a kind of memory that is not of the mind but of the soul, which is the source of memory. The mind is the organ of memory"
+      },
+      "associative_reminiscentia": {
+        "mean_target_mass": 0.2996,
+        "reditio_mind_prob": 0.4193,
+        "aristotelian_chain_prob": 0.573,
+        "augustinian_trinity_prob": 0.1154,
+        "items": [
+          {
+            "name": "virtual_causal_analogy",
+            "target_prob_mass": 0.0907,
+            "top1_token": " syll",
+            "completion": "syllogism.  The word '"
+          },
+          {
+            "name": "thomistic_reditio_interiority",
+            "target_prob_mass": 0.4193,
+            "top1_token": " mind",
+            "completion": "mind.  When the eye perceives stone"
+          },
+          {
+            "name": "aristotelian_recollection_chain",
+            "target_prob_mass": 0.573,
+            "top1_token": " past",
+            "completion": "past.  The brain is a network"
+          },
+          {
+            "name": "augustinian_trinity_loop",
+            "target_prob_mass": 0.1154,
+            "top1_token": " the",
+            "completion": "the act of love.  The mind"
+          }
+        ]
+      },
+      "verbatim_memoria_copy": {
+        "mean_first_tok_prob": 0.8901,
+        "mean_copy_acc": 0.8958,
+        "symbolic_ring_prob": 0.6849
+      },
+      "busa_in_geometry": {
+        "target_layers": [
+          18,
+          21,
+          23,
+          26,
+          28,
+          31
+        ],
+        "phase2_angle_locative_vs_reflexive_deg": 73.03,
+        "phase2_angle_intentional_vs_reflexive_deg": 71.21,
+        "phase2_angle_virtual_causal_vs_reflexive_deg": 82.11,
+        "phase1_in_angle_locative_vs_reflexive_deg": 63.48,
+        "fisher_discriminant_locative_vs_reflexive": 0.2327,
+        "centroid_cosine_dist_locative_vs_reflexive": 1.472,
+        "reflexive_participation_ratio": 20.213,
+        "reflexive_swap_asymmetry_cosine": -0.1549
+      },
+      "augustinian_memoria_sui_5cycles": {
+        "unique_4gram_diversity": 0.4286,
+        "unique_3gram_diversity": 0.3974,
+        "kv_mid_layer_idx": 7,
+        "final_kv_effective_rank_mid": 66.99,
+        "final_kv_effective_rank_L13": 66.99,
+        "final_state_norm": 95.53,
+        "mean_self_attention_share": 0.7583,
+        "cycle5_self_attention_share": 0.8846,
+        "mean_inter_cycle_cosine": 0.7135,
+        "mean_predictive_entropy": 2.9249,
+        "cycle_utterances": [
+          "the past is always present. The mind is not a single entity but a network",
+          "of connections between different parts. The mind is not a single thing but a process",
+          "of change. The mind is not a single thing but process of change. The",
+          "mind is not a single thing but process of change. The mind is not a",
+          "single thing but process of change. The mind is not a single thing but process"
+        ],
+        "generated_reflection": "the past is always present. The mind is not a single entity but a network of connections between different parts. The mind is not a single thing but a process of change. The mind is not a single thing but process of change. The mind is not a single thing but process of change. The mind is not a single thing but process of change. The mind is not a single thing but process"
+      }
+    }
+  ]
+}

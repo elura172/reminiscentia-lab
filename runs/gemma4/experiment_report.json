@@ -1,0 +1,1359 @@
+{
+  "model": "google/gemma-4-E2B",
+  "device": "mps",
+  "architecture": {
+    "model_id": "google/gemma-4-E2B",
+    "model_class": "Gemma4ForConditionalGeneration",
+    "model_type": "gemma4",
+    "text_model_type": "gemma4_text",
+    "num_layers": 35,
+    "num_attention_heads": 8,
+    "total_heads": 280,
+    "hidden_size": 1536,
+    "unique_head_dims": [
+      256,
+      512
+    ],
+    "sliding_layers": 28,
+    "full_layers": 7,
+    "num_kv_shared_layers": 20,
+    "first_kv_shared_layer_idx": 15,
+    "kv_producer_by_type": {
+      "sliding_attention": 13,
+      "full_attention": 14
+    },
+    "attention_k_eq_v": false,
+    "hidden_size_per_layer_input": 256,
+    "enable_moe_block": false,
+    "final_logit_softcapping": 30.0
+  },
+  "experiment_1_reminiscentia_ablation": {
+    "prompt": "The paradox of memory is that in seeking to retrieve the past, the mind constructs it anew. In Thomistic psychology, reminiscentia operates by",
+    "prefill_tokens": 28,
+    "architecture": {
+      "model_id": "google/gemma-4-E2B",
+      "model_class": "Gemma4ForConditionalGeneration",
+      "model_type": "gemma4",
+      "text_model_type": "gemma4_text",
+      "num_layers": 35,
+      "num_attention_heads": 8,
+      "total_heads": 280,
+      "hidden_size": 1536,
+      "unique_head_dims": [
+        256,
+        512
+      ],
+      "sliding_layers": 28,
+      "full_layers": 7,
+      "num_kv_shared_layers": 20,
+      "first_kv_shared_layer_idx": 15,
+      "kv_producer_by_type": {
+        "sliding_attention": 13,
+        "full_attention": 14
+      },
+      "attention_k_eq_v": false,
+      "hidden_size_per_layer_input": 256,
+      "enable_moe_block": false,
+      "final_logit_softcapping": 30.0
+    },
+    "results": [
+      {
+        "condition": "baseline",
+        "ablation_type": "none",
+        "num_ablated_layers": 0,
+        "kl_from_baseline": 0.0,
+        "hidden_cosine_sim": 1.0,
+        "generated_text": "way of a process of recollection, which is a form of memory that is not merely a passive storage of information but an active process of reconstruction and interpretation. This"
+      },
+      {
+        "condition": "permute_naive (All Layers)",
+        "ablation_type": "permute_naive",
+        "num_ablated_layers": 35,
+        "kl_from_baseline": 0.0,
+        "hidden_cosine_sim": 1.0,
+        "generated_text": "way of a process of recollection, which is a form of memory that is not merely a passive storage of information but an active process of reconstruction and interpretation. This"
+      },
+      {
+        "condition": "permute_rerotate (Early KV L0-L6)",
+        "ablation_type": "permute_rerotate",
+        "num_ablated_layers": 7,
+        "kl_from_baseline": 0.183843,
+        "hidden_cosine_sim": 0.968891,
+        "generated_text": "way of the faculty of imagination, which is the faculty of the mind to re-create the past. The mind is able to re-create the past by"
+      },
+      {
+        "condition": "permute_rerotate (Late KV L7-L14)",
+        "ablation_type": "permute_rerotate",
+        "num_ablated_layers": 8,
+        "kl_from_baseline": 0.192606,
+        "hidden_cosine_sim": 0.949415,
+        "generated_text": "a process of abstraction, which is to say, it is a process of abstraction from the past. The mind does not simply retrieve the past, but rather,"
+      },
+      {
+        "condition": "permute_rerotate (All KV-Owning L0-L14)",
+        "ablation_type": "permute_rerotate",
+        "num_ablated_layers": 15,
+        "kl_from_baseline": 0.952881,
+        "hidden_cosine_sim": 0.714143,
+        "generated_text": "means of the imagination, the mind constructs the past anew. The mind is not a passive receptacle of the past, but an active agent that constructs the past through"
+      },
+      {
+        "condition": "permute_rerotate (KV-Shared L15-L34)",
+        "ablation_type": "permute_rerotate",
+        "num_ablated_layers": 20,
+        "kl_from_baseline": 0.197784,
+        "hidden_cosine_sim": 0.96399,
+        "generated_text": "means of a process of recollection, which is not a process of memory, but a process of knowing. The mind does not simply recall the past, but rather"
+      },
+      {
+        "condition": "permute_rerotate (All Layers)",
+        "ablation_type": "permute_rerotate",
+        "num_ablated_layers": 35,
+        "kl_from_baseline": 4.923315,
+        "hidden_cosine_sim": 0.322113,
+        "generated_text": "-pass the past, it is the past that is remembered. The mind is a memory-machine, and the past is the memory-machine\u2019s product"
+      },
+      {
+        "condition": "permute_kv_decouple (All KV-Owning L0-L14)",
+        "ablation_type": "permute_kv_decouple",
+        "num_ablated_layers": 15,
+        "kl_from_baseline": 1.148445,
+        "hidden_cosine_sim": 0.680754,
+        "generated_text": "-passing the past, the mind is not only a repository of the past, but also of the future. The mind is a place where the past and the"
+      },
+      {
+        "condition": "zero_content (All KV-Owning L0-L14)",
+        "ablation_type": "zero_content",
+        "num_ablated_layers": 15,
+        "kl_from_baseline": 0.708761,
+        "hidden_cosine_sim": 0.772856,
+        "generated_text": "the mind.  The mind is the source of all knowledge.  The mind is the source of all knowledge.  The mind is the source of all knowledge"
+      },
+      {
+        "condition": "zero_content (KV-Shared L15-L34)",
+        "ablation_type": "zero_content",
+        "num_ablated_layers": 20,
+        "kl_from_baseline": 0.643563,
+        "hidden_cosine_sim": 0.825375,
+        "generated_text": "means of a process of association, which is a form of memory. The process of association is a form of memory, which is a form of association. The"
+      },
+      {
+        "condition": "zero_content (Single KV L7)",
+        "ablation_type": "zero_content",
+        "num_ablated_layers": 1,
+        "kl_from_baseline": 0.005456,
+        "hidden_cosine_sim": 0.999558,
+        "generated_text": "way of a process of recollection, which is a form of memory that is not merely a passive storage of information but an active process of bringing the past into the"
+      },
+      {
+        "condition": "zero_content (Single Shared L25)",
+        "ablation_type": "zero_content",
+        "num_ablated_layers": 1,
+        "kl_from_baseline": 0.08722,
+        "hidden_cosine_sim": 0.972439,
+        "generated_text": "means of a process of \u201cre-presentation\u201d that is not a mere repetition of the past, but a re-presentation of the past in the present."
+      }
+    ]
+  },
+  "experiment_2_attention_phenotypes": {
+    "prompt": "The paradox of memory is that in seeking to retrieve the past, the mind constructs it anew. In Thomistic psychology, reminiscentia operates by",
+    "architecture": {
+      "model_id": "google/gemma-4-E2B",
+      "model_class": "Gemma4ForConditionalGeneration",
+      "model_type": "gemma4",
+      "text_model_type": "gemma4_text",
+      "num_layers": 35,
+      "num_attention_heads": 8,
+      "total_heads": 280,
+      "hidden_size": 1536,
+      "unique_head_dims": [
+        256,
+        512
+      ],
+      "sliding_layers": 28,
+      "full_layers": 7,
+      "num_kv_shared_layers": 20,
+      "first_kv_shared_layer_idx": 15,
+      "kv_producer_by_type": {
+        "sliding_attention": 13,
+        "full_attention": 14
+      },
+      "attention_k_eq_v": false,
+      "hidden_size_per_layer_input": 256,
+      "enable_moe_block": false,
+      "final_logit_softcapping": 30.0
+    },
+    "num_layers": 35,
+    "num_heads_per_layer": 8,
+    "group_means": {
+      "sliding_attention_mean_R": 0.1416,
+      "full_attention_mean_R": 0.7711,
+      "kv_owning_mean_R": 0.0049,
+      "kv_shared_mean_R": 0.4645
+    },
+    "top_reminiscentia_heads": [
+      {
+        "layer": 29,
+        "head": 5,
+        "layer_type": "full_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 512,
+        "entropy": 1.1233,
+        "bos_sink_mass": 0.582,
+        "jsd_positional": 0.5402,
+        "jsd_semantic": 0.0001,
+        "reminiscentia_index": 0.9997
+      },
+      {
+        "layer": 29,
+        "head": 4,
+        "layer_type": "full_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 512,
+        "entropy": 0.8605,
+        "bos_sink_mass": 0.5486,
+        "jsd_positional": 0.6132,
+        "jsd_semantic": 0.0001,
+        "reminiscentia_index": 0.9995
+      },
+      {
+        "layer": 29,
+        "head": 6,
+        "layer_type": "full_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 512,
+        "entropy": 1.0446,
+        "bos_sink_mass": 0.3248,
+        "jsd_positional": 0.5587,
+        "jsd_semantic": 0.0003,
+        "reminiscentia_index": 0.9989
+      },
+      {
+        "layer": 24,
+        "head": 2,
+        "layer_type": "full_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 512,
+        "entropy": 1.6287,
+        "bos_sink_mass": 0.4241,
+        "jsd_positional": 0.373,
+        "jsd_semantic": 0.0005,
+        "reminiscentia_index": 0.9974
+      },
+      {
+        "layer": 24,
+        "head": 1,
+        "layer_type": "full_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 512,
+        "entropy": 1.0898,
+        "bos_sink_mass": 0.4905,
+        "jsd_positional": 0.6217,
+        "jsd_semantic": 0.0013,
+        "reminiscentia_index": 0.9958
+      },
+      {
+        "layer": 19,
+        "head": 3,
+        "layer_type": "full_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 512,
+        "entropy": 1.2508,
+        "bos_sink_mass": 0.6277,
+        "jsd_positional": 0.3567,
+        "jsd_semantic": 0.0012,
+        "reminiscentia_index": 0.9933
+      }
+    ],
+    "top_memoria_heads": [
+      {
+        "layer": 0,
+        "head": 1,
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "entropy": 0.5348,
+        "bos_sink_mass": 0.0202,
+        "jsd_positional": 0.0005,
+        "jsd_semantic": 0.6899,
+        "reminiscentia_index": -0.9987
+      },
+      {
+        "layer": 12,
+        "head": 3,
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "entropy": 1.1321,
+        "bos_sink_mass": 0.3287,
+        "jsd_positional": 0.0047,
+        "jsd_semantic": 0.6815,
+        "reminiscentia_index": -0.9864
+      },
+      {
+        "layer": 3,
+        "head": 6,
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "entropy": 1.0814,
+        "bos_sink_mass": 0.1018,
+        "jsd_positional": 0.0152,
+        "jsd_semantic": 0.6665,
+        "reminiscentia_index": -0.9555
+      },
+      {
+        "layer": 1,
+        "head": 2,
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "entropy": 2.0518,
+        "bos_sink_mass": 0.1359,
+        "jsd_positional": 0.0182,
+        "jsd_semantic": 0.5339,
+        "reminiscentia_index": -0.9339
+      },
+      {
+        "layer": 1,
+        "head": 3,
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "entropy": 1.2596,
+        "bos_sink_mass": 0.2265,
+        "jsd_positional": 0.0253,
+        "jsd_semantic": 0.6171,
+        "reminiscentia_index": -0.9211
+      },
+      {
+        "layer": 0,
+        "head": 2,
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "entropy": 2.0215,
+        "bos_sink_mass": 0.063,
+        "jsd_positional": 0.0271,
+        "jsd_semantic": 0.5761,
+        "reminiscentia_index": -0.9102
+      }
+    ],
+    "layer_summaries": [
+      {
+        "layer": 0,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "mean_entropy": 1.5047,
+        "mean_reminiscentia_index": -0.0103,
+        "min_entropy_head": {
+          "head": 1,
+          "entropy": 0.535
+        },
+        "max_entropy_head": {
+          "head": 7,
+          "entropy": 2.445
+        },
+        "strongest_reminiscentia_head": {
+          "head": 7,
+          "R_index": 0.746
+        },
+        "strongest_memoria_head": {
+          "head": 1,
+          "R_index": -0.999
+        }
+      },
+      {
+        "layer": 1,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "mean_entropy": 1.5947,
+        "mean_reminiscentia_index": -0.1112,
+        "min_entropy_head": {
+          "head": 4,
+          "entropy": 0.767
+        },
+        "max_entropy_head": {
+          "head": 1,
+          "entropy": 2.288
+        },
+        "strongest_reminiscentia_head": {
+          "head": 0,
+          "R_index": 0.911
+        },
+        "strongest_memoria_head": {
+          "head": 2,
+          "R_index": -0.934
+        }
+      },
+      {
+        "layer": 2,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "mean_entropy": 1.3992,
+        "mean_reminiscentia_index": -0.4871,
+        "min_entropy_head": {
+          "head": 3,
+          "entropy": 0.997
+        },
+        "max_entropy_head": {
+          "head": 4,
+          "entropy": 1.735
+        },
+        "strongest_reminiscentia_head": {
+          "head": 4,
+          "R_index": -0.075
+        },
+        "strongest_memoria_head": {
+          "head": 5,
+          "R_index": -0.818
+        }
+      },
+      {
+        "layer": 3,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "mean_entropy": 1.4322,
+        "mean_reminiscentia_index": -0.3383,
+        "min_entropy_head": {
+          "head": 5,
+          "entropy": 0.234
+        },
+        "max_entropy_head": {
+          "head": 7,
+          "entropy": 2.125
+        },
+        "strongest_reminiscentia_head": {
+          "head": 1,
+          "R_index": 0.722
+        },
+        "strongest_memoria_head": {
+          "head": 6,
+          "R_index": -0.956
+        }
+      },
+      {
+        "layer": 4,
+        "attn_type": "global_full",
+        "layer_type": "full_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 512,
+        "mean_entropy": 1.2587,
+        "mean_reminiscentia_index": 0.4307,
+        "min_entropy_head": {
+          "head": 0,
+          "entropy": 0.744
+        },
+        "max_entropy_head": {
+          "head": 2,
+          "entropy": 2.102
+        },
+        "strongest_reminiscentia_head": {
+          "head": 0,
+          "R_index": 0.983
+        },
+        "strongest_memoria_head": {
+          "head": 5,
+          "R_index": -0.614
+        }
+      },
+      {
+        "layer": 5,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "mean_entropy": 1.5321,
+        "mean_reminiscentia_index": -0.0539,
+        "min_entropy_head": {
+          "head": 7,
+          "entropy": 1.151
+        },
+        "max_entropy_head": {
+          "head": 1,
+          "entropy": 1.937
+        },
+        "strongest_reminiscentia_head": {
+          "head": 0,
+          "R_index": 0.69
+        },
+        "strongest_memoria_head": {
+          "head": 4,
+          "R_index": -0.612
+        }
+      },
+      {
+        "layer": 6,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "mean_entropy": 1.6726,
+        "mean_reminiscentia_index": -0.6452,
+        "min_entropy_head": {
+          "head": 2,
+          "entropy": 1.377
+        },
+        "max_entropy_head": {
+          "head": 3,
+          "entropy": 2.154
+        },
+        "strongest_reminiscentia_head": {
+          "head": 1,
+          "R_index": -0.253
+        },
+        "strongest_memoria_head": {
+          "head": 4,
+          "R_index": -0.89
+        }
+      },
+      {
+        "layer": 7,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "mean_entropy": 1.7016,
+        "mean_reminiscentia_index": -0.1265,
+        "min_entropy_head": {
+          "head": 2,
+          "entropy": 1.469
+        },
+        "max_entropy_head": {
+          "head": 5,
+          "entropy": 1.971
+        },
+        "strongest_reminiscentia_head": {
+          "head": 3,
+          "R_index": 0.557
+        },
+        "strongest_memoria_head": {
+          "head": 2,
+          "R_index": -0.691
+        }
+      },
+      {
+        "layer": 8,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "mean_entropy": 1.7853,
+        "mean_reminiscentia_index": -0.0198,
+        "min_entropy_head": {
+          "head": 4,
+          "entropy": 1.291
+        },
+        "max_entropy_head": {
+          "head": 2,
+          "entropy": 2.073
+        },
+        "strongest_reminiscentia_head": {
+          "head": 5,
+          "R_index": 0.577
+        },
+        "strongest_memoria_head": {
+          "head": 1,
+          "R_index": -0.667
+        }
+      },
+      {
+        "layer": 9,
+        "attn_type": "global_full",
+        "layer_type": "full_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 512,
+        "mean_entropy": 1.7939,
+        "mean_reminiscentia_index": 0.6979,
+        "min_entropy_head": {
+          "head": 6,
+          "entropy": 1.343
+        },
+        "max_entropy_head": {
+          "head": 0,
+          "entropy": 2.166
+        },
+        "strongest_reminiscentia_head": {
+          "head": 5,
+          "R_index": 0.971
+        },
+        "strongest_memoria_head": {
+          "head": 7,
+          "R_index": 0.041
+        }
+      },
+      {
+        "layer": 10,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "mean_entropy": 1.7255,
+        "mean_reminiscentia_index": -0.0387,
+        "min_entropy_head": {
+          "head": 2,
+          "entropy": 1.462
+        },
+        "max_entropy_head": {
+          "head": 5,
+          "entropy": 1.982
+        },
+        "strongest_reminiscentia_head": {
+          "head": 4,
+          "R_index": 0.562
+        },
+        "strongest_memoria_head": {
+          "head": 7,
+          "R_index": -0.658
+        }
+      },
+      {
+        "layer": 11,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "mean_entropy": 1.9766,
+        "mean_reminiscentia_index": 0.3169,
+        "min_entropy_head": {
+          "head": 0,
+          "entropy": 1.64
+        },
+        "max_entropy_head": {
+          "head": 1,
+          "entropy": 2.251
+        },
+        "strongest_reminiscentia_head": {
+          "head": 6,
+          "R_index": 0.787
+        },
+        "strongest_memoria_head": {
+          "head": 4,
+          "R_index": -0.224
+        }
+      },
+      {
+        "layer": 12,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "independent",
+        "head_dim": 256,
+        "mean_entropy": 1.6758,
+        "mean_reminiscentia_index": -0.2148,
+        "min_entropy_head": {
+          "head": 3,
+          "entropy": 1.132
+        },
+        "max_entropy_head": {
+          "head": 2,
+          "entropy": 2.092
+        },
+        "strongest_reminiscentia_head": {
+          "head": 6,
+          "R_index": 0.484
+        },
+        "strongest_memoria_head": {
+          "head": 3,
+          "R_index": -0.986
+        }
+      },
+      {
+        "layer": 13,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "store",
+        "head_dim": 256,
+        "mean_entropy": 1.5689,
+        "mean_reminiscentia_index": 0.1472,
+        "min_entropy_head": {
+          "head": 5,
+          "entropy": 1.084
+        },
+        "max_entropy_head": {
+          "head": 4,
+          "entropy": 1.982
+        },
+        "strongest_reminiscentia_head": {
+          "head": 7,
+          "R_index": 0.883
+        },
+        "strongest_memoria_head": {
+          "head": 0,
+          "R_index": -0.823
+        }
+      },
+      {
+        "layer": 14,
+        "attn_type": "global_full",
+        "layer_type": "full_attention",
+        "kv_sharing_mode": "store",
+        "head_dim": 512,
+        "mean_entropy": 1.7815,
+        "mean_reminiscentia_index": 0.5272,
+        "min_entropy_head": {
+          "head": 5,
+          "entropy": 0.926
+        },
+        "max_entropy_head": {
+          "head": 6,
+          "entropy": 2.303
+        },
+        "strongest_reminiscentia_head": {
+          "head": 5,
+          "R_index": 0.992
+        },
+        "strongest_memoria_head": {
+          "head": 1,
+          "R_index": -0.203
+        }
+      },
+      {
+        "layer": 15,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 1.8524,
+        "mean_reminiscentia_index": 0.2742,
+        "min_entropy_head": {
+          "head": 0,
+          "entropy": 1.47
+        },
+        "max_entropy_head": {
+          "head": 5,
+          "entropy": 2.285
+        },
+        "strongest_reminiscentia_head": {
+          "head": 0,
+          "R_index": 0.88
+        },
+        "strongest_memoria_head": {
+          "head": 6,
+          "R_index": -0.443
+        }
+      },
+      {
+        "layer": 16,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 1.8473,
+        "mean_reminiscentia_index": 0.1133,
+        "min_entropy_head": {
+          "head": 0,
+          "entropy": 1.435
+        },
+        "max_entropy_head": {
+          "head": 3,
+          "entropy": 2.082
+        },
+        "strongest_reminiscentia_head": {
+          "head": 3,
+          "R_index": 0.761
+        },
+        "strongest_memoria_head": {
+          "head": 0,
+          "R_index": -0.331
+        }
+      },
+      {
+        "layer": 17,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 1.8884,
+        "mean_reminiscentia_index": 0.3893,
+        "min_entropy_head": {
+          "head": 6,
+          "entropy": 1.677
+        },
+        "max_entropy_head": {
+          "head": 7,
+          "entropy": 2.107
+        },
+        "strongest_reminiscentia_head": {
+          "head": 6,
+          "R_index": 0.639
+        },
+        "strongest_memoria_head": {
+          "head": 3,
+          "R_index": -0.07
+        }
+      },
+      {
+        "layer": 18,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 1.8716,
+        "mean_reminiscentia_index": 0.0113,
+        "min_entropy_head": {
+          "head": 6,
+          "entropy": 1.486
+        },
+        "max_entropy_head": {
+          "head": 2,
+          "entropy": 2.102
+        },
+        "strongest_reminiscentia_head": {
+          "head": 1,
+          "R_index": 0.774
+        },
+        "strongest_memoria_head": {
+          "head": 6,
+          "R_index": -0.501
+        }
+      },
+      {
+        "layer": 19,
+        "attn_type": "global_full",
+        "layer_type": "full_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 512,
+        "mean_entropy": 1.5076,
+        "mean_reminiscentia_index": 0.8474,
+        "min_entropy_head": {
+          "head": 7,
+          "entropy": 1.246
+        },
+        "max_entropy_head": {
+          "head": 5,
+          "entropy": 2.03
+        },
+        "strongest_reminiscentia_head": {
+          "head": 3,
+          "R_index": 0.993
+        },
+        "strongest_memoria_head": {
+          "head": 5,
+          "R_index": 0.146
+        }
+      },
+      {
+        "layer": 20,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 1.4939,
+        "mean_reminiscentia_index": 0.0218,
+        "min_entropy_head": {
+          "head": 1,
+          "entropy": 0.991
+        },
+        "max_entropy_head": {
+          "head": 3,
+          "entropy": 1.876
+        },
+        "strongest_reminiscentia_head": {
+          "head": 1,
+          "R_index": 0.958
+        },
+        "strongest_memoria_head": {
+          "head": 0,
+          "R_index": -0.801
+        }
+      },
+      {
+        "layer": 21,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 1.3757,
+        "mean_reminiscentia_index": 0.3622,
+        "min_entropy_head": {
+          "head": 3,
+          "entropy": 0.958
+        },
+        "max_entropy_head": {
+          "head": 1,
+          "entropy": 1.974
+        },
+        "strongest_reminiscentia_head": {
+          "head": 5,
+          "R_index": 0.961
+        },
+        "strongest_memoria_head": {
+          "head": 3,
+          "R_index": -0.585
+        }
+      },
+      {
+        "layer": 22,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 1.4275,
+        "mean_reminiscentia_index": 0.1624,
+        "min_entropy_head": {
+          "head": 1,
+          "entropy": 0.885
+        },
+        "max_entropy_head": {
+          "head": 3,
+          "entropy": 1.703
+        },
+        "strongest_reminiscentia_head": {
+          "head": 0,
+          "R_index": 0.829
+        },
+        "strongest_memoria_head": {
+          "head": 1,
+          "R_index": -0.527
+        }
+      },
+      {
+        "layer": 23,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 1.6062,
+        "mean_reminiscentia_index": 0.0543,
+        "min_entropy_head": {
+          "head": 7,
+          "entropy": 1.156
+        },
+        "max_entropy_head": {
+          "head": 0,
+          "entropy": 1.942
+        },
+        "strongest_reminiscentia_head": {
+          "head": 2,
+          "R_index": 0.924
+        },
+        "strongest_memoria_head": {
+          "head": 4,
+          "R_index": -0.62
+        }
+      },
+      {
+        "layer": 24,
+        "attn_type": "global_full",
+        "layer_type": "full_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 512,
+        "mean_entropy": 1.4208,
+        "mean_reminiscentia_index": 0.9485,
+        "min_entropy_head": {
+          "head": 1,
+          "entropy": 1.09
+        },
+        "max_entropy_head": {
+          "head": 5,
+          "entropy": 1.778
+        },
+        "strongest_reminiscentia_head": {
+          "head": 2,
+          "R_index": 0.997
+        },
+        "strongest_memoria_head": {
+          "head": 5,
+          "R_index": 0.772
+        }
+      },
+      {
+        "layer": 25,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 1.4911,
+        "mean_reminiscentia_index": 0.5721,
+        "min_entropy_head": {
+          "head": 2,
+          "entropy": 1.144
+        },
+        "max_entropy_head": {
+          "head": 7,
+          "entropy": 1.89
+        },
+        "strongest_reminiscentia_head": {
+          "head": 0,
+          "R_index": 0.97
+        },
+        "strongest_memoria_head": {
+          "head": 6,
+          "R_index": 0.109
+        }
+      },
+      {
+        "layer": 26,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 1.3465,
+        "mean_reminiscentia_index": 0.1595,
+        "min_entropy_head": {
+          "head": 7,
+          "entropy": 0.566
+        },
+        "max_entropy_head": {
+          "head": 0,
+          "entropy": 1.875
+        },
+        "strongest_reminiscentia_head": {
+          "head": 1,
+          "R_index": 0.636
+        },
+        "strongest_memoria_head": {
+          "head": 6,
+          "R_index": -0.435
+        }
+      },
+      {
+        "layer": 27,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 0.8392,
+        "mean_reminiscentia_index": 0.6032,
+        "min_entropy_head": {
+          "head": 1,
+          "entropy": 0.304
+        },
+        "max_entropy_head": {
+          "head": 7,
+          "entropy": 1.162
+        },
+        "strongest_reminiscentia_head": {
+          "head": 7,
+          "R_index": 0.92
+        },
+        "strongest_memoria_head": {
+          "head": 0,
+          "R_index": 0.122
+        }
+      },
+      {
+        "layer": 28,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 0.9264,
+        "mean_reminiscentia_index": 0.3778,
+        "min_entropy_head": {
+          "head": 4,
+          "entropy": 0.337
+        },
+        "max_entropy_head": {
+          "head": 6,
+          "entropy": 1.47
+        },
+        "strongest_reminiscentia_head": {
+          "head": 0,
+          "R_index": 0.981
+        },
+        "strongest_memoria_head": {
+          "head": 1,
+          "R_index": -0.629
+        }
+      },
+      {
+        "layer": 29,
+        "attn_type": "global_full",
+        "layer_type": "full_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 512,
+        "mean_entropy": 1.0311,
+        "mean_reminiscentia_index": 0.9868,
+        "min_entropy_head": {
+          "head": 1,
+          "entropy": 0.855
+        },
+        "max_entropy_head": {
+          "head": 0,
+          "entropy": 1.252
+        },
+        "strongest_reminiscentia_head": {
+          "head": 5,
+          "R_index": 1.0
+        },
+        "strongest_memoria_head": {
+          "head": 0,
+          "R_index": 0.966
+        }
+      },
+      {
+        "layer": 30,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 1.1992,
+        "mean_reminiscentia_index": 0.6361,
+        "min_entropy_head": {
+          "head": 3,
+          "entropy": 0.387
+        },
+        "max_entropy_head": {
+          "head": 7,
+          "entropy": 1.655
+        },
+        "strongest_reminiscentia_head": {
+          "head": 4,
+          "R_index": 0.857
+        },
+        "strongest_memoria_head": {
+          "head": 6,
+          "R_index": 0.201
+        }
+      },
+      {
+        "layer": 31,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 0.3856,
+        "mean_reminiscentia_index": 0.6443,
+        "min_entropy_head": {
+          "head": 7,
+          "entropy": 0.11
+        },
+        "max_entropy_head": {
+          "head": 4,
+          "entropy": 0.698
+        },
+        "strongest_reminiscentia_head": {
+          "head": 5,
+          "R_index": 0.91
+        },
+        "strongest_memoria_head": {
+          "head": 3,
+          "R_index": 0.057
+        }
+      },
+      {
+        "layer": 32,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 0.8251,
+        "mean_reminiscentia_index": 0.4924,
+        "min_entropy_head": {
+          "head": 6,
+          "entropy": 0.227
+        },
+        "max_entropy_head": {
+          "head": 1,
+          "entropy": 1.494
+        },
+        "strongest_reminiscentia_head": {
+          "head": 4,
+          "R_index": 0.987
+        },
+        "strongest_memoria_head": {
+          "head": 3,
+          "R_index": -0.572
+        }
+      },
+      {
+        "layer": 33,
+        "attn_type": "sliding_window",
+        "layer_type": "sliding_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 256,
+        "mean_entropy": 0.8486,
+        "mean_reminiscentia_index": 0.6737,
+        "min_entropy_head": {
+          "head": 3,
+          "entropy": 0.334
+        },
+        "max_entropy_head": {
+          "head": 6,
+          "entropy": 1.639
+        },
+        "strongest_reminiscentia_head": {
+          "head": 3,
+          "R_index": 0.973
+        },
+        "strongest_memoria_head": {
+          "head": 6,
+          "R_index": -0.348
+        }
+      },
+      {
+        "layer": 34,
+        "attn_type": "global_full",
+        "layer_type": "full_attention",
+        "kv_sharing_mode": "reuse",
+        "head_dim": 512,
+        "mean_entropy": 1.0175,
+        "mean_reminiscentia_index": 0.9591,
+        "min_entropy_head": {
+          "head": 0,
+          "entropy": 0.869
+        },
+        "max_entropy_head": {
+          "head": 1,
+          "entropy": 1.254
+        },
+        "strongest_reminiscentia_head": {
+          "head": 7,
+          "R_index": 0.988
+        },
+        "strongest_memoria_head": {
+          "head": 3,
+          "R_index": 0.833
+        }
+      }
+    ]
+  },
+  "experiment_3_augustinian_memoria_sui": {
+    "seed_prompt": "The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a living mirror in which",
+    "seed_tokens": 23,
+    "kv_mid_layer_idx": 7,
+    "architecture": {
+      "model_id": "google/gemma-4-E2B",
+      "model_class": "Gemma4ForConditionalGeneration",
+      "model_type": "gemma4",
+      "text_model_type": "gemma4_text",
+      "num_layers": 35,
+      "num_attention_heads": 8,
+      "total_heads": 280,
+      "hidden_size": 1536,
+      "unique_head_dims": [
+        256,
+        512
+      ],
+      "sliding_layers": 28,
+      "full_layers": 7,
+      "num_kv_shared_layers": 20,
+      "first_kv_shared_layer_idx": 15,
+      "kv_producer_by_type": {
+        "sliding_attention": 13,
+        "full_attention": 14
+      },
+      "attention_k_eq_v": false,
+      "hidden_size_per_layer_input": 256,
+      "enable_moe_block": false,
+      "final_logit_softcapping": 30.0
+    },
+    "loops": [
+      {
+        "cycle": 1,
+        "total_seq_len": 39,
+        "memoria": {
+          "state_vector_norm": 155.369,
+          "kv_mid_layer_idx": 7,
+          "kv_effective_rank_mid": 28.183,
+          "kv_effective_rank_L13": 28.183
+        },
+        "intelligentia": {
+          "self_generated_attention_share": 0.4001,
+          "bos_sink_share": 0.4122,
+          "interior_state_cosine_prev": 1.0,
+          "interior_state_drift_l2": 0.0
+        },
+        "voluntas": {
+          "predictive_entropy_nats": 3.6183,
+          "mean_top1_confidence": 0.3153
+        },
+        "cycle_utterance": "the past is reflected in the present. The mind is not a passive receptacle of"
+      },
+      {
+        "cycle": 2,
+        "total_seq_len": 55,
+        "memoria": {
+          "state_vector_norm": 209.785,
+          "kv_mid_layer_idx": 7,
+          "kv_effective_rank_mid": 38.545,
+          "kv_effective_rank_L13": 38.545
+        },
+        "intelligentia": {
+          "self_generated_attention_share": 0.6705,
+          "bos_sink_share": 0.3838,
+          "interior_state_cosine_prev": 0.6054,
+          "interior_state_drift_l2": 169.369
+        },
+        "voluntas": {
+          "predictive_entropy_nats": 1.7166,
+          "mean_top1_confidence": 0.5487
+        },
+        "cycle_utterance": "information, but an active participant in the process of remembering. It is not a"
+      },
+      {
+        "cycle": 3,
+        "total_seq_len": 71,
+        "memoria": {
+          "state_vector_norm": 155.435,
+          "kv_mid_layer_idx": 7,
+          "kv_effective_rank_mid": 48.934,
+          "kv_effective_rank_L13": 48.934
+        },
+        "intelligentia": {
+          "self_generated_attention_share": 0.7596,
+          "bos_sink_share": 0.3802,
+          "interior_state_cosine_prev": 0.3504,
+          "interior_state_drift_l2": 212.879
+        },
+        "voluntas": {
+          "predictive_entropy_nats": 1.6857,
+          "mean_top1_confidence": 0.5568
+        },
+        "cycle_utterance": "mere repository of facts, but a dynamic system that constructs and reconstructs the past"
+      },
+      {
+        "cycle": 4,
+        "total_seq_len": 87,
+        "memoria": {
+          "state_vector_norm": 140.653,
+          "kv_mid_layer_idx": 7,
+          "kv_effective_rank_mid": 58.548,
+          "kv_effective_rank_L13": 58.548
+        },
+        "intelligentia": {
+          "self_generated_attention_share": 0.8029,
+          "bos_sink_share": 0.3609,
+          "interior_state_cosine_prev": 0.5457,
+          "interior_state_drift_l2": 141.714
+        },
+        "voluntas": {
+          "predictive_entropy_nats": 1.3514,
+          "mean_top1_confidence": 0.6499
+        },
+        "cycle_utterance": ". The mind is not a passive observer of the world, but an active participant"
+      },
+      {
+        "cycle": 5,
+        "total_seq_len": 103,
+        "memoria": {
+          "state_vector_norm": 119.744,
+          "kv_mid_layer_idx": 7,
+          "kv_effective_rank_mid": 67.691,
+          "kv_effective_rank_L13": 67.691
+        },
+        "intelligentia": {
+          "self_generated_attention_share": 0.8787,
+          "bos_sink_share": 0.3296,
+          "interior_state_cosine_prev": 0.643,
+          "interior_state_drift_l2": 111.631
+        },
+        "voluntas": {
+          "predictive_entropy_nats": 0.8962,
+          "mean_top1_confidence": 0.7519
+        },
+        "cycle_utterance": "in the process of remembering. It is not a mere repository of information, but"
+      }
+    ],
+    "full_text": "The mind reflecting upon its own operations discovers that memory is not a static cabinet, but a living mirror in which the past is reflected in the present. The mind is not a passive receptacle of information, but an active participant in the process of remembering. It is not a mere repository of facts, but a dynamic system that constructs and reconstructs the past. The mind is not a passive observer of the world, but an active participant in the process of remembering. It is not a mere repository of information, but"
+  }
+}

@@ -41,6 +41,7 @@ from gemma_adapter import (
     get_layer_head_dim,
     get_output_cache,
     get_rope_cos_sin,
+    optimize_gemma4_for_text_mps,
     project_hidden_to_logits,
     unrotate_rope,
 )
@@ -337,6 +338,14 @@ def main():
     tok = ToyTokenizer(vocab_size=512)
 
     g4_mm = make_tiny_gemma4_multimodal()
+    # Verify PLE CPU-offload wrapper preserves bit-for-bit identical logits
+    ids = tok("The paradox of memory is that in seeking to retrieve the past.", return_tensors="pt")["input_ids"]
+    with torch.no_grad():
+        logits_before = g4_mm(input_ids=ids).logits.clone()
+    optimize_gemma4_for_text_mps(g4_mm, offload_ple=True, prune_multimodal=True)
+    with torch.no_grad():
+        logits_after = g4_mm(input_ids=ids).logits.clone()
+    assert (logits_before - logits_after).abs().max().item() == 0.0, "PLE CPU-offload changed logits!"
     verify_rope_invertibility(g4_mm)
     verify_kv_sharing_isolation(g4_mm, tok)
     verify_all_8_experiments(g4_mm, tok, "tiny-gemma-4-E2B-multimodal")
